@@ -1,4 +1,8 @@
 title: Bio Lab
-description: A computational biology lab in the rapidly evolving world of -onomics.
+description: "Bio Lab is an independent computational biology research organization investigating protein dysfunction, disease progression, synthetic biological data and general biological discovery with reproducible computational methods."
+lang: en
+author: Bio Lab
+url: https://darkrai0501.github.io
+baseurl: /Bio_Lab
 theme: jekyll-theme-minimal
 show_downloads: false

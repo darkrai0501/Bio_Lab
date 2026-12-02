@@ -1,0 +1,5 @@
+# robots.txt for Bio Lab (https://darkrai0501.github.io/Bio_Lab/)
+User-agent: *
+Allow: /
+
+Sitemap: https://darkrai0501.github.io/Bio_Lab/sitemap.xml
