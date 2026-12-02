@@ -1,30 +1,35 @@
-# Public site — publish guide
+# Bio Lab
 
-This folder is a minimal public site for Bio Lab. It is kept separate from the private repo’s internal docs so that only the high-level page is public.
+Bio Lab is an independent computational biology research organization. We use public biological data, published research and reproducible computational methods to investigate unanswered questions in biology and human disease.
 
-## Option A — separate public repo (recommended)
+## What we aim to do
 
-1. Create a new **public** GitHub repo, e.g. `BioLab-site`.
-2. Upload `index.md` and `_config.yml` to the repo root.
-3. In the repo: **Settings → Pages → Deploy from a branch → main / (root)**.
-4. Your site appears at `https://<username>.github.io/BioLab-site/`.
+- Investigate how protein architecture and molecular behaviour contribute to disease, with an initial focus on Ewing sarcoma and the EWS::FLI1 fusion oncoprotein.
+- Connect molecular and cellular observations with disease progression and clinical outcomes.
+- Develop and evaluate methods for generating high-quality synthetic biological data with demonstrated downstream utility.
+- Identify previously unrecognized biological relationships that generate testable hypotheses.
+- Publish credible scientific contributions, including negative and bounded results, with explicit uncertainty.
 
-## Option B — make this repo public
+## Principles
 
-1. Make this repo public (only if you are comfortable exposing the non-gitignored files).
-2. Move `site/index.md` and `site/_config.yml` to the repo root (or a `docs/` folder).
-3. Enable **Settings → Pages**.
+- **Evidence before conclusions.** Predictions, computational outputs, published observations and validated findings are clearly distinguished.
+- **Reproducibility.** Every important result is traceable to its source data, code, software environment, model, parameters and execution configuration.
+- **Independent validation.** Models are evaluated on data not used to train, tune or select them.
+- **Biological plausibility.** A statistically impressive result is not necessarily a meaningful biological discovery.
+- **Uncertainty transparency.** Limitations, contradictory evidence and negative results are documented.
+- **Scientific originality.** We establish what existing research has already shown before claiming novelty.
 
-## Option C — free host with a custom subdomain
+## Research programmes
 
-- Netlify / Vercel / Cloudflare Pages: free tier; point at the repo; get `biolab.netlify.app` etc.
-- A custom domain (~$10/yr at Cloudflare Registrar) can be added later.
+1. **Protein dysfunction and disease mechanisms.** Protein biology, intrinsically disordered proteins, fusion proteins and disease-associated protein dysfunction.
+3. **Disease progression and molecular-to-clinical translation.** Connecting molecular and cellular observations with disease development, progression and clinical outcomes.
+3. **Synthetic biological data.** Biological data generation, statistical and biological fidelity, privacy and downstream utility.
+4. **General biological discovery.** Computational identification of previously unrecognized biological relationships that generate new, testable hypotheses.
 
-## What to edit
+## Status
 
-- `index.md`: add your contact, real preprint links (bioRxiv/OSF), and any selected work you want public.
-- Do **not** add unpublished collaborator data, internal docs, or patient-level data.
+Research-first and non-commercial. We begin with public datasets, published research, open-source software and available computational resources, and pursue collaborations with universities, academic laboratories and experimental research groups. Wet-lab infrastructure is a possible long-term expansion, not a prerequisite for starting.
 
-## Note
+## Contact
 
-The current Bio Lab repo is private. Free GitHub Pages only works on a public repo (or with GitHub Pro). Option A avoids making the private repo public.
+`[contact]`
