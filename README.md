@@ -1,10 +1,10 @@
 # Bio Lab
 
-Bio Lab is an independent computational biology research organization. We use public biological data, published research and reproducible computational methods to investigate unanswered questions in biology and human disease.
+Bio Lab is an independent computational biology research organization. We use biological data, published research and reproducible computational methods to investigate unanswered questions in biology and human disease.
 
 ## What we aim to do
 
-- Investigate how protein architecture and molecular behaviour contribute to disease, with an initial focus on Ewing sarcoma and the EWS::FLI1 fusion oncoprotein.
+- Investigate how protein architecture and molecular behavior contribute to disease, with an initial focus on Ewing sarcoma and the EWS::FLI1 fusion oncoprotein.
 - Connect molecular and cellular observations with disease progression and clinical outcomes.
 - Develop and evaluate methods for generating high-quality synthetic biological data with demonstrated downstream utility.
 - Identify previously unrecognized biological relationships that generate testable hypotheses.
@@ -19,7 +19,7 @@ Bio Lab is an independent computational biology research organization. We use pu
 - **Uncertainty transparency.** Limitations, contradictory evidence and negative results are documented.
 - **Scientific originality.** We establish what existing research has already shown before claiming novelty.
 
-## Research programmes
+## Research strata
 
 1. **Protein dysfunction and disease mechanisms.** Protein biology, intrinsically disordered proteins, fusion proteins and disease-associated protein dysfunction.
 3. **Disease progression and molecular-to-clinical translation.** Connecting molecular and cellular observations with disease development, progression and clinical outcomes.
@@ -28,8 +28,8 @@ Bio Lab is an independent computational biology research organization. We use pu
 
 ## Status
 
-Research-first and non-commercial. We begin with public datasets, published research, open-source software and available computational resources, and pursue collaborations with universities, academic laboratories and experimental research groups. Wet-lab infrastructure is a possible long-term expansion, not a prerequisite for starting.
+Research-first and non-commercial. We begin with procured datasets and published research, and pursue collaborations with universities, non-for-profits, academic laboratories and experimental research groups. Wet-lab infrastructure is a possible long-term expansion.
 
 ## Contact
 
-`[contact]`
+`rc1586@georgetown.edu`
