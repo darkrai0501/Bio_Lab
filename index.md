@@ -35,20 +35,20 @@ Reproducibility · Independent validation · Biological plausibility · Uncertai
 - **Medulloblastoma dissemination state (MB-H1).** A frozen 192-gene score with qualified external Group 3/4 M0 overall-survival support (HR 1.732, 95% CI 1.068–2.811).
 - **Gastric CD8/TGFB1 state (STAD-H1).** A signed eight-gene state adverse in TCGA-STAD, with two supportive but non-decisive external transports; a lineage-level CD8T/ILC/γδT program, TGFB1-leaning, non-exhaustion.
 - **DLBCL cohort-recycling audit.** 271/307 “validation” rows in a 33-gene palmitoylation PRS paper are GSE10846 arrays; the 706-patient claim resolves to 439 patients.
-- **Ewing ES-002 — positive.** Fusion-active, TGFβ, IFN and hypoxia modules are continuous, near-independent axes that coexist within cells instead of fixed subclones (ρ 0.023; 52% of cells co-express ≥2 modules; 0/4 discrete).
-- **Ewing ES-007 — positive (power-limited).** An adaptive JAK1/STAT6/GAS6/TAM module predicts doxorubicin **resistance** beyond proliferation (partial ρ +0.602, permutation p 0.072, leave-one-out stable; ρ −0.205 with G2M).
+- **Ewing ES-002 — positive.** Fusion-active, TGFβ, IFN and hypoxia modules are continuous, near-independent axes that coexist within cells instead of fixed subclones (ρ 0.023; 52% ≥2 modules; 0/4 discrete; co-expression below the independent expectation).
+- **Ewing ES-007 — positive (power-limited).** An adaptive JAK1/STAT6/GAS6/TAM module predicts doxorubicin resistance beyond proliferation (partial ρ +0.602, p 0.072, LOO-stable; ρ −0.205 with G2M).
 - **Ewing ES-004.** A state-resolved surface-antigen target list (CD99, STEAP1, LOXHD1, IL1RAP, TSPAN8).
 
 ## Positive hints
 
-- Ewing transcriptional states are **continuous, co-existing axes**, not fixed subclones.
-- An **adaptive resistance program** (JAK1/STAT6/GAS6/TAM) is a candidate beyond proliferation.
-- A **state-resolved surface-antigen map** nominates CD99, STEAP1, LOXHD1, IL1RAP and TSPAN8.
-- Medulloblastoma and gastric programmes have **qualified external support** (MB-H1 HR 1.732; STAD-H1 1.636/1.283/1.400).
+- Ewing transcriptional states are continuous, near-independent axes, not fixed subclones.
+- An adaptive resistance program (JAK1/STAT6/GAS6/TAM) is a candidate beyond proliferation.
+- A state-resolved surface-antigen map nominates CD99, STEAP1, LOXHD1, IL1RAP and TSPAN8.
+- Medulloblastoma and gastric programmes have qualified external support (MB-H1 HR 1.732; STAD-H1 1.636/1.283/1.400).
 
 ## Preprints
 
-Coming soon.
+- **ES-002** — *Ewing sarcoma transcriptional states are continuous, near-independent axes rather than fixed subclones* — [PDF](preprints/ES-002/ES_002.pdf) · [LaTeX](preprints/ES-002/ES_002.zip)
 
 ## Contact
 
