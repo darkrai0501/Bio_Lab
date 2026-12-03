@@ -1,0 +1,1519 @@
+{
+  "design": "research-questions/ewings/Q-EW2-es002-module-transition-design.md",
+  "seed": 20261201,
+  "modules": {
+    "FUSION": [
+      "NKX2-2",
+      "CD99",
+      "CAV1",
+      "STEAP1",
+      "FLI1"
+    ],
+    "TGFB": [
+      "TGFB2",
+      "TGFBR2",
+      "SMAD7",
+      "SERPINE1",
+      "CCN2"
+    ],
+    "IFN": [
+      "STAT1",
+      "IRF1",
+      "ISG15",
+      "IFIT1",
+      "CXCL10"
+    ],
+    "HYPOX": [
+      "VEGFA",
+      "SLC2A1",
+      "BNIP3",
+      "CA9"
+    ]
+  },
+  "non_claims": [
+    "No lineage tracing; cross-sectional data cannot prove reversibility in patients.",
+    "No causal or clinical claim is made or implied.",
+    "Cell-line (model) structure may not equal patient structure; the 4 h5 files are experimental conditions of EW4, so between-file bimodality is condition, not clone.",
+    "The two-state Markov transition rate is MODELLED from the continuous gradient under stated assumptions; it is not an observed velocity or a measured dwell time.",
+    "No new gene selection was performed; the four modules are frozen by the design."
+  ],
+  "cell_line_provenance": {
+    "files": [
+      {
+        "file": "GSM9751723_EW4_L1_filtered_feature_bc_matrix.h5",
+        "sample": "GSM9751723_EW4_L1",
+        "n_cells": 13793,
+        "n_genes_ge": 36601,
+        "missing_module_genes": []
+      },
+      {
+        "file": "GSM9751725_EW4_L2_filtered_feature_bc_matrix.h5",
+        "sample": "GSM9751725_EW4_L2",
+        "n_cells": 11283,
+        "n_genes_ge": 36601,
+        "missing_module_genes": []
+      },
+      {
+        "file": "GSM9751727_EW4_L3_filtered_feature_bc_matrix.h5",
+        "sample": "GSM9751727_EW4_L3",
+        "n_cells": 14192,
+        "n_genes_ge": 36601,
+        "missing_module_genes": []
+      },
+      {
+        "file": "GSM9751729_EW4_L4_filtered_feature_bc_matrix.h5",
+        "sample": "GSM9751729_EW4_L4",
+        "n_cells": 14014,
+        "n_genes_ge": 36601,
+        "missing_module_genes": []
+      }
+    ],
+    "n_cells_total": 53282,
+    "genes_missing": {
+      "GSM9751723_EW4_L1": [],
+      "GSM9751725_EW4_L2": [],
+      "GSM9751727_EW4_L3": [],
+      "GSM9751729_EW4_L4": []
+    }
+  },
+  "cell_line_pooled": {
+    "n": 53282,
+    "coexp": {
+      "spearman": {
+        "FUSION-TGFB": -0.004939492161648719,
+        "FUSION-IFN": 0.07649873017380128,
+        "FUSION-HYPOX": 0.07823463283697117,
+        "TGFB-IFN": 0.1431035729321207,
+        "TGFB-HYPOX": 0.11842172859006252,
+        "IFN-HYPOX": 0.16190456141996837
+      },
+      "spearman_matrix": {
+        "FUSION": {
+          "FUSION": 0.9999999999999999,
+          "TGFB": -0.004939492161648719,
+          "IFN": 0.07649873017380128,
+          "HYPOX": 0.07823463283697117
+        },
+        "TGFB": {
+          "FUSION": -0.004939492161648719,
+          "TGFB": 1.0,
+          "IFN": 0.1431035729321207,
+          "HYPOX": 0.11842172859006252
+        },
+        "IFN": {
+          "FUSION": 0.0764987301738013,
+          "TGFB": 0.1431035729321207,
+          "IFN": 1.0,
+          "HYPOX": 0.16190456141996837
+        },
+        "HYPOX": {
+          "FUSION": 0.07823463283697117,
+          "TGFB": 0.11842172859006252,
+          "IFN": 0.16190456141996837,
+          "HYPOX": 0.9999999999999999
+        }
+      },
+      "mean_pairwise_rho": 0.09553728896521253,
+      "frac_cells_ge2_active_gt0": 0.5415900304042641,
+      "frac_cells_ge2_active_gt0.5": 0.09682444352689464,
+      "mean_n_active_gt0": 1.6768327014751698
+    },
+    "disc": {
+      "FUSION": {
+        "dip": 0.01768606102893768,
+        "dip_p": 0.0,
+        "bic1": 73328.8720826857,
+        "bic2": 72034.42513822761,
+        "delta_bic_2minus1": -1294.44694445809,
+        "bimodality_coefficient": 0.33009750045520764,
+        "gmm_separation_sd": 1.2604767145061015,
+        "gmm_min_weight": 0.4030447925893391,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": false,
+        "discrete_subclone_signature": false
+      },
+      "TGFB": {
+        "dip": 0.047992749864776675,
+        "dip_p": 0.0,
+        "bic1": 86214.21132077722,
+        "bic2": 76924.86326276259,
+        "delta_bic_2minus1": -9289.348058014628,
+        "bimodality_coefficient": 0.42617427274355185,
+        "gmm_separation_sd": 1.843067662071196,
+        "gmm_min_weight": 0.4803477382605141,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": false,
+        "discrete_subclone_signature": false
+      },
+      "IFN": {
+        "dip": 0.0771875,
+        "dip_p": 0.0,
+        "bic1": 68882.70594667314,
+        "bic2": 33108.432760834155,
+        "delta_bic_2minus1": -35774.27318583899,
+        "bimodality_coefficient": 0.25710058408213426,
+        "gmm_separation_sd": 1.4049603672244917,
+        "gmm_min_weight": 0.19124733231327903,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": false,
+        "discrete_subclone_signature": false
+      },
+      "HYPOX": {
+        "dip": 0.0829375,
+        "dip_p": 0.0,
+        "bic1": 81541.01601695077,
+        "bic2": -199.75816030046735,
+        "delta_bic_2minus1": -81740.77417725124,
+        "bimodality_coefficient": 0.25144008146118474,
+        "gmm_separation_sd": 1.7732462784857936,
+        "gmm_min_weight": 0.45615818796160745,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": false,
+        "discrete_subclone_signature": false
+      }
+    },
+    "state": {
+      "pc1_var_frac": 0.29164644071199647,
+      "var_explained": {
+        "PC1": 0.29164644071199647,
+        "PC2": 0.25352171061449,
+        "PC3": 0.23593017507228675,
+        "PC4": 0.2189016736012267
+      },
+      "pc1_loadings": {
+        "FUSION": 0.12307990992806463,
+        "TGFB": 0.6051288004549602,
+        "IFN": 0.5134804016190777,
+        "HYPOX": 0.595825769655149
+      },
+      "pc1_module_corr": {
+        "FUSION": 0.1329368873354289,
+        "TGFB": 0.6535911442941605,
+        "IFN": 0.5546029919820684,
+        "HYPOX": 0.6435430709893062
+      },
+      "delta_bic_pc1_2minus1": -6423.773647876049,
+      "delta_bic_4d_2minus1": -97799.35411956563,
+      "bic_pc1": {
+        "bic1": 159439.29405404866,
+        "bic2": 153015.5204061726
+      },
+      "bic_4d": {
+        "bic1": 603774.279742172,
+        "bic2": 505974.92562260636
+      }
+    },
+    "markov": {
+      "label": "MODELLED",
+      "states": {
+        "LOW": "PC1<=0",
+        "HIGH": "PC1>0"
+      },
+      "stationary_pi": {
+        "LOW": 0.5565294095566984,
+        "HIGH": 0.44347059044330167
+      },
+      "state_separation_L": 1.6714054893626966,
+      "diffusion_proxy_D": 0.19452882788229106,
+      "mixing_time_tau_steps": 7.18041726844248,
+      "q01_per_step": 0.0617611169189748,
+      "q10_per_step": 0.07750655550376064,
+      "half_life_steps": 4.977085984864848,
+      "assumption_hours_per_step": 24.0,
+      "mixing_time_tau_hours_assumed": 172.33001444261953,
+      "half_life_hours_assumed": 119.45006363675635,
+      "transition_matrix_per_step": {
+        "P": [
+          [
+            0.9382388830810252,
+            0.0617611169189748
+          ],
+          [
+            0.07750655550376064,
+            0.9224934444962394
+          ]
+        ],
+        "order": [
+          "LOW",
+          "HIGH"
+        ]
+      },
+      "assumptions": [
+        "Memoryless, time-homogeneous two-state CTMC.",
+        "1-D diffusion along PC1 of the four module scores.",
+        "D is a neighbour-difference proxy, not a measured RNA velocity.",
+        "One neighbour step == one cell generation (24 h) is an explicit prior, not a measurement; the step-unit rates are the primary modelled output.",
+        "Cross-sectional data cannot identify the true dwell time; the rate is extrapolated from the continuous gradient under these assumptions."
+      ]
+    }
+  },
+  "cell_line_per_file": {
+    "GSM9751723_EW4_L1": {
+      "n": 13793,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.08370087635697618,
+          "FUSION-IFN": 0.07421585149826126,
+          "FUSION-HYPOX": 0.07602433877886453,
+          "TGFB-IFN": 0.02630132720091077,
+          "TGFB-HYPOX": 0.029940876274198468,
+          "IFN-HYPOX": 0.06099184599047127
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": 0.08370087635697618,
+            "IFN": 0.07421585149826126,
+            "HYPOX": 0.07602433877886453
+          },
+          "TGFB": {
+            "FUSION": 0.08370087635697618,
+            "TGFB": 1.0,
+            "IFN": 0.02630132720091077,
+            "HYPOX": 0.029940876274198468
+          },
+          "IFN": {
+            "FUSION": 0.07421585149826125,
+            "TGFB": 0.026301327200910773,
+            "IFN": 1.0,
+            "HYPOX": 0.06099184599047127
+          },
+          "HYPOX": {
+            "FUSION": 0.07602433877886453,
+            "TGFB": 0.029940876274198468,
+            "IFN": 0.06099184599047127,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.05852918601661374,
+        "frac_cells_ge2_active_gt0": 0.528746465598492,
+        "frac_cells_ge2_active_gt0.5": 0.07721307909809323,
+        "mean_n_active_gt0": 1.6117595881969116
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.0113125,
+          "dip_p": 0.0,
+          "bic1": 17912.861942681902,
+          "bic2": 18007.279753067123,
+          "delta_bic_2minus1": 94.41781038522095,
+          "bimodality_coefficient": 0.2713265718739196,
+          "gmm_separation_sd": 0.9878837313698202,
+          "gmm_min_weight": 0.49299867184297336,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.03710337924717273,
+          "dip_p": 0.0,
+          "bic1": 20650.55742324274,
+          "bic2": -77901.47188376586,
+          "delta_bic_2minus1": -98552.0293070086,
+          "bimodality_coefficient": 0.599558273110297,
+          "gmm_separation_sd": 2.218712614175214,
+          "gmm_min_weight": 0.3703934577462098,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.03611904805383385,
+          "dip_p": 0.0,
+          "bic1": 17394.092473419987,
+          "bic2": -73129.36604402454,
+          "delta_bic_2minus1": -90523.45851744452,
+          "bimodality_coefficient": 0.48475263121359735,
+          "gmm_separation_sd": 1.7405871137927098,
+          "gmm_min_weight": 0.3948300321194425,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.04385660342907423,
+          "dip_p": 0.0,
+          "bic1": 21906.99327068208,
+          "bic2": -61837.397843485334,
+          "delta_bic_2minus1": -83744.39111416742,
+          "bimodality_coefficient": 0.5310326152519392,
+          "gmm_separation_sd": 1.9054630837168502,
+          "gmm_min_weight": 0.44764799199034355,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        }
+      }
+    },
+    "GSM9751725_EW4_L2": {
+      "n": 11283,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.2811850489033972,
+          "FUSION-IFN": 0.14261424609437945,
+          "FUSION-HYPOX": 0.12220020738511382,
+          "TGFB-IFN": 0.15558719763872125,
+          "TGFB-HYPOX": 0.15885441884900753,
+          "IFN-HYPOX": 0.12460098924041883
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": 0.2811850489033972,
+            "IFN": 0.14261424609437945,
+            "HYPOX": 0.12220020738511382
+          },
+          "TGFB": {
+            "FUSION": 0.2811850489033972,
+            "TGFB": 1.0,
+            "IFN": 0.15558719763872125,
+            "HYPOX": 0.15885441884900753
+          },
+          "IFN": {
+            "FUSION": 0.14261424609437945,
+            "TGFB": 0.15558719763872128,
+            "IFN": 1.0,
+            "HYPOX": 0.12460098924041883
+          },
+          "HYPOX": {
+            "FUSION": 0.12220020738511381,
+            "TGFB": 0.15885441884900753,
+            "IFN": 0.12460098924041883,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.164173684685173,
+        "frac_cells_ge2_active_gt0": 0.5888504830275636,
+        "frac_cells_ge2_active_gt0.5": 0.10085970043428166,
+        "mean_n_active_gt0": 1.8337321634317114
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.0276875,
+          "dip_p": 0.0,
+          "bic1": 14757.277325230461,
+          "bic2": 14197.722072934854,
+          "delta_bic_2minus1": -559.5552522956077,
+          "bimodality_coefficient": 0.30880718649763456,
+          "gmm_separation_sd": 0.9020126673531051,
+          "gmm_min_weight": 0.3325050266253307,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.0185625,
+          "dip_p": 0.0,
+          "bic1": 16875.60473414381,
+          "bic2": 16696.293568252615,
+          "delta_bic_2minus1": -179.31116589119483,
+          "bimodality_coefficient": 0.40252552313241174,
+          "gmm_separation_sd": 2.1245184166678914,
+          "gmm_min_weight": 0.47507111851933054,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.05166430683512138,
+          "dip_p": 0.0,
+          "bic1": 14781.684765236467,
+          "bic2": 9891.853516372756,
+          "delta_bic_2minus1": -4889.831248863711,
+          "bimodality_coefficient": 0.3194585549923532,
+          "gmm_separation_sd": 1.3949391795016224,
+          "gmm_min_weight": 0.2599454231176094,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.0589463462880378,
+          "dip_p": 0.0,
+          "bic1": 17296.915272766237,
+          "bic2": -36860.032142148695,
+          "delta_bic_2minus1": -54156.94741491493,
+          "bimodality_coefficient": 0.28140817636452686,
+          "gmm_separation_sd": 2.1353195373914327,
+          "gmm_min_weight": 0.45271609862947754,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": true
+        }
+      }
+    },
+    "GSM9751727_EW4_L3": {
+      "n": 14192,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": -0.2956258969397437,
+          "FUSION-IFN": -0.004484212534521475,
+          "FUSION-HYPOX": 0.051801126910844854,
+          "TGFB-IFN": 0.1299603305014017,
+          "TGFB-HYPOX": 0.1016389009319926,
+          "IFN-HYPOX": 0.07366244857794721
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 0.9999999999999999,
+            "TGFB": -0.2956258969397437,
+            "IFN": -0.004484212534521475,
+            "HYPOX": 0.051801126910844854
+          },
+          "TGFB": {
+            "FUSION": -0.2956258969397437,
+            "TGFB": 1.0,
+            "IFN": 0.1299603305014017,
+            "HYPOX": 0.1016389009319926
+          },
+          "IFN": {
+            "FUSION": -0.004484212534521475,
+            "TGFB": 0.1299603305014017,
+            "IFN": 1.0,
+            "HYPOX": 0.07366244857794721
+          },
+          "HYPOX": {
+            "FUSION": 0.051801126910844854,
+            "TGFB": 0.1016389009319926,
+            "IFN": 0.07366244857794721,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.009492116241320195,
+        "frac_cells_ge2_active_gt0": 0.5260710259301015,
+        "frac_cells_ge2_active_gt0.5": 0.1020293122886133,
+        "mean_n_active_gt0": 1.5863866967305524
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.04294743454469409,
+          "dip_p": 0.0,
+          "bic1": 22869.356478367536,
+          "bic2": 21805.930201621188,
+          "delta_bic_2minus1": -1063.4262767463479,
+          "bimodality_coefficient": 0.4458334097802045,
+          "gmm_separation_sd": 2.00253871959764,
+          "gmm_min_weight": 0.4367310770766477,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": true
+        },
+        "TGFB": {
+          "dip": 0.030067020272533582,
+          "dip_p": 0.0,
+          "bic1": 25633.86151164659,
+          "bic2": -30242.950946288816,
+          "delta_bic_2minus1": -55876.812457935404,
+          "bimodality_coefficient": 0.6005085268676257,
+          "gmm_separation_sd": 2.2653787067142566,
+          "gmm_min_weight": 0.37185810228710703,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.04437150808043082,
+          "dip_p": 0.0,
+          "bic1": 18329.4468412751,
+          "bic2": 15544.58732440236,
+          "delta_bic_2minus1": -2784.8595168727406,
+          "bimodality_coefficient": 0.31446685526925927,
+          "gmm_separation_sd": 54.01601667301067,
+          "gmm_min_weight": 0.0001409244644870351,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.04300079387424374,
+          "dip_p": 0.0,
+          "bic1": 20743.410581475673,
+          "bic2": -85114.5640625618,
+          "delta_bic_2minus1": -105857.97464403747,
+          "bimodality_coefficient": 0.4499602009749854,
+          "gmm_separation_sd": 2.190572971361496,
+          "gmm_min_weight": 0.34602437931806124,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": true
+        }
+      }
+    },
+    "GSM9751729_EW4_L4": {
+      "n": 14014,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.09022221509954496,
+          "FUSION-IFN": 0.09252240933983949,
+          "FUSION-HYPOX": 0.09660019397755311,
+          "TGFB-IFN": 0.2691732076043294,
+          "TGFB-HYPOX": 0.23657019647710875,
+          "IFN-HYPOX": 0.22033417717664822
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": 0.09022221509954496,
+            "IFN": 0.09252240933983949,
+            "HYPOX": 0.09660019397755311
+          },
+          "TGFB": {
+            "FUSION": 0.09022221509954496,
+            "TGFB": 1.0,
+            "IFN": 0.2691732076043294,
+            "HYPOX": 0.23657019647710875
+          },
+          "IFN": {
+            "FUSION": 0.0925224093398395,
+            "TGFB": 0.26917320760432933,
+            "IFN": 0.9999999999999999,
+            "HYPOX": 0.22033417717664822
+          },
+          "HYPOX": {
+            "FUSION": 0.09660019397755312,
+            "TGFB": 0.23657019647710875,
+            "IFN": 0.2203341771766482,
+            "HYPOX": 0.9999999999999999
+          }
+        },
+        "mean_pairwise_rho": 0.16757039994583733,
+        "frac_cells_ge2_active_gt0": 0.5318966747538176,
+        "frac_cells_ge2_active_gt0.5": 0.10760667903525047,
+        "mean_n_active_gt0": 1.7061509918652775
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.065125,
+          "dip_p": 0.0,
+          "bic1": 17204.68728152572,
+          "bic2": 16568.78578108083,
+          "delta_bic_2minus1": -635.9015004448884,
+          "bimodality_coefficient": 0.3835374756640933,
+          "gmm_separation_sd": 1.4278970890843015,
+          "gmm_min_weight": 0.4042796267274992,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.03475491286399237,
+          "dip_p": 0.0,
+          "bic1": 22662.17276592882,
+          "bic2": 21487.244077782376,
+          "delta_bic_2minus1": -1174.9286881464432,
+          "bimodality_coefficient": 0.4704518127408452,
+          "gmm_separation_sd": 2.397034310763922,
+          "gmm_min_weight": 0.4948044394995202,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.045345343966170945,
+          "dip_p": 0.0,
+          "bic1": 18419.8681043555,
+          "bic2": 7981.53958592621,
+          "delta_bic_2minus1": -10438.32851842929,
+          "bimodality_coefficient": 0.2777328880096433,
+          "gmm_separation_sd": 1.3844498007263701,
+          "gmm_min_weight": 0.12480978679669524,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.038521819341067604,
+          "dip_p": 0.0,
+          "bic1": 21590.802493379677,
+          "bic2": -74803.09883851175,
+          "delta_bic_2minus1": -96393.90133189142,
+          "bimodality_coefficient": 0.29325159329795675,
+          "gmm_separation_sd": 1.9469838000849804,
+          "gmm_min_weight": 0.38744733942337356,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        }
+      }
+    }
+  },
+  "patient_provenance": {
+    "n_cells_total": 6228,
+    "n_genes": 22639,
+    "missing_module_genes": [],
+    "broad_cell_type_counts": {
+      "Ewing sarcoma": 5253,
+      "T": 488,
+      "Myeloid": 224,
+      "Fibroblast": 141,
+      "Endothelial": 68,
+      "B": 34,
+      "Osteoclast": 20
+    },
+    "scevan_class_counts": {
+      "tumor": 4581,
+      "normal": 1256,
+      "filtered": 391
+    },
+    "n_patients": 7,
+    "patients": [
+      "001_Primary",
+      "005_Primary",
+      "010_Primary",
+      "038_Primary",
+      "051_Primary",
+      "061_Primary",
+      "066_Primary"
+    ]
+  },
+  "patient_malignant": {
+    "n": 5253,
+    "coexp": {
+      "spearman": {
+        "FUSION-TGFB": -0.09824277638614451,
+        "FUSION-IFN": 0.17370988639423657,
+        "FUSION-HYPOX": -0.08450915636622526,
+        "TGFB-IFN": 0.022262774708772002,
+        "TGFB-HYPOX": 0.07536595124545797,
+        "IFN-HYPOX": 0.04659977710871581
+      },
+      "spearman_matrix": {
+        "FUSION": {
+          "FUSION": 0.9999999999999999,
+          "TGFB": -0.09824277638614451,
+          "IFN": 0.17370988639423657,
+          "HYPOX": -0.08450915636622526
+        },
+        "TGFB": {
+          "FUSION": -0.09824277638614451,
+          "TGFB": 0.9999999999999998,
+          "IFN": 0.022262774708772002,
+          "HYPOX": 0.07536595124545797
+        },
+        "IFN": {
+          "FUSION": 0.17370988639423654,
+          "TGFB": 0.022262774708772002,
+          "IFN": 1.0,
+          "HYPOX": 0.04659977710871581
+        },
+        "HYPOX": {
+          "FUSION": -0.08450915636622526,
+          "TGFB": 0.07536595124545797,
+          "IFN": 0.04659977710871581,
+          "HYPOX": 0.9999999999999999
+        }
+      },
+      "mean_pairwise_rho": 0.022531076117468764,
+      "frac_cells_ge2_active_gt0": 0.5212259661146011,
+      "frac_cells_ge2_active_gt0.5": 0.06777079763944413,
+      "mean_n_active_gt0": 1.5830953740719589
+    },
+    "disc": {
+      "FUSION": {
+        "dip": 0.007805063773082048,
+        "dip_p": 0.03542510090676143,
+        "bic1": 6928.478930360152,
+        "bic2": 6965.594295061169,
+        "delta_bic_2minus1": 37.115364701016915,
+        "bimodality_coefficient": 0.2635682013787407,
+        "gmm_separation_sd": 0.9733121536558004,
+        "gmm_min_weight": 0.4859556762249245,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": false,
+        "discrete_subclone_signature": false
+      },
+      "TGFB": {
+        "dip": 0.022696688502593834,
+        "dip_p": 0.0,
+        "bic1": 4649.159411014112,
+        "bic2": -34745.50981283002,
+        "delta_bic_2minus1": -39394.66922384413,
+        "bimodality_coefficient": 0.5742689588978611,
+        "gmm_separation_sd": 1.8324535119197736,
+        "gmm_min_weight": 0.3107815278038035,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": true,
+        "discrete_subclone_signature": false
+      },
+      "IFN": {
+        "dip": 0.040320270789622414,
+        "dip_p": 0.0,
+        "bic1": 7137.711682568287,
+        "bic2": 3806.461597339437,
+        "delta_bic_2minus1": -3331.25008522885,
+        "bimodality_coefficient": 0.49513119792084076,
+        "gmm_separation_sd": 1.3609336879544012,
+        "gmm_min_weight": 0.12076813738090429,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": false,
+        "discrete_subclone_signature": false
+      },
+      "HYPOX": {
+        "dip": 0.06182766503099904,
+        "dip_p": 0.0,
+        "bic1": 10579.080841916682,
+        "bic2": 6146.741679632987,
+        "delta_bic_2minus1": -4432.339162283695,
+        "bimodality_coefficient": 0.6388796614378316,
+        "gmm_separation_sd": 1.8135217767689382,
+        "gmm_min_weight": 0.13124641977340207,
+        "unimodal_by_dip": false,
+        "bimodal_by_bc": true,
+        "discrete_subclone_signature": false
+      }
+    },
+    "state": {
+      "pc1_var_frac": 0.30120527562990923,
+      "var_explained": {
+        "PC1": 0.30120527562990923,
+        "PC2": 0.25703736325278204,
+        "PC3": 0.22830840327720092,
+        "PC4": 0.2134489578401079
+      },
+      "pc1_loadings": {
+        "FUSION": -0.6260564369702082,
+        "TGFB": 0.43197979301091727,
+        "IFN": -0.2889864535001266,
+        "HYPOX": 0.5813205878444623
+      },
+      "pc1_module_corr": {
+        "FUSION": -0.6871867357329011,
+        "TGFB": 0.47415978230070144,
+        "IFN": -0.31720408245116394,
+        "HYPOX": 0.638082724791434
+      },
+      "delta_bic_pc1_2minus1": -655.7035131247703,
+      "delta_bic_4d_2minus1": -47579.71859537648,
+      "bic_pc1": {
+        "bic1": 15903.298572100479,
+        "bic2": 15247.595058975709
+      },
+      "bic_4d": {
+        "bic1": 59566.941140619725,
+        "bic2": 11987.222545243245
+      }
+    },
+    "markov": {
+      "label": "MODELLED",
+      "states": {
+        "LOW": "PC1<=0",
+        "HIGH": "PC1>0"
+      },
+      "stationary_pi": {
+        "LOW": 0.5594898153436132,
+        "HIGH": 0.4405101846563868
+      },
+      "state_separation_L": 1.6429823635108778,
+      "diffusion_proxy_D": 0.08021181896656383,
+      "mixing_time_tau_steps": 16.826641519830307,
+      "q01_per_step": 0.026179329020425298,
+      "q10_per_step": 0.033250236815483995,
+      "half_life_steps": 11.66333912776329,
+      "assumption_hours_per_step": 24.0,
+      "mixing_time_tau_hours_assumed": 403.8393964759274,
+      "half_life_hours_assumed": 279.92013906631894,
+      "transition_matrix_per_step": {
+        "P": [
+          [
+            0.9738206709795747,
+            0.026179329020425298
+          ],
+          [
+            0.033250236815483995,
+            0.966749763184516
+          ]
+        ],
+        "order": [
+          "LOW",
+          "HIGH"
+        ]
+      },
+      "assumptions": [
+        "Memoryless, time-homogeneous two-state CTMC.",
+        "1-D diffusion along PC1 of the four module scores.",
+        "D is a neighbour-difference proxy, not a measured RNA velocity.",
+        "One neighbour step == one cell generation (24 h) is an explicit prior, not a measurement; the step-unit rates are the primary modelled output.",
+        "Cross-sectional data cannot identify the true dwell time; the rate is extrapolated from the continuous gradient under these assumptions."
+      ]
+    }
+  },
+  "patient_scevan_tumor_sensitivity": {
+    "n": 4581,
+    "coexp": {
+      "spearman": {
+        "FUSION-TGFB": -0.1317932851875083,
+        "FUSION-IFN": 0.1430893600382473,
+        "FUSION-HYPOX": -0.13813845958271606,
+        "TGFB-IFN": 0.01918247207968759,
+        "TGFB-HYPOX": 0.058964800186745894,
+        "IFN-HYPOX": 0.022313678284145343
+      },
+      "spearman_matrix": {
+        "FUSION": {
+          "FUSION": 1.0,
+          "TGFB": -0.1317932851875083,
+          "IFN": 0.1430893600382473,
+          "HYPOX": -0.13813845958271606
+        },
+        "TGFB": {
+          "FUSION": -0.13179328518750832,
+          "TGFB": 1.0,
+          "IFN": 0.01918247207968759,
+          "HYPOX": 0.058964800186745894
+        },
+        "IFN": {
+          "FUSION": 0.1430893600382473,
+          "TGFB": 0.01918247207968759,
+          "IFN": 1.0,
+          "HYPOX": 0.022313678284145343
+        },
+        "HYPOX": {
+          "FUSION": -0.13813845958271606,
+          "TGFB": 0.058964800186745894,
+          "IFN": 0.022313678284145343,
+          "HYPOX": 0.9999999999999998
+        }
+      },
+      "mean_pairwise_rho": -0.004396905696899705,
+      "frac_cells_ge2_active_gt0": 0.5529360401659026,
+      "frac_cells_ge2_active_gt0.5": 0.06963545077493997,
+      "mean_n_active_gt0": 1.651167867277887
+    },
+    "state": {
+      "pc1_var_frac": 0.31110830696792235,
+      "var_explained": {
+        "PC1": 0.31110830696792235,
+        "PC2": 0.25485295823571036,
+        "PC3": 0.2287395405537415,
+        "PC4": 0.2052991942426258
+      },
+      "pc1_loadings": {
+        "FUSION": -0.6414985744322428,
+        "TGFB": 0.43695997622171523,
+        "IFN": -0.18908123671022936,
+        "HYPOX": 0.6014930125162296
+      },
+      "pc1_module_corr": {
+        "FUSION": -0.7156183940050758,
+        "TGFB": 0.4874470636275871,
+        "IFN": -0.21092799944383944,
+        "HYPOX": 0.6709905224701376
+      },
+      "delta_bic_pc1_2minus1": -662.57612469167,
+      "delta_bic_4d_2minus1": -40810.22296774859,
+      "bic_pc1": {
+        "bic1": 14018.948125837289,
+        "bic2": 13356.372001145619
+      },
+      "bic_4d": {
+        "bic1": 51899.55424645864,
+        "bic2": 11089.331278710051
+      }
+    }
+  },
+  "patient_per_patient": {
+    "001_Primary": {
+      "n": 160,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.04609762458968961,
+          "FUSION-IFN": 0.021662866364357734,
+          "FUSION-HYPOX": -0.019940517379408794,
+          "TGFB-IFN": 0.0030697730584232194,
+          "TGFB-HYPOX": 0.11396532479396203,
+          "IFN-HYPOX": 0.03656099768445056
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": 0.04609762458968961,
+            "IFN": 0.021662866364357734,
+            "HYPOX": -0.019940517379408794
+          },
+          "TGFB": {
+            "FUSION": 0.04609762458968961,
+            "TGFB": 1.0,
+            "IFN": 0.0030697730584232194,
+            "HYPOX": 0.11396532479396203
+          },
+          "IFN": {
+            "FUSION": 0.02166286636435773,
+            "TGFB": 0.0030697730584232194,
+            "IFN": 1.0,
+            "HYPOX": 0.03656099768445056
+          },
+          "HYPOX": {
+            "FUSION": -0.019940517379408794,
+            "TGFB": 0.11396532479396203,
+            "IFN": 0.03656099768445056,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.033569344851912396,
+        "frac_cells_ge2_active_gt0": 0.71875,
+        "frac_cells_ge2_active_gt0.5": 0.1125,
+        "mean_n_active_gt0": 2.06875
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.019727154669194738,
+          "dip_p": 0.9673402951700696,
+          "bic1": 96.08521204424036,
+          "bic2": 111.96475959074667,
+          "delta_bic_2minus1": 15.879547546506302,
+          "bimodality_coefficient": 0.2966075884399133,
+          "gmm_separation_sd": 1.3476963800323227,
+          "gmm_min_weight": 0.4020481072816463,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.038186208616803295,
+          "dip_p": 0.09258500932599023,
+          "bic1": 342.97766004625055,
+          "bic2": -576.030683670707,
+          "delta_bic_2minus1": -919.0083437169576,
+          "bimodality_coefficient": 0.6866326607373286,
+          "gmm_separation_sd": 2.4490247602067314,
+          "gmm_min_weight": 0.4939296328628953,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.071875,
+          "dip_p": 4.986184650945802e-06,
+          "bic1": 243.55641699385455,
+          "bic2": 221.30607102457503,
+          "delta_bic_2minus1": -22.250345969279522,
+          "bimodality_coefficient": 0.37313691138493954,
+          "gmm_separation_sd": 1.0197218171686726,
+          "gmm_min_weight": 0.11360975254076221,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.071875,
+          "dip_p": 4.986184650945802e-06,
+          "bic1": 115.66968446599085,
+          "bic2": 101.6965482968902,
+          "delta_bic_2minus1": -13.973136169100655,
+          "bimodality_coefficient": 0.49758960909388583,
+          "gmm_separation_sd": 2.403144230547356,
+          "gmm_min_weight": 0.2169042240651826,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        }
+      }
+    },
+    "005_Primary": {
+      "n": 1524,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.006133034211452758,
+          "FUSION-IFN": 0.18631859614700338,
+          "FUSION-HYPOX": -0.21571475647273497,
+          "TGFB-IFN": 0.09753293338264708,
+          "TGFB-HYPOX": 0.13893417273113093,
+          "IFN-HYPOX": -0.045143966147582044
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": 0.006133034211452758,
+            "IFN": 0.18631859614700338,
+            "HYPOX": -0.21571475647273497
+          },
+          "TGFB": {
+            "FUSION": 0.006133034211452758,
+            "TGFB": 1.0,
+            "IFN": 0.09753293338264708,
+            "HYPOX": 0.13893417273113093
+          },
+          "IFN": {
+            "FUSION": 0.18631859614700338,
+            "TGFB": 0.0975329333826471,
+            "IFN": 1.0,
+            "HYPOX": -0.045143966147582044
+          },
+          "HYPOX": {
+            "FUSION": -0.21571475647273497,
+            "TGFB": 0.13893417273113093,
+            "IFN": -0.045143966147582044,
+            "HYPOX": 0.9999999999999999
+          }
+        },
+        "mean_pairwise_rho": 0.02801000230865286,
+        "frac_cells_ge2_active_gt0": 0.520997375328084,
+        "frac_cells_ge2_active_gt0.5": 0.07939632545931759,
+        "mean_n_active_gt0": 1.606955380577428
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.006561679790026247,
+          "dip_p": 0.9737106285156012,
+          "bic1": 1209.8498916500641,
+          "bic2": 1238.2026948749085,
+          "delta_bic_2minus1": 28.352803224844365,
+          "bimodality_coefficient": 0.2292346747807281,
+          "gmm_separation_sd": 0.8497295874246381,
+          "gmm_min_weight": 0.4639898545279499,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.03701918753682114,
+          "dip_p": 0.0,
+          "bic1": 1254.189739410048,
+          "bic2": -7891.926946484762,
+          "delta_bic_2minus1": -9146.11668589481,
+          "bimodality_coefficient": 0.40721785009397754,
+          "gmm_separation_sd": 1.9463375149134234,
+          "gmm_min_weight": 0.41971197363898133,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "IFN": {
+          "dip": 0.042745704110738664,
+          "dip_p": 0.0,
+          "bic1": 2635.2943616054145,
+          "bic2": 1097.6161470164204,
+          "delta_bic_2minus1": -1537.678214588994,
+          "bimodality_coefficient": 0.6251981646373621,
+          "gmm_separation_sd": 1.6052419234079531,
+          "gmm_min_weight": 0.09710199869647931,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.03871081380201707,
+          "dip_p": 0.0,
+          "bic1": 4417.050380990458,
+          "bic2": 3288.6275806723256,
+          "delta_bic_2minus1": -1128.422800318132,
+          "bimodality_coefficient": 0.6491351061322244,
+          "gmm_separation_sd": 1.906126157819655,
+          "gmm_min_weight": 0.3782881461745579,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": false
+        }
+      }
+    },
+    "010_Primary": {
+      "n": 843,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.09562997714798753,
+          "FUSION-IFN": 0.061726011001747495,
+          "FUSION-HYPOX": 0.0026764429416679214,
+          "TGFB-IFN": 0.024190900076406032,
+          "TGFB-HYPOX": 0.06902595079647789,
+          "IFN-HYPOX": -0.019012482779968153
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": 0.09562997714798753,
+            "IFN": 0.061726011001747495,
+            "HYPOX": 0.0026764429416679214
+          },
+          "TGFB": {
+            "FUSION": 0.09562997714798754,
+            "TGFB": 1.0,
+            "IFN": 0.024190900076406032,
+            "HYPOX": 0.06902595079647789
+          },
+          "IFN": {
+            "FUSION": 0.061726011001747495,
+            "TGFB": 0.024190900076406032,
+            "IFN": 1.0,
+            "HYPOX": -0.019012482779968153
+          },
+          "HYPOX": {
+            "FUSION": 0.002676442941667921,
+            "TGFB": 0.06902595079647789,
+            "IFN": -0.019012482779968153,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.03903946653071979,
+        "frac_cells_ge2_active_gt0": 0.28944246737841045,
+        "frac_cells_ge2_active_gt0.5": 0.02372479240806643,
+        "mean_n_active_gt0": 1.0201660735468565
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.01720047449584816,
+          "dip_p": 0.09152054357517136,
+          "bic1": 707.3539503757604,
+          "bic2": 722.105577883668,
+          "delta_bic_2minus1": 14.751627507907642,
+          "bimodality_coefficient": 0.30388344450408594,
+          "gmm_separation_sd": 1.1804077523394814,
+          "gmm_min_weight": 0.4655375354504832,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.046743562761831434,
+          "dip_p": 0.0,
+          "bic1": 1123.5637311699563,
+          "bic2": -4635.78502347474,
+          "delta_bic_2minus1": -5759.348754644697,
+          "bimodality_coefficient": 0.6847030317097238,
+          "gmm_separation_sd": 2.60753602783655,
+          "gmm_min_weight": 0.38925310266124397,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.05712001188700542,
+          "dip_p": 0.0,
+          "bic1": 410.60732503148233,
+          "bic2": -4528.892485477997,
+          "delta_bic_2minus1": -4939.499810509479,
+          "bimodality_coefficient": 0.6020095063142432,
+          "gmm_separation_sd": 2.2776364665388975,
+          "gmm_min_weight": 0.42031378125722085,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "HYPOX": {
+          "dip": 0.0969662645003636,
+          "dip_p": 0.0,
+          "bic1": 244.18200350137883,
+          "bic2": 250.0795079284781,
+          "delta_bic_2minus1": 5.897504427099278,
+          "bimodality_coefficient": 0.35919992517681476,
+          "gmm_separation_sd": 1.4964846973536288,
+          "gmm_min_weight": 0.3127723248156722,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        }
+      }
+    },
+    "038_Primary": {
+      "n": 542,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": -0.025798446527005553,
+          "FUSION-IFN": -0.005262951888290543,
+          "FUSION-HYPOX": 0.07922269920916881,
+          "TGFB-IFN": 0.09548090027054208,
+          "TGFB-HYPOX": 0.07776660014795998,
+          "IFN-HYPOX": 0.047325165912940746
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 0.9999999999999998,
+            "TGFB": -0.025798446527005553,
+            "IFN": -0.005262951888290543,
+            "HYPOX": 0.07922269920916881
+          },
+          "TGFB": {
+            "FUSION": -0.02579844652700555,
+            "TGFB": 1.0,
+            "IFN": 0.09548090027054208,
+            "HYPOX": 0.07776660014795998
+          },
+          "IFN": {
+            "FUSION": -0.005262951888290544,
+            "TGFB": 0.09548090027054208,
+            "IFN": 0.9999999999999998,
+            "HYPOX": 0.047325165912940746
+          },
+          "HYPOX": {
+            "FUSION": 0.07922269920916883,
+            "TGFB": 0.07776660014795998,
+            "IFN": 0.04732516591294075,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.044788994520885916,
+        "frac_cells_ge2_active_gt0": 0.4280442804428044,
+        "frac_cells_ge2_active_gt0.5": 0.14022140221402213,
+        "mean_n_active_gt0": 1.4206642066420665
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.026752767527675275,
+          "dip_p": 0.008693666533830968,
+          "bic1": 1096.4844067133458,
+          "bic2": 1113.9360678085677,
+          "delta_bic_2minus1": 17.45166109522188,
+          "bimodality_coefficient": 0.2900525979600174,
+          "gmm_separation_sd": 1.0019761310230495,
+          "gmm_min_weight": 0.4396038969612586,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.02060722473599089,
+          "dip_p": 0.12131818772255976,
+          "bic1": 326.593987372481,
+          "bic2": -5268.026939401782,
+          "delta_bic_2minus1": -5594.620926774263,
+          "bimodality_coefficient": 0.8560571562892348,
+          "gmm_separation_sd": 4.29460357867922,
+          "gmm_min_weight": 0.11808495248648974,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": false
+        },
+        "IFN": {
+          "dip": 0.05330299564848581,
+          "dip_p": 0.0,
+          "bic1": 951.758970097591,
+          "bic2": -2634.901089788255,
+          "delta_bic_2minus1": -3586.660059885846,
+          "bimodality_coefficient": 0.6459925505044696,
+          "gmm_separation_sd": 2.3801679563036924,
+          "gmm_min_weight": 0.41900517281686095,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "HYPOX": {
+          "dip": 0.040304046831961274,
+          "dip_p": 3.900395546874158e-06,
+          "bic1": 638.1711835440922,
+          "bic2": -3771.049046415321,
+          "delta_bic_2minus1": -4409.220229959413,
+          "bimodality_coefficient": 0.7295078193661366,
+          "gmm_separation_sd": 1.9170879091633992,
+          "gmm_min_weight": 0.2788056736268903,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": false
+        }
+      }
+    },
+    "051_Primary": {
+      "n": 44,
+      "skipped": "below min_n"
+    },
+    "061_Primary": {
+      "n": 1834,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": 0.018060316189843193,
+          "FUSION-IFN": 0.0782963478246631,
+          "FUSION-HYPOX": -0.04174036156798473,
+          "TGFB-IFN": 0.01988951270465417,
+          "TGFB-HYPOX": -0.005213332768587951,
+          "IFN-HYPOX": 0.05289265130633761
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 0.9999999999999998,
+            "TGFB": 0.018060316189843193,
+            "IFN": 0.0782963478246631,
+            "HYPOX": -0.04174036156798473
+          },
+          "TGFB": {
+            "FUSION": 0.018060316189843193,
+            "TGFB": 1.0,
+            "IFN": 0.01988951270465417,
+            "HYPOX": -0.005213332768587951
+          },
+          "IFN": {
+            "FUSION": 0.07829634782466312,
+            "TGFB": 0.01988951270465417,
+            "IFN": 1.0,
+            "HYPOX": 0.05289265130633761
+          },
+          "HYPOX": {
+            "FUSION": -0.04174036156798473,
+            "TGFB": -0.005213332768587951,
+            "IFN": 0.05289265130633761,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": 0.02036418894815423,
+        "frac_cells_ge2_active_gt0": 0.6155943293347873,
+        "frac_cells_ge2_active_gt0.5": 0.03435114503816794,
+        "mean_n_active_gt0": 1.7748091603053435
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.006142586169919326,
+          "dip_p": 0.9633256375103303,
+          "bic1": 861.9184667543167,
+          "bic2": 899.5883047682319,
+          "delta_bic_2minus1": 37.66983801391518,
+          "bimodality_coefficient": 0.2786542016795391,
+          "gmm_separation_sd": 1.304923419883304,
+          "gmm_min_weight": 0.49667114013950203,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.033284506309677296,
+          "dip_p": 0.0,
+          "bic1": -1821.8610560670625,
+          "bic2": -15366.113429847013,
+          "delta_bic_2minus1": -13544.252373779951,
+          "bimodality_coefficient": 0.6654498016331418,
+          "gmm_separation_sd": 2.468542508513304,
+          "gmm_min_weight": 0.22384380269533108,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": false
+        },
+        "IFN": {
+          "dip": 0.05433658764676202,
+          "dip_p": 0.0,
+          "bic1": 2057.8564938448667,
+          "bic2": 843.8263176142192,
+          "delta_bic_2minus1": -1214.0301762306476,
+          "bimodality_coefficient": 0.4682644101160719,
+          "gmm_separation_sd": 1.393394117529257,
+          "gmm_min_weight": 0.057530033673825455,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.007906215921483098,
+          "dip_p": 0.6801346852811923,
+          "bic1": 400.84277539197797,
+          "bic2": 121.3910103408165,
+          "delta_bic_2minus1": -279.4517650511615,
+          "bimodality_coefficient": 0.43554513955409846,
+          "gmm_separation_sd": 1.7117890453615974,
+          "gmm_min_weight": 0.266896182270966,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        }
+      }
+    },
+    "066_Primary": {
+      "n": 306,
+      "coexp": {
+        "spearman": {
+          "FUSION-TGFB": -0.08283386657107285,
+          "FUSION-IFN": -0.03917765437726546,
+          "FUSION-HYPOX": -0.03235551317613255,
+          "TGFB-IFN": -0.052184086661600196,
+          "TGFB-HYPOX": -0.03571170769181246,
+          "IFN-HYPOX": 0.03328736945653774
+        },
+        "spearman_matrix": {
+          "FUSION": {
+            "FUSION": 1.0,
+            "TGFB": -0.08283386657107285,
+            "IFN": -0.03917765437726546,
+            "HYPOX": -0.03235551317613255
+          },
+          "TGFB": {
+            "FUSION": -0.08283386657107286,
+            "TGFB": 0.9999999999999998,
+            "IFN": -0.052184086661600196,
+            "HYPOX": -0.03571170769181246
+          },
+          "IFN": {
+            "FUSION": -0.03917765437726546,
+            "TGFB": -0.05218408666160019,
+            "IFN": 1.0,
+            "HYPOX": 0.03328736945653774
+          },
+          "HYPOX": {
+            "FUSION": -0.03235551317613255,
+            "TGFB": -0.03571170769181245,
+            "IFN": 0.03328736945653774,
+            "HYPOX": 1.0
+          }
+        },
+        "mean_pairwise_rho": -0.034829243170224296,
+        "frac_cells_ge2_active_gt0": 0.6470588235294118,
+        "frac_cells_ge2_active_gt0.5": 0.16013071895424835,
+        "mean_n_active_gt0": 1.8888888888888888
+      },
+      "disc": {
+        "FUSION": {
+          "dip": 0.012309714343843038,
+          "dip_p": 0.9926709092765901,
+          "bic1": 276.3981533838851,
+          "bic2": 294.2679365267851,
+          "delta_bic_2minus1": 17.86978314290002,
+          "bimodality_coefficient": 0.3440018888632968,
+          "gmm_separation_sd": 1.7797733105874594,
+          "gmm_min_weight": 0.4304183918647506,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "TGFB": {
+          "dip": 0.02534973246114091,
+          "dip_p": 0.18858609894014322,
+          "bic1": 579.3476740067359,
+          "bic2": -1725.754890226653,
+          "delta_bic_2minus1": -2305.102564233389,
+          "bimodality_coefficient": 0.6347412013494161,
+          "gmm_separation_sd": 2.0520043872116958,
+          "gmm_min_weight": 0.35312507970024704,
+          "unimodal_by_dip": true,
+          "bimodal_by_bc": true,
+          "discrete_subclone_signature": true
+        },
+        "IFN": {
+          "dip": 0.0691718205338116,
+          "dip_p": 0.0,
+          "bic1": 103.3171334937355,
+          "bic2": 91.05567104777143,
+          "delta_bic_2minus1": -12.26146244596407,
+          "bimodality_coefficient": 0.4451057657795422,
+          "gmm_separation_sd": 1.9988698228270525,
+          "gmm_min_weight": 0.3852918983112979,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        },
+        "HYPOX": {
+          "dip": 0.06775100932191236,
+          "dip_p": 0.0,
+          "bic1": 132.1496265876603,
+          "bic2": 72.15623091027247,
+          "delta_bic_2minus1": -59.993395677387824,
+          "bimodality_coefficient": 0.5484543173107257,
+          "gmm_separation_sd": 2.38216853979786,
+          "gmm_min_weight": 0.25528828268904313,
+          "unimodal_by_dip": false,
+          "bimodal_by_bc": false,
+          "discrete_subclone_signature": false
+        }
+      }
+    }
+  },
+  "verdict": {
+    "verdict": "continuous",
+    "patient_coexp_frac": 0.5212259661146011,
+    "patient_pc1_delta_bic": -655.7035131247703,
+    "patient_n_bc_bimodal_modules": 2,
+    "patient_n_discrete_subclone_signatures": 0,
+    "patient_max_gmm_separation_sd": 1.8324535119197736,
+    "continuous_votes": 2,
+    "discrete_votes": 0,
+    "reasons": [
+      "co-expression 0.52 >= 0.3 (modules coexist in cells)",
+      "0/4 modules show a well-separated balanced 2-comp solution (max separation 1.83 SD)",
+      "2/4 modules mildly bimodal by Sarle BC (>0.555) -- a continuous distribution with skew, not fixed subclones"
+    ],
+    "delta_bic_convention": "BIC(2comp) - BIC(1comp); < -10 discrete, > +10 continuous",
+    "large_n_caveat": "At n~5e3-5e4 the dip p-value and |DeltaBIC| are degenerate (any non-Gaussian marginal rejects unimodality / favours 2 comps); verdict rests on co-expression, Sarle BC and GMM separation, which are scale-free."
+  }
+}
