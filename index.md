@@ -37,7 +37,7 @@ Reproducibility · Independent validation · Biological plausibility · Uncertai
 - **DLBCL cohort-recycling audit.** 271/307 “validation” rows in a 33-gene palmitoylation PRS paper are GSE10846 arrays; the 706-patient claim resolves to 439 patients.
 - **Ewing ES-002 — positive.** Fusion-active, TGFβ, IFN and hypoxia modules are continuous, near-independent axes that coexist within cells instead of fixed subclones (ρ 0.023; 52% ≥2 modules; 0/4 discrete; co-expression below the independent expectation).
 - **Ewing ES-007 — positive (power-limited).** An adaptive JAK1/STAT6/GAS6/TAM module predicts doxorubicin resistance beyond proliferation (partial ρ +0.602, p 0.072, LOO-stable; ρ −0.205 with G2M).
-- **Ewing ES-004.** A state-resolved surface-antigen map across Ewing transcriptional states (FUSION, TGFB, IFN, HYPOX, PROLIF, HYBRID): seven of eight candidate antigens vary by state (eta^2 >= 0.05), the state effect survives a patient random effect for six, and CD99 and STEAP1 lead the ranking. [LaTeX source](https://github.com/darkrai0501/Bio_Lab/tree/main/preprints/ES-004).
+- **Ewing ES-004.** A state-resolved surface-antigen map across Ewing transcriptional states (FUSION, TGFB, IFN, HYPOX, PROLIF, HYBRID): seven of eight candidate antigens vary by state (eta^2 >= 0.05), the state effect survives a patient random effect for six, and CD99 and STEAP1 lead the ranking. [PDF](https://github.com/darkrai0501/Bio_Lab/blob/main/preprints/ES-004/ES_004.pdf) · [LaTeX source](https://github.com/darkrai0501/Bio_Lab/tree/main/preprints/ES-004).
 
 ## Positive hints
 
