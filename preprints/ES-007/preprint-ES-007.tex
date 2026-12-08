@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\gene}[1]{\textit{#1}}
+
+\title{\textbf{An exploration of JAK1/STAT6/GAS6/TAM expression module associated with relative doxorubicin resistance in Ewing sarcoma cell lines}}
+
+\author{Richik Chakraborty}
+\date{November 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Ewing sarcoma is treated with multi-agent chemotherapy in which doxorubicin and vincristine are backbone agents, and chemo-resistance remains the dominant problem in metastatic and relapsed disease. Yu et al.\ reported that chemotherapy activates a JAK1/STAT6/GAS6/TAM (AXL/MERTK/TYRO3) signaling program that supports chemo-resistance in Ewing models. We asked whether baseline expression of that pathway's components tracks relative chemotherapy response across Ewing cell lines, independently of a proliferation score.
+
+\noindent\textbf{Design.} A six-gene ADAPTIVE module (\gene{JAK1}, \gene{STAT6}, \gene{GAS6}, \gene{AXL}, \gene{MERTK}, \gene{TYRO3}) and the MSigDB Hallmark G2M checkpoint module (198 of 200 genes present) were scored as per-gene within-set $z$-scores across 19 Ewing cell lines and joined to PRISM 24q2 log2 relative viability. The primary endpoint, set in an analysis plan written before the analysis, was the partial Spearman correlation between ADAPTIVE and doxorubicin adjusting for G2M (11 lines), with 1,000 permutations, leave-one-line-out refitting and a power calculation. Fifteen drugs with at least five evaluable lines formed a secondary panel.
+
+\noindent\textbf{Results.} For doxorubicin the partial $\rho$ was \textbf{+0.602} (permutation $p=$ \textbf{0.072}; zero-order $\rho=0.518$, $p=0.102$): a higher ADAPTIVE score went with higher relative viability, that is, relative resistance, after adjusting for G2M. The primary result did not reach $p<0.05$. Its 95\% interval is wide, and its lower limit is at or near zero: about $-0.1$ by a Fisher approximation and 0.02 by percentile bootstrap. The module was essentially unrelated to G2M ($\rho=-0.205$), and leave-one-line-out partial $\rho$ ranged 0.456--0.696 with no sign flips. In the secondary panel, methotrexate gave partial $\rho$ +0.750 (unadjusted permutation $p=0.019$) and gemcitabine +0.513; vincristine +0.375, etoposide +0.192, ifosfamide +0.089, cyclophosphamide $-0.094$, cisplatin $-0.290$ and topotecan $-0.396$. Eight of 15 drugs had a positive partial $\rho$, which is the number expected by chance, and no secondary result survives correction for 15 comparisons.
+
+\noindent\textbf{Conclusions.} The point estimate is large and sign-stable, but the study cannot confirm or exclude an association: with $n=11$ it can detect only $|\rho_{\mathrm{partial}}|\geq0.758$ at 80\% power. We present the module as a hypothesis for testing in a larger drug panel and in patient material, not as a finding.
+
+\noindent\textbf{Limits.} In vitro, cross-sectional, baseline expression only; a six-gene RNA score rather than a pathway-activity measurement; one proliferation covariate and no growth-rate measurement; no patient data and no causal claim.
+
+\medskip
+\noindent\textbf{Keywords:} Ewing sarcoma; chemo-resistance; doxorubicin; JAK1; STAT6; GAS6; TAM receptors; PRISM; DepMap
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Ewing sarcoma and the chemotherapy backbone}
+
+Ewing sarcoma is a bone and soft-tissue tumor defined by a fusion transcription factor, most commonly EWSR1::FLI1 \cite{yu2024}, and treated with alternating multi-agent chemotherapy. The standard backbone pairs vincristine, doxorubicin and cyclophosphamide with ifosfamide and etoposide \cite{grier2003}. Outcomes remain poor in metastatic and relapsed disease \cite{gaspar2015}, and approximately half of patients are reported to relapse and die of disease attributed to chemo-resistance \cite{yu2024}. A baseline marker of relative resistance would therefore be useful even before any new drug is available.
+
+\subsection{The adaptive JAK1/STAT6/GAS6/TAM program}
+
+Yu et al.\ used phospho-profiling to show that Ewing sarcoma cells treated with chemotherapeutic agents activate the TAM kinases (TYRO3, AXL, MERTK), augmenting Akt and ERK signaling \cite{yu2024}. Mechanistically, chemotherapy-induced phosphorylation of JAK1 allows its activation, STAT6 translocates to the nucleus, and transcription and secretion of the TAM ligand GAS6 follow. Inhibition of JAK1 or of the TAM kinases sensitized Ewing sarcoma to chemotherapy in vitro and in vivo \cite{yu2024}. The program is thus a \emph{drug-induced} survival response, and much of the evidence for it is post-translational (kinase phosphorylation) rather than transcriptional.
+
+That induction motivates a baseline question, which we state as a hypothesis rather than a result of Yu et al. If the program is a survival adaptation, a line that already sits high on its components before treatment may have less headroom to adapt, or may carry a constitutively active version of the pathway, and may be relatively less sensitive to the same drug. A baseline RNA score of the pathway's components is only an indirect proxy for induced pathway activity, and the analysis below should be read with that in mind.
+
+\subsection{The proliferation problem}
+
+Viability measured over a few days after drug exposure depends on how fast cells divide, so any expression score that tracks cell-cycle activity can correlate with relative viability without reflecting a resistance mechanism. An expression module proposed as a predictor of drug response therefore needs to be shown to be more than a cell-cycle readout. Here we report the zero-order and G2M-adjusted correlations side by side, and the module's own correlation with the G2M score.
+
+\subsection{This study}
+
+We report an analysis, specified before it was run, of a frozen six-gene ADAPTIVE module and a frozen G2M proliferation module in the 19 Ewing cell-line models that have both expression and a quality-controlled dependency screen, joined to PRISM 24q2 log2 relative viability. Doxorubicin is the primary endpoint because it is a standard-of-care anthracycline and is present for 11 of the 19 lines. Fifteen drugs with at least five evaluable lines form a descriptive secondary panel. The analysis is cross-sectional, in vitro and observational. It makes no clinical or causal claim, and we report a power calculation so that the primary permutation $p$-value can be read correctly.
+
+\section{Results}
+
+\subsection{Analysis set and frozen scores}
+
+The join starts from 34 Ewing models, keeps 26 with expression, and keeps 19 with expression plus a quality-controlled two-dose dependency (2DS) gene-effect screen. The 2DS is a DepMap gene-effect screen that we used as an inclusion filter for the Ewing set; it does not measure drug sensitivity. Relaxing the criterion to all Ewing lines with expression and doxorubicin data is a possible sensitivity analysis that was not run. Doxorubicin is present for 11 of the 19 lines, and 16 of 19 carry a PRISM 24q2 primary readout.
+
+\begin{table}[ht]
+\centering\small
+\caption{Frozen scores.}\label{tab:scores}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Score & Genes & Coverage & Role\\
+\midrule
+ADAPTIVE & \gene{JAK1}, \gene{STAT6}, \gene{GAS6}, \gene{AXL}, \gene{MERTK}, \gene{TYRO3} & 6/6 & Pathway components named by Yu et al.\ \cite{yu2024}\\
+G2M & \texttt{HALLMARK\_G2M\_CHECKPOINT} \cite{liberzon2015} & 198/200 & Proliferation covariate only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both scores are per-gene within-set $z$-scores across the 19 Ewing lines, and the module score is the mean $z$ over the genes present. No gene selection was performed for this analysis.
+
+\subsection{Primary endpoint: doxorubicin}\label{sec:primary}
+
+\begin{table}[ht]
+\centering\small
+\caption{Primary endpoint, ADAPTIVE versus doxorubicin (PRISM 24q2).}\label{tab:primary}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+$n$ (Ewing lines with doxorubicin) & 11\\
+Spearman $\rho$ (ADAPTIVE, doxorubicin) & 0.518 ($p=0.102$)\\
+\textbf{Partial $\rho$ (given G2M)} & \textbf{0.602} (parametric $p=0.065$)\\
+Permutation $p$ (1,000 permutations) & \textbf{0.072}\\
+Cohen's $d$ (module-high versus module-low tertile) & 1.33\\
+Leave-one-line-out partial $\rho$ range & 0.456 to 0.696 (0 sign flips)\\
+Mean doxorubicin viability, module-high tertile & $-3.61$\\
+Mean doxorubicin viability, module-low tertile & $-5.37$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The readout orientation is an assumption of the assay and is stated at every use. PRISM 24q2 primary values are log2 relative viability, and more negative means more sensitive \cite{corsello2020}. A positive module--drug correlation therefore reads as a higher ADAPTIVE score associating with higher relative viability, which we call \emph{relative resistance} as shorthand; it is not an IC50 shift and not a patient response. On this reading the module-high tertile (mean $-3.61$) is less sensitive than the module-low tertile (mean $-5.37$), which is the same statement as the positive partial $\rho$.
+
+Three cautions apply. First, the primary result did not reach $p<0.05$ by permutation (0.072) or by the parametric test (0.065). Second, the two interval estimates for the partial $\rho$ disagree at the margin. A Fisher-transformation approximation with eight degrees of freedom gives about $-0.1$ to $0.9$, which includes zero. A percentile bootstrap (10,000 resamples of the 11 lines, seed 20261203) gives 0.021 to 0.957, which only just excludes it. The percentile bootstrap is known to be anti-conservative at $n=11$ and is not a hypothesis test, so the permutation $p=0.072$ remains the primary inference and the lower limit should be read as being at or near zero. Third, both tertile means are strongly negative. If the values are on a log2 scale relative to control, they correspond to roughly 8\% and 2\% of control viability, so both groups are strongly sensitive and the difference is one of degree. The tertile comparison involves roughly four lines per group, so Cohen's $d$ \cite{cohen1988} is a very noisy summary and is shown for completeness only.
+
+\subsection{Secondary panel: available chemotherapy drugs}
+
+\begin{table}[ht]
+\centering\small
+\caption{Secondary panel. SoC marks agents in the standard Ewing sarcoma regimen. All $p$-values are unadjusted permutation $p$-values.}\label{tab:panel}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Drug & $n$ & SoC & Spearman $\rho$ & Partial $\rho$ (G2M) & Perm.\ $p$ & Cohen's $d$ (hi--lo)\\
+\midrule
+doxorubicin & 11 & yes & 0.518 & \textbf{0.602} & 0.072 & 1.33\\
+etoposide & 11 & yes & 0.209 & 0.192 & 0.610 & 0.77\\
+vincristine & 11 & yes & 0.382 & 0.375 & 0.273 & $-0.15$\\
+ifosfamide & 11 & yes & 0.091 & 0.089 & 0.818 & 0.26\\
+cyclophosphamide & 11 & yes & $-0.091$ & $-0.094$ & 0.789 & $-0.55$\\
+dactinomycin & 5 & yes & 0.000 & $-0.153$ & 0.757 & 0.28\\
+methotrexate & 11 & no & 0.718 & \textbf{0.750} & 0.019 & 3.26\\
+gemcitabine & 11 & no & 0.391 & \textbf{0.513} & 0.138 & 0.54\\
+cisplatin & 11 & no & $-0.264$ & $-0.290$ & 0.408 & $-0.85$\\
+carboplatin & 11 & no & $-0.082$ & $-0.024$ & 0.942 & 0.06\\
+irinotecan & 11 & no & $-0.045$ & $-0.082$ & 0.798 & 0.01\\
+topotecan & 10 & no & $-0.333$ & $-0.396$ & 0.270 & $-0.95$\\
+paclitaxel & 11 & no & 0.255 & 0.231 & 0.500 & 0.66\\
+melphalan & 11 & no & 0.173 & 0.193 & 0.584 & 0.18\\
+temozolomide & 11 & no & 0.009 & $-0.014$ & 0.967 & 0.06\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Eight of the 15 testable drugs have a positive (resistance-direction) partial $\rho$; the strongest three are methotrexate (0.750), doxorubicin (0.602) and gemcitabine (0.513). Eight of 15 is the number expected by chance: if each drug were equally likely to be positive or negative, the probability of eight or more positives out of 15 is exactly 0.50. The drugs are not independent, because cell-line sensitivity tends to be correlated across drugs, so this is only a rough reference. The smallest $p$-value in the panel (methotrexate, 0.019) would be 0.29 after Bonferroni correction for 15 drugs. We therefore make no multiplicity-corrected claim for any secondary result.
+
+\subsection{Patterns across SOC agents}
+
+Among the six standard-of-care agents, the partial $\rho$ is positive for three (doxorubicin 0.602, vincristine 0.375, etoposide 0.192), near zero for two (ifosfamide 0.089, cyclophosphamide $-0.094$) and negative for one at $n=5$ (dactinomycin $-0.153$). The two strongest non-standard associations are methotrexate (0.750) and gemcitabine (0.513). The negative end of the panel contains cisplatin ($-0.290$) and topotecan ($-0.396$), with carboplatin near zero ($-0.024$).
+
+At $n=11$ the study cannot distinguish a true null from a modest effect for any single drug, and it cannot distinguish a drug-specific association from a general line-level effect. One possible reading is that the module marks relative resistance to a subset of agents rather than to chemotherapy as a class; this is a hypothesis for a larger panel, not a conclusion.
+
+\subsection{Specificity relative to a proliferation score}
+
+Three observations argue against the association being a simple proliferation proxy in this set. The zero-order correlation (0.518) is weaker than the G2M-adjusted partial (0.602), so adjustment did not remove the association. The module's own correlation with the G2M score is $\rho=-0.205$, essentially unrelated and slightly negative. And a score that tracked proliferation would be expected to lose its association after adjustment, which this one did not.
+
+The limits are substantial. The change from 0.518 to 0.602 is small relative to the uncertainty at $n=11$ and should not be read as a strengthening. G2M is a checkpoint module, not a growth-rate measurement, and the design has one proliferation covariate and no direct doubling-time measurement, so ``independent of proliferation'' means independent of the G2M score and not of all possible proliferation axes.
+
+\subsection{Stability}
+
+Leave-one-line-out refitting of the primary partial correlation gives a range of 0.456 to 0.696 with no sign flips. The sign is stable across all 11 deletions. At $n=11$ a stable sign is expected for a correlation of this size, and the range of magnitudes shows that no single line is responsible for it; neither is a substitute for confirmation.
+
+\subsection{Power}
+
+\begin{table}[ht]
+\centering\small
+\caption{Power at $\alpha=0.05$ for $n=11$ (two-sided, one covariate).}\label{tab:power}
+\begin{tabular}{@{}cc@{}}
+\toprule
+True $|\rho_{\mathrm{partial}}|$ & Power\\
+\midrule
+0.30 & 0.141\\
+0.40 & 0.224\\
+0.50 & 0.342\\
+0.60 & 0.500\\
+0.70 & 0.689\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The minimum detectable $|\rho_{\mathrm{partial}}|$ at 80\% power is 0.758. The power at the observed 0.602 is 0.505, but power computed at the observed effect is a function of the observed $p$-value and carries no independent information, so it is given only for completeness. The relevant point is that the analysis plan's effect floor of 0.3 is below what 11 lines can resolve. By the plan's decision rule the result was classified as an underpowered, suggestive result (effect at or above the 0.3 floor, sign-stable under leave-one-out, permutation $p$ in $[0.05,0.1)$). That classification is not a confirmation, and a small sample makes the point estimate itself imprecise as well as the $p$-value large.
+
+\section{Discussion}
+
+\subsection{A new hypothesis}
+
+Within these 11 cell lines, a frozen six-gene module of JAK1/STAT6/GAS6/TAM pathway components has a large positive association with relative doxorubicin viability in PRISM. This association is **not** explained by a G2M score. The primary test, however, did not reach conventional significance, the interval for the effect is wide with a lower limit at or near zero, and the study had minimal power to detect an effect of the size observed. We therefore treat the result as a hypothesis worth testing and not strictly as evidence that the program marks resistance. It does not establish that the program causes resistance, that it operates in patients, or that it is specific to doxorubicin.
+
+\subsection{Descriptive panel}
+
+The panel adds little weight to the primary result. Eight of 15 positive signs is what chance would give, the drugs are correlated, and the strongest association is for methotrexate, a non-standard agent whose unadjusted $p=0.019$ does not survive correction for 15 comparisons. That methotrexate gives a larger association than the pre-specified primary may reflect a general line-level effect as easily as a pathway-specific one.
+
+\subsection{Alternative explanations}
+
+Several explanations are not excluded by a six-gene baseline RNA score at $n=11$. The module may mark a lineage or differentiation state that also governs drug response, rather than an adaptive program. It is a baseline RNA measure of pathway components, whereas the induction described by Yu et al.\ is largely phosphorylation-based \cite{yu2024}, so it does not measure induced activity. Doxorubicin sensitivity may depend on factors that were not modeled, such as drug efflux, TP53 status or fusion type; with 11 lines, any one such factor could produce a correlation of this size. PRISM relative viability reflects growth rate as well as drug effect, and only one proliferation covariate was used.
+
+\subsection{What we aim to test next}
+
+\textbf{A larger set of lines and drugs.} The binding constraint is 11 lines with doxorubicin. Relaxing the inclusion criteria to all Ewing lines with expression and doxorubicin data would be the first step, and a second sensitivity resource (for example GDSC or CTRP) would raise $n$ per drug and allow the panel-wide direction to be tested rather than described. Multi-concentration summaries (such as area under the curve) would be preferable to a single-concentration value.
+
+\textbf{Per-gene and covariate analyses.} Per-gene correlations and leave-one-gene-out refitting would show whether one gene (for example \gene{AXL}) drives the module, and adjustment for growth rate, TP53 status and efflux-pump expression would test the alternatives above.
+
+\textbf{A patient cohort with pre-treatment material.} The only way to move from an in-vitro association to a patient-level one is a public or custodian-supplied Ewing cohort with baseline expression and chemotherapy response.
+
+\textbf{A matched early-treatment measurement.} Only the baseline half of the underlying question was run. Serial expression or phospho-protein measurements from the same models before and during drug exposure would test the induction claim directly instead of inferring it from baseline rank.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item \textbf{Small $n$.} $n=11$ for the primary endpoint. The study can detect only $|\rho_{\mathrm{partial}}|\geq0.758$ at 80\% power, the primary permutation $p$ is 0.072, and the 95\% interval for the effect is wide with a lower limit at or near zero.
+\item \textbf{Multiplicity.} One primary endpoint was specified. The 15-drug panel is descriptive and uncorrected. The same 19-line set was also used by the authors for two earlier, unpublished analyses (a fusion-output score and an OXPHOS/ROS score), and the number of hypotheses tested on this set is not adjusted for.
+\item \textbf{Inclusion criterion.} The 19-line set is defined by a dependency-screen quality criterion that is unrelated to drug sensitivity and may have limited $n$ for doxorubicin.
+\item \textbf{Outcome-annotated cohort not run.} A public outcome-annotated Ewing expression cohort named in the analysis plan (GEO GSE17679, \emph{Inflammatory gene profiling of Ewing sarcoma family of tumors}; SuperSeries, 117 samples) was not available locally and was not used, so leave-one-line-out is the only sensitivity analysis performed.
+\item \textbf{One proliferation covariate.} ``Independent of proliferation'' means independent of the G2M checkpoint score. There is no growth-rate or doubling-time measurement.
+\item \textbf{Tumor burden not assessed.} The underlying question also concerned tumor burden; the in-vitro analysis has no tumor-burden measurement.
+\item \textbf{In vitro and cross-sectional.} Cell-line models, baseline expression only, no matched pre- and post-treatment material, so the early-treatment half of the question is untested.
+\item \textbf{RNA module, not pathway activity.} Six-gene RNA $z$-score; the induction described by Yu et al.\ is largely phosphorylation-based.
+\item \textbf{Readout.} PRISM 24q2 primary values are log2 relative viability at a single dose. The resistance reading depends on that orientation, and a single-concentration value is not an IC50 or an area under the curve.
+\item \textbf{Tertile effect sizes.} Cohen's $d$ between tertiles uses about four lines per group and is very imprecise.
+\item \textbf{Permutation scheme.} The permutation test shuffles the drug readout alone, which does not preserve its association with G2M; a residual-permutation scheme would be an alternative. With a weak module--G2M correlation ($-0.205$) the difference is expected to be small, but it was not checked.
+\item \textbf{Status of the analysis plan.} The plan was written and committed to a private repository before the analysis, but on the same day and by the same people who ran it. It is a time-stamped analysis plan, not an independently registered pre-registration. A public deposit (OSF or Zenodo) is pending.
+\item \textbf{No patient data and no causal claim.} Nothing here is a patient prediction, a therapeutic target or a mechanism.
+\end{itemize}
+
+\section{Methods}
+
+\subsection{Data}
+
+Expression and dependency data for Ewing models were taken from a local DepMap cache \cite{ghandi2019}, and drug sensitivity from PRISM 24q2 primary screen data \cite{corsello2020}. The analysis set is the 19 Ewing models with expression and a quality-controlled two-dose dependency screen (see Section~\ref{sec:primary} for the doxorubicin subset). Doxorubicin is present for 11 of the 19, and 16 of 19 carry a PRISM primary readout. No new data were generated.
+
+\subsection{Scores}
+
+Two scores were frozen in the analysis plan, with no new gene selection. ADAPTIVE is the mean within-set $z$-score of \gene{JAK1}, \gene{STAT6}, \gene{GAS6}, \gene{AXL}, \gene{MERTK} and \gene{TYRO3} (6/6 present). G2M is the mean within-set $z$-score of the genes of the MSigDB Hallmark G2M checkpoint set \cite{liberzon2015} (\texttt{HALLMARK\_G2M\_CHECKPOINT}; 198/200 present) and is used only as the proliferation covariate. Per-gene $z$-scores are computed across the 19 Ewing lines, and the module score is the mean $z$ over the genes present.
+
+\subsection{Statistics}
+
+The primary statistic is the partial Spearman correlation between ADAPTIVE and doxorubicin adjusting for G2M, with a permutation $p$-value from 1,000 permutations. The partial Spearman correlation is computed by rank-transforming the module, drug and G2M values, regressing the module and drug ranks on the G2M rank with an intercept, and taking the Pearson correlation of the residuals. The parametric $p$-value uses a $t$ approximation with $n-3=8$ degrees of freedom (two-sided $p=0.065$ for $\rho=0.602$). The permutation test permutes the drug readout 1,000 times, recomputes the partial correlation, and reports $(b+1)/(1{,}000+1)$ where $b$ is the number of permutations with $|\rho|\geq|\rho_{\mathrm{obs}}|$. The zero-order Spearman correlation, the parametric $p$-value of the partial correlation, Cohen's $d$ between module-high and module-low tertiles \cite{cohen1988}, and the leave-one-line-out partial $\rho$ are reported alongside. The secondary panel repeats the same statistics for the 15 drugs with at least five evaluable lines; no multiplicity claim is made for it. Power was computed at $\alpha=0.05$ for $n=11$ (eight degrees of freedom) and is reported as a grid over the true $|\rho_{\mathrm{partial}}|$ together with the minimum detectable effect at 80\% power. Two interval estimates for the primary partial $\rho$ were added after the analysis plan and are not part of it: a Fisher-transformation approximation with eight degrees of freedom, and a percentile bootstrap with 10,000 resamples (seed 20261203).
+
+\subsection{Analysis plan and reproducibility}
+
+The frozen scores, the primary endpoint and the list of claims not to be made were written down and committed before the analysis (commit \texttt{96d7bf5}). Because the plan was written and executed on the same day by the same authors, we describe it as a time-stamped analysis plan rather than an independent pre-registration; a public deposit (OSF or Zenodo) is pending. The analysis was run with a fixed random seed (20261202) and without network access, using \texttt{scripts/ewings/q\_ew7\_es007.py}; unit tests accompany the script. Software: Python 3.13.2, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1.
+
+\section*{Data and code availability}
+
+All input data are public (DepMap and PRISM). No new data were generated. The analysis script, the bootstrap script, the analysis plan, the unit tests and the machine-readable results are in the private Bio Lab repository (\url{https://github.com/darkrai0501/BioLab}, commit \texttt{2c20824}); the public manuscript site is \url{https://github.com/darkrai0501/Bio_Lab}.
+
+\section*{Ethics statement}
+
+This study re-analyzed publicly available cell-line data; no new human or animal data were generated.
+
+\section*{Competing interests}
+The authors declare no competing interests.
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Use of AI tools}
+AI tools (Claude Sonnet 5.5 (Max) by Anthropic and Grammarly) were used to assist with data acquisition, code drafting and manuscript editing; all analyses, interpretations and claims were reviewed and verified by the authors.
+
+\section*{Acknowledgements}
+We thank the investigators and consortia who generated and shared the DepMap and PRISM resources.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{yu2024}
+Yu L, Deng Y, Wang X, Santos C, Davis IJ, Earp HS, Liu P.
+Co-targeting JAK1/STAT6/GAS6/TAM signaling improves chemotherapy efficacy in Ewing sarcoma.
+\emph{Nat Commun.} 2024;15:5292. doi:10.1038/s41467-024-49667-2.
+
+\bibitem{grier2003}
+Grier HE, et al.
+Addition of ifosfamide and etoposide to standard chemotherapy for Ewing's sarcoma and primitive neuroectodermal tumor of bone.
+\emph{N Engl J Med.} 2003;348(8):694--701.
+
+\bibitem{gaspar2015}
+Gaspar N, Hawkins DS, Dirksen U, et al.
+Ewing sarcoma: current management and future approaches through collaboration.
+\emph{J Clin Oncol.} 2015;33(27):3036--3046.
+
+\bibitem{corsello2020}
+Corsello SM, Nagari RT, Spangler RD, et al.
+Discovering the anticancer potential of non-oncology drugs by systematic viability profiling.
+\emph{Nat Cancer.} 2020;1:235--248.
+
+\bibitem{ghandi2019}
+Ghandi M, Huang FW, Jan\'e-Valbuena J, et al.
+Next-generation characterization of the Cancer Cell Line Encyclopedia.
+\emph{Nature.} 2019;569:503--508.
+
+\bibitem{liberzon2015}
+Liberzon A, Birger C, Thorvaldsd\'ottir H, Ghandi M, Mesirov JP, Tamayo P.
+The Molecular Signatures Database Hallmark gene set collection.
+\emph{Cell Syst.} 2015;1(6):417--425.
+
+\bibitem{cohen1988}
+Cohen J.
+\emph{Statistical Power Analysis for the Behavioral Sciences}, 2nd ed.
+Hillsdale, NJ: Lawrence Erlbaum Associates; 1988.
+
+\end{thebibliography}
+
+\end{document}
