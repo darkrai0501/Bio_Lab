@@ -1,0 +1,3645 @@
+{
+  "design": "research-questions/ewings/Q-EW4-es004-surface-antigen-design.md",
+  "seed": 20261201,
+  "antigens": [
+    "STEAP1",
+    "CD99",
+    "IL1RAP",
+    "ENPP1",
+    "CDH11",
+    "CD276",
+    "LOXHD1",
+    "TSPAN8"
+  ],
+  "modules": {
+    "FUSION": [
+      "NKX2-2",
+      "CD99",
+      "CAV1",
+      "STEAP1",
+      "FLI1"
+    ],
+    "TGFB": [
+      "TGFB2",
+      "TGFBR2",
+      "SMAD7",
+      "SERPINE1",
+      "CCN2"
+    ],
+    "IFN": [
+      "STAT1",
+      "IRF1",
+      "ISG15",
+      "IFIT1",
+      "CXCL10"
+    ],
+    "HYPOX": [
+      "VEGFA",
+      "SLC2A1",
+      "BNIP3",
+      "CA9"
+    ],
+    "PROLIF": "HALLMARK_G2M_CHECKPOINT"
+  },
+  "state_rule": {
+    "hybrid_z": 0.5,
+    "hybrid_min_modules": 2,
+    "dominant": "argmax module score",
+    "hybrid": ">=2 modules > 0.5 SD above dataset mean"
+  },
+  "rna_protein_assumption": "MODELLED: antigen RNA is treated as a monotone (not linear) proxy for relative surface-protein abundance across states within one platform. No absolute protein abundance, surface density or accessibility is claimed.",
+  "non_claims": [
+    "No protein-level claim: antigen RNA is a MODELLED monotone proxy for relative surface-protein abundance across states, not a measurement of protein.",
+    "No absolute protein abundance, surface density or accessibility is claimed.",
+    "No therapeutic recommendation and no target-selection decision is made.",
+    "No causal claim is made or implied.",
+    "No new gene selection: the four Q-EW2 modules are frozen; PROLIF is the established MSigDB HALLMARK_G2M_CHECKPOINT set (as used by Q-EW1).",
+    "The 8 antigens are fixed by the design; CD99 is not measurable on the two GPL5175 array cohorts (absent from the platform annotation).",
+    "CD99 and STEAP1 are members of the frozen FUSION module, so their enrichment in the FUSION state is partly definitional; the non-trivial signal is their relative depletion in the HYPOX / IFN / HYBRID states."
+  ],
+  "bulk_provenance": {
+    "GSE17618": {
+      "n_samples": 44,
+      "n_genes": 22880,
+      "antigens_present": [
+        "STEAP1",
+        "CD99",
+        "IL1RAP",
+        "ENPP1",
+        "CDH11",
+        "CD276",
+        "LOXHD1",
+        "TSPAN8"
+      ],
+      "antigens_missing": []
+    },
+    "GSE63155": {
+      "n_samples": 46,
+      "n_genes": 17324,
+      "antigens_present": [
+        "STEAP1",
+        "IL1RAP",
+        "ENPP1",
+        "CDH11",
+        "CD276",
+        "LOXHD1",
+        "TSPAN8"
+      ],
+      "antigens_missing": [
+        "CD99"
+      ]
+    },
+    "GSE63156": {
+      "n_samples": 39,
+      "n_genes": 17324,
+      "antigens_present": [
+        "STEAP1",
+        "IL1RAP",
+        "ENPP1",
+        "CDH11",
+        "CD276",
+        "LOXHD1",
+        "TSPAN8"
+      ],
+      "antigens_missing": [
+        "CD99"
+      ]
+    }
+  },
+  "bulk_per_cohort": {
+    "GSE17618": {
+      "label": "GSE17618",
+      "n": 44,
+      "module_coverage": {
+        "FUSION": {
+          "n_genes": 5,
+          "present": [
+            "NKX2-2",
+            "CD99",
+            "CAV1",
+            "STEAP1",
+            "FLI1"
+          ],
+          "missing": []
+        },
+        "TGFB": {
+          "n_genes": 5,
+          "present": [
+            "TGFB2",
+            "TGFBR2",
+            "SMAD7",
+            "SERPINE1"
+          ],
+          "missing": [
+            "CCN2"
+          ]
+        },
+        "IFN": {
+          "n_genes": 5,
+          "present": [
+            "STAT1",
+            "IRF1",
+            "ISG15",
+            "IFIT1",
+            "CXCL10"
+          ],
+          "missing": []
+        },
+        "HYPOX": {
+          "n_genes": 4,
+          "present": [
+            "VEGFA",
+            "SLC2A1",
+            "BNIP3",
+            "CA9"
+          ],
+          "missing": []
+        },
+        "PROLIF": {
+          "n_genes": 7,
+          "present": [],
+          "missing": [
+            "_",
+            "_",
+            "G",
+            "2",
+            "M",
+            "_",
+            "_"
+          ]
+        }
+      },
+      "state_counts": {
+        "IFN": 3,
+        "TGFB": 10,
+        "HYPOX": 9,
+        "HYBRID": 13,
+        "FUSION": 9
+      },
+      "state_assignment": {
+        "dominant_counts": {
+          "HYPOX": 13,
+          "TGFB": 11,
+          "FUSION": 11,
+          "IFN": 9
+        },
+        "state_counts": {
+          "HYBRID": 13,
+          "TGFB": 10,
+          "HYPOX": 9,
+          "FUSION": 9,
+          "IFN": 3
+        }
+      },
+      "antigen_by_state": {
+        "STEAP1": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 9.811236363636363,
+          "grand_sd": 1.7596884569422704,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 8.077066666666667,
+              "sd": 1.8578162808343923,
+              "log2_diff_vs_grand": -1.7341696969696958,
+              "cohen_d_vs_rest": -1.0720869592841638
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 8.503669999999998,
+              "sd": 2.405761029533528,
+              "log2_diff_vs_grand": -1.307566363636365,
+              "cohen_d_vs_rest": -1.0265516641128425
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 10.008766666666666,
+              "sd": 1.3068139462065744,
+              "log2_diff_vs_grand": 0.1975303030303035,
+              "cohen_d_vs_rest": 0.13809743888802903
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 10.252938461538461,
+              "sd": 1.2234143292022683,
+              "log2_diff_vs_grand": 0.44170209790209825,
+              "cohen_d_vs_rest": 0.352774866122216
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 11.006599999999999,
+              "sd": 0.6859435508844735,
+              "log2_diff_vs_grand": 1.195363636363636,
+              "cohen_d_vs_rest": 0.8887412978692614
+            }
+          },
+          "eta_sq": 0.30728833409787015,
+          "anova_F": 4.325120255557431,
+          "anova_p": 0.005437293931047234,
+          "kruskal_H": 13.939668479668484,
+          "kruskal_p": 0.007490119363024226,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "CD99": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 11.160788636363637,
+          "grand_sd": 0.5896201011961043,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 11.415133333333335,
+              "sd": 0.2261468844210178,
+              "log2_diff_vs_grand": 0.25434469696969764,
+              "cohen_d_vs_rest": 0.45540148782181566
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 11.1008,
+              "sd": 0.40511318583000144,
+              "log2_diff_vs_grand": -0.05998863636363794,
+              "cohen_d_vs_rest": -0.12883411728460656
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 10.654366666666666,
+              "sd": 0.6323014352348095,
+              "log2_diff_vs_grand": -0.5064219696969712,
+              "cohen_d_vs_rest": -1.171922333988828
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 11.319600000000001,
+              "sd": 0.48669053480283214,
+              "log2_diff_vs_grand": 0.15881136363636372,
+              "cohen_d_vs_rest": 0.3793214508463919
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 11.41968888888889,
+              "sd": 0.7251833672328063,
+              "log2_diff_vs_grand": 0.25890025252525284,
+              "cohen_d_vs_rest": 0.5532036595232761
+            }
+          },
+          "eta_sq": 0.22680517564418598,
+          "anova_F": 2.8600171559259935,
+          "anova_p": 0.03596250613044971,
+          "kruskal_H": 9.06592592592591,
+          "kruskal_p": 0.059472604982840474,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "IL1RAP": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 6.016477272727272,
+          "grand_sd": 1.146760010334182,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 5.511299999999999,
+              "sd": 1.4501579948405623,
+              "log2_diff_vs_grand": -0.5051772727272725,
+              "cohen_d_vs_rest": -0.4652045173549471
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 5.608549999999999,
+              "sd": 0.8735233295237295,
+              "log2_diff_vs_grand": -0.4079272727272727,
+              "cohen_d_vs_rest": -0.45837198266166257
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 5.993288888888888,
+              "sd": 1.3041139390832044,
+              "log2_diff_vs_grand": -0.02318838383838351,
+              "cohen_d_vs_rest": -0.024837261627705318
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 6.422661538461536,
+              "sd": 1.2443973819607503,
+              "log2_diff_vs_grand": 0.40618426573426447,
+              "cohen_d_vs_rest": 0.5046332349259939
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 6.0746,
+              "sd": 1.1175616336471115,
+              "log2_diff_vs_grand": 0.05812272727272827,
+              "cohen_d_vs_rest": 0.062273012101726685
+            }
+          },
+          "eta_sq": 0.07966662316033919,
+          "anova_F": 0.8439871848183893,
+          "anova_p": 0.5059022147437309,
+          "kruskal_H": 2.715576275576268,
+          "kruskal_p": 0.6064917289867677,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "ENPP1": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 6.142034090909092,
+          "grand_sd": 1.4738776162563314,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 6.8279,
+              "sd": 1.9966400101169965,
+              "log2_diff_vs_grand": 0.685865909090908,
+              "cohen_d_vs_rest": 0.4918279149601533
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 6.28825,
+              "sd": 1.5757887529389492,
+              "log2_diff_vs_grand": 0.1462159090909081,
+              "cohen_d_vs_rest": 0.12561304289703923
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 5.939233333333333,
+              "sd": 2.0195145177740117,
+              "log2_diff_vs_grand": -0.20280075757575844,
+              "cohen_d_vs_rest": -0.16941460252343205
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 5.711476923076924,
+              "sd": 1.3319812211850974,
+              "log2_diff_vs_grand": -0.430557167832168,
+              "cohen_d_vs_rest": -0.41254574201201427
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 6.575666666666667,
+              "sd": 0.809759870270193,
+              "log2_diff_vs_grand": 0.4336325757575752,
+              "cohen_d_vs_rest": 0.36545287776213675
+            }
+          },
+          "eta_sq": 0.06379293949347654,
+          "anova_F": 0.6643628170512631,
+          "anova_p": 0.6205372342880673,
+          "kruskal_H": 2.64255374255373,
+          "kruskal_p": 0.619303721749511,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "CDH11": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 7.713340909090908,
+          "grand_sd": 1.2607300879609729,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 6.318233333333333,
+              "sd": 2.3353662289528243,
+              "log2_diff_vs_grand": -1.3951075757575753,
+              "cohen_d_vs_rest": -1.2160084939742004
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 7.65291,
+              "sd": 1.3985143676614682,
+              "log2_diff_vs_grand": -0.06043090909090765,
+              "cohen_d_vs_rest": -0.06062557438817479
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 7.835588888888889,
+              "sd": 1.4537228092422265,
+              "log2_diff_vs_grand": 0.12224797979798119,
+              "cohen_d_vs_rest": 0.119241699866196
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 7.8012999999999995,
+              "sd": 0.8632934099520664,
+              "log2_diff_vs_grand": 0.08795909090909149,
+              "cohen_d_vs_rest": 0.0968482129890097
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 7.9962222222222215,
+              "sd": 1.0454882935472996,
+              "log2_diff_vs_grand": 0.2828813131313135,
+              "cohen_d_vs_rest": 0.27739245552556924
+            }
+          },
+          "eta_sq": 0.09767260713233336,
+          "anova_F": 1.0553906786690157,
+          "anova_p": 0.3914618714978392,
+          "kruskal_H": 2.4802745402745643,
+          "kruskal_p": 0.6481713913118741,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "CD276": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 5.065618181818182,
+          "grand_sd": 0.38321503414753205,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 4.9548,
+              "sd": 0.23811612713127997,
+              "log2_diff_vs_grand": -0.11081818181818193,
+              "cohen_d_vs_rest": -0.30413639613925786
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 5.26833,
+              "sd": 0.4241443204329813,
+              "log2_diff_vs_grand": 0.20271181818181816,
+              "cohen_d_vs_rest": 0.6981648428640268
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 4.991544444444445,
+              "sd": 0.2808000850743777,
+              "log2_diff_vs_grand": -0.07407373737373657,
+              "cohen_d_vs_rest": -0.23856186576509758
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 5.0812923076923076,
+              "sd": 0.48458951092916164,
+              "log2_diff_vs_grand": 0.015674125874125977,
+              "cohen_d_vs_rest": 0.05673910430459749
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 4.928755555555556,
+              "sd": 0.2764612500474123,
+              "log2_diff_vs_grand": -0.13686262626262558,
+              "cohen_d_vs_rest": -0.446032881703309
+            }
+          },
+          "eta_sq": 0.10352310226890583,
+          "anova_F": 1.1259077056825562,
+          "anova_p": 0.35837072033136463,
+          "kruskal_H": 4.058518518518497,
+          "kruskal_p": 0.39814415590242475,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "LOXHD1": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 7.052395454545455,
+          "grand_sd": 1.9209780237437941,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 5.869800000000001,
+              "sd": 2.2973233533832365,
+              "log2_diff_vs_grand": -1.1825954545454547,
+              "cohen_d_vs_rest": -0.6546176472013104
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 6.877930000000001,
+              "sd": 1.9682256804035456,
+              "log2_diff_vs_grand": -0.17446545454545426,
+              "cohen_d_vs_rest": -0.1149705372402959
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 6.961777777777778,
+              "sd": 2.083436517378066,
+              "log2_diff_vs_grand": -0.0906176767676774,
+              "cohen_d_vs_rest": -0.05795591351271568
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 6.944361538461537,
+              "sd": 2.091653582112512,
+              "log2_diff_vs_grand": -0.10803391608391788,
+              "cohen_d_vs_rest": -0.07803963254091294
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 7.887111111111112,
+              "sd": 1.529872920739207,
+              "log2_diff_vs_grand": 0.834715656565657,
+              "cohen_d_vs_rest": 0.5471502032089713
+            }
+          },
+          "eta_sq": 0.06772539285576462,
+          "anova_F": 0.7082919295275242,
+          "anova_p": 0.591172083341942,
+          "kruskal_H": 3.174876974876952,
+          "kruskal_p": 0.5289982781203029,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        },
+        "TSPAN8": {
+          "measurable": true,
+          "n": 44,
+          "grand_mean": 9.298536363636364,
+          "grand_sd": 3.386722363214302,
+          "per_state": {
+            "IFN": {
+              "n": 3,
+              "mean": 9.614233333333333,
+              "sd": 4.249505178645313,
+              "log2_diff_vs_grand": 0.3156969696969689,
+              "cohen_d_vs_rest": 0.0977678466933721
+            },
+            "TGFB": {
+              "n": 10,
+              "mean": 8.87052,
+              "sd": 3.633425956250596,
+              "log2_diff_vs_grand": -0.4280163636363632,
+              "cohen_d_vs_rest": -0.1601678455450772
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 8.471811111111112,
+              "sd": 4.848719697622364,
+              "log2_diff_vs_grand": -0.826725252525252,
+              "cohen_d_vs_rest": -0.3021465241245146
+            },
+            "HYBRID": {
+              "n": 13,
+              "mean": 9.947046153846154,
+              "sd": 2.66612349008049,
+              "log2_diff_vs_grand": 0.6485097902097898,
+              "cohen_d_vs_rest": 0.26760308588194415
+            },
+            "FUSION": {
+              "n": 9,
+              "mean": 9.558866666666667,
+              "sd": 2.7839645741280545,
+              "log2_diff_vs_grand": 0.2603303030303028,
+              "cohen_d_vs_rest": 0.09448399463502384
+            }
+          },
+          "eta_sq": 0.02845303256899999,
+          "anova_F": 0.28554159175783983,
+          "anova_p": 0.8855807683307242,
+          "kruskal_H": 0.6411914011914064,
+          "kruskal_p": 0.9583782197963502,
+          "states_scored": [
+            "IFN",
+            "TGFB",
+            "HYPOX",
+            "HYBRID",
+            "FUSION"
+          ]
+        }
+      },
+      "ranking": [
+        {
+          "antigen": "STEAP1",
+          "eta_sq": 0.30728833409787015,
+          "grand_mean": 9.811236363636363,
+          "expression_percentile": 0.8125,
+          "priority_index": 0.2496717714545195
+        },
+        {
+          "antigen": "CD99",
+          "eta_sq": 0.22680517564418598,
+          "grand_mean": 11.160788636363637,
+          "expression_percentile": 0.9375,
+          "priority_index": 0.21262985216642435
+        },
+        {
+          "antigen": "CDH11",
+          "eta_sq": 0.09767260713233336,
+          "grand_mean": 7.713340909090908,
+          "expression_percentile": 0.5625,
+          "priority_index": 0.05494084151193752
+        },
+        {
+          "antigen": "LOXHD1",
+          "eta_sq": 0.06772539285576462,
+          "grand_mean": 7.052395454545455,
+          "expression_percentile": 0.4375,
+          "priority_index": 0.029629859374397022
+        },
+        {
+          "antigen": "ENPP1",
+          "eta_sq": 0.06379293949347654,
+          "grand_mean": 6.142034090909092,
+          "expression_percentile": 0.3125,
+          "priority_index": 0.01993529359171142
+        },
+        {
+          "antigen": "TSPAN8",
+          "eta_sq": 0.02845303256899999,
+          "grand_mean": 9.298536363636364,
+          "expression_percentile": 0.6875,
+          "priority_index": 0.01956145989118749
+        },
+        {
+          "antigen": "IL1RAP",
+          "eta_sq": 0.07966662316033919,
+          "grand_mean": 6.016477272727272,
+          "expression_percentile": 0.1875,
+          "priority_index": 0.0149374918425636
+        },
+        {
+          "antigen": "CD276",
+          "eta_sq": 0.10352310226890583,
+          "grand_mean": 5.065618181818182,
+          "expression_percentile": 0.0625,
+          "priority_index": 0.006470193891806615
+        }
+      ],
+      "depletion_flags": {
+        "STEAP1": [
+          "IFN"
+        ],
+        "CD99": [
+          "HYPOX"
+        ],
+        "IL1RAP": [
+          "IFN"
+        ],
+        "ENPP1": [
+          "HYBRID"
+        ],
+        "CDH11": [
+          "IFN"
+        ],
+        "CD276": [
+          "IFN"
+        ],
+        "LOXHD1": [
+          "IFN"
+        ],
+        "TSPAN8": [
+          "HYPOX"
+        ]
+      }
+    },
+    "GSE63155": {
+      "label": "GSE63155",
+      "n": 46,
+      "module_coverage": {
+        "FUSION": {
+          "n_genes": 5,
+          "present": [
+            "NKX2-2",
+            "CAV1",
+            "STEAP1",
+            "FLI1"
+          ],
+          "missing": [
+            "CD99"
+          ]
+        },
+        "TGFB": {
+          "n_genes": 5,
+          "present": [
+            "TGFB2",
+            "TGFBR2",
+            "SMAD7",
+            "SERPINE1"
+          ],
+          "missing": [
+            "CCN2"
+          ]
+        },
+        "IFN": {
+          "n_genes": 5,
+          "present": [
+            "STAT1",
+            "IRF1",
+            "ISG15",
+            "IFIT1",
+            "CXCL10"
+          ],
+          "missing": []
+        },
+        "HYPOX": {
+          "n_genes": 4,
+          "present": [
+            "VEGFA",
+            "SLC2A1",
+            "BNIP3",
+            "CA9"
+          ],
+          "missing": []
+        },
+        "PROLIF": {
+          "n_genes": 7,
+          "present": [],
+          "missing": [
+            "_",
+            "_",
+            "G",
+            "2",
+            "M",
+            "_",
+            "_"
+          ]
+        }
+      },
+      "state_counts": {
+        "HYBRID": 11,
+        "TGFB": 9,
+        "HYPOX": 9,
+        "FUSION": 10,
+        "IFN": 7
+      },
+      "state_assignment": {
+        "dominant_counts": {
+          "HYPOX": 12,
+          "IFN": 12,
+          "TGFB": 11,
+          "FUSION": 11
+        },
+        "state_counts": {
+          "HYBRID": 11,
+          "FUSION": 10,
+          "TGFB": 9,
+          "HYPOX": 9,
+          "IFN": 7
+        }
+      },
+      "antigen_by_state": {
+        "STEAP1": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 4.853017391304348,
+          "grand_sd": 2.1296713329101467,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 5.766909090909091,
+              "sd": 2.577124475245441,
+              "log2_diff_vs_grand": 0.9138916996047426,
+              "cohen_d_vs_rest": 0.5682834783012758
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 4.203511111111111,
+              "sd": 1.0562348501214638,
+              "log2_diff_vs_grand": -0.6495062801932372,
+              "cohen_d_vs_rest": -0.3750970202718963
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 4.0112,
+              "sd": 1.2369712557290893,
+              "log2_diff_vs_grand": -0.8418173913043487,
+              "cohen_d_vs_rest": -0.4900299699394344
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 5.86171,
+              "sd": 2.762084966289053,
+              "log2_diff_vs_grand": 1.008692608695652,
+              "cohen_d_vs_rest": 0.6112522015179195
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 3.893328571428571,
+              "sd": 1.6535817162695503,
+              "log2_diff_vs_grand": -0.9596888198757774,
+              "cohen_d_vs_rest": -0.5295669003834154
+            }
+          },
+          "eta_sq": 0.17247242331823823,
+          "anova_F": 2.136294171731019,
+          "anova_p": 0.09358011967117134,
+          "kruskal_H": 5.261255611486888,
+          "kruskal_p": 0.26152583023132553,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        },
+        "CD99": {
+          "measurable": false,
+          "reason": "absent from platform"
+        },
+        "IL1RAP": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 7.469339130434783,
+          "grand_sd": 1.2288825242751273,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 7.127854545454545,
+              "sd": 1.3313541830509539,
+              "log2_diff_vs_grand": -0.3414845849802379,
+              "cohen_d_vs_rest": -0.3616036637123579
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 7.239288888888889,
+              "sd": 1.4153682298649746,
+              "log2_diff_vs_grand": -0.23005024154589382,
+              "cohen_d_vs_rest": -0.22859927406629574
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 7.466377777777778,
+              "sd": 1.2228712225514364,
+              "log2_diff_vs_grand": -0.002961352657004923,
+              "cohen_d_vs_rest": -0.002930107793424388
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 8.10141,
+              "sd": 0.9022965051590425,
+              "log2_diff_vs_grand": 0.6320708695652169,
+              "cohen_d_vs_rest": 0.6677783186157266
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 7.402585714285714,
+              "sd": 1.3316543313094573,
+              "log2_diff_vs_grand": -0.06675341614906838,
+              "cohen_d_vs_rest": -0.06267853101900236
+            }
+          },
+          "eta_sq": 0.08328333649561158,
+          "anova_F": 0.9312083362995748,
+          "anova_p": 0.4553630721968477,
+          "kruskal_H": 3.1956926206694902,
+          "kruskal_p": 0.5256269435039835,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        },
+        "ENPP1": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 8.45138695652174,
+          "grand_sd": 2.126645850262465,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 8.703118181818182,
+              "sd": 2.336758996909259,
+              "log2_diff_vs_grand": 0.2517312252964423,
+              "cohen_d_vs_rest": 0.15248863225938197
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 7.7989,
+              "sd": 1.5253962091863214,
+              "log2_diff_vs_grand": -0.6524869565217397,
+              "cohen_d_vs_rest": -0.3774072163138398
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 8.812,
+              "sd": 2.0103985102461652,
+              "log2_diff_vs_grand": 0.36061304347825995,
+              "cohen_d_vs_rest": 0.20690637835249145
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 8.585809999999999,
+              "sd": 2.4244750086702616,
+              "log2_diff_vs_grand": 0.13442304347825917,
+              "cohen_d_vs_rest": 0.07903554160343255
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 8.239042857142858,
+              "sd": 2.6891697968314454,
+              "log2_diff_vs_grand": -0.21234409937888188,
+              "cohen_d_vs_rest": -0.11528547601261482
+            }
+          },
+          "eta_sq": 0.0297798035005802,
+          "anova_F": 0.3146120715506355,
+          "anova_p": 0.8665593615206516,
+          "kruskal_H": 1.9065063213074325,
+          "kruskal_p": 0.7529496715935057,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        },
+        "CDH11": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 9.514154347826087,
+          "grand_sd": 0.7218418051148957,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 9.7967,
+              "sd": 0.6183749639175248,
+              "log2_diff_vs_grand": 0.28254565217391203,
+              "cohen_d_vs_rest": 0.5157035202083258
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 9.322822222222221,
+              "sd": 0.49268321916262203,
+              "log2_diff_vs_grand": -0.19133212560386603,
+              "cohen_d_vs_rest": -0.32508163560614656
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 9.531888888888888,
+              "sd": 0.7343600674131942,
+              "log2_diff_vs_grand": 0.0177345410628007,
+              "cohen_d_vs_rest": 0.029875373159548854
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 9.55716,
+              "sd": 0.8970822905397252,
+              "log2_diff_vs_grand": 0.04300565217391217,
+              "cohen_d_vs_rest": 0.0744904276649969
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 9.231914285714286,
+              "sd": 0.8999197953680307,
+              "log2_diff_vs_grand": -0.28224006211180175,
+              "cohen_d_vs_rest": -0.45736098051994256
+            }
+          },
+          "eta_sq": 0.0745379031851491,
+          "anova_F": 0.825548134577604,
+          "anova_p": 0.5165754456617551,
+          "kruskal_H": 3.681890665609444,
+          "kruskal_p": 0.45076530076285837,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        },
+        "CD276": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 7.09354347826087,
+          "grand_sd": 0.41207868373394624,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 7.184027272727272,
+              "sd": 0.6194632726657959,
+              "log2_diff_vs_grand": 0.09048379446640187,
+              "cohen_d_vs_rest": 0.2844091326368554
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 7.2459,
+              "sd": 0.2384154934143331,
+              "log2_diff_vs_grand": 0.1523565217391294,
+              "cohen_d_vs_rest": 0.4572224298398922
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 6.919555555555555,
+              "sd": 0.22389618750165843,
+              "log2_diff_vs_grand": -0.17398792270531516,
+              "cohen_d_vs_rest": -0.5248907048445688
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 7.023610000000001,
+              "sd": 0.41540548182869863,
+              "log2_diff_vs_grand": -0.06993347826086982,
+              "cohen_d_vs_rest": -0.212937409923502
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 7.07907142857143,
+              "sd": 0.39649295375952437,
+              "log2_diff_vs_grand": -0.014472049689440603,
+              "cohen_d_vs_rest": -0.04051712480839453
+            }
+          },
+          "eta_sq": 0.07960258492187434,
+          "anova_F": 0.8864936842309081,
+          "anova_p": 0.4805705220442017,
+          "kruskal_H": 5.514707001293488,
+          "kruskal_p": 0.23843974376093038,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        },
+        "LOXHD1": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 9.662682608695652,
+          "grand_sd": 2.0770102092341194,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 9.501327272727274,
+              "sd": 2.2641240982291184,
+              "log2_diff_vs_grand": -0.1613553359683788,
+              "cohen_d_vs_rest": -0.09995261926652763
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 9.556011111111111,
+              "sd": 2.3837427936149305,
+              "log2_diff_vs_grand": -0.10667149758454109,
+              "cohen_d_vs_rest": -0.062467288655746536
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 9.9948,
+              "sd": 1.6158804620082514,
+              "log2_diff_vs_grand": 0.33211739130434736,
+              "cohen_d_vs_rest": 0.19503441594894091
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 10.595489999999998,
+              "sd": 1.0716000678632138,
+              "log2_diff_vs_grand": 0.9328073913043458,
+              "cohen_d_vs_rest": 0.5776656145432566
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 8.2938,
+              "sd": 2.8077000902280616,
+              "log2_diff_vs_grand": -1.3688826086956531,
+              "cohen_d_vs_rest": -0.7917608963523535
+            }
+          },
+          "eta_sq": 0.11690877598593176,
+          "anova_F": 1.3569548889965084,
+          "anova_p": 0.26555983541585515,
+          "kruskal_H": 3.549353452591191,
+          "kruskal_p": 0.47041383066225695,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        },
+        "TSPAN8": {
+          "measurable": true,
+          "n": 46,
+          "grand_mean": 8.511152173913045,
+          "grand_sd": 2.9484010797113576,
+          "per_state": {
+            "HYBRID": {
+              "n": 11,
+              "mean": 8.317045454545454,
+              "sd": 3.378524426539976,
+              "log2_diff_vs_grand": -0.19410671936759094,
+              "cohen_d_vs_rest": -0.0846812405685871
+            },
+            "TGFB": {
+              "n": 9,
+              "mean": 8.772666666666666,
+              "sd": 2.552032511548393,
+              "log2_diff_vs_grand": 0.26151449275362104,
+              "cohen_d_vs_rest": 0.10795149695294859
+            },
+            "HYPOX": {
+              "n": 9,
+              "mean": 7.711322222222224,
+              "sd": 3.3162816348953905,
+              "log2_diff_vs_grand": -0.7998299516908212,
+              "cohen_d_vs_rest": -0.3328410374795819
+            },
+            "FUSION": {
+              "n": 10,
+              "mean": 10.4348,
+              "sd": 1.3084350448786777,
+              "log2_diff_vs_grand": 1.9236478260869543,
+              "cohen_d_vs_rest": 0.8682950082944375
+            },
+            "IFN": {
+              "n": 7,
+              "mean": 6.760228571428571,
+              "sd": 3.291207255559519,
+              "log2_diff_vs_grand": -1.750923602484474,
+              "cohen_d_vs_rest": -0.7078165583789434
+            }
+          },
+          "eta_sq": 0.16317811452358696,
+          "anova_F": 1.9987236267303745,
+          "anova_p": 0.11271507888433747,
+          "kruskal_H": 7.16501475705914,
+          "kruskal_p": 0.1274207001300231,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "HYPOX",
+            "FUSION",
+            "IFN"
+          ]
+        }
+      },
+      "ranking": [
+        {
+          "antigen": "LOXHD1",
+          "eta_sq": 0.11690877598593176,
+          "grand_mean": 9.662682608695652,
+          "expression_percentile": 0.9285714285714286,
+          "priority_index": 0.10855814912979378
+        },
+        {
+          "antigen": "TSPAN8",
+          "eta_sq": 0.16317811452358696,
+          "grand_mean": 8.511152173913045,
+          "expression_percentile": 0.6428571428571429,
+          "priority_index": 0.10490021647944878
+        },
+        {
+          "antigen": "CDH11",
+          "eta_sq": 0.0745379031851491,
+          "grand_mean": 9.514154347826087,
+          "expression_percentile": 0.7857142857142857,
+          "priority_index": 0.05856549535976
+        },
+        {
+          "antigen": "IL1RAP",
+          "eta_sq": 0.08328333649561158,
+          "grand_mean": 7.469339130434783,
+          "expression_percentile": 0.35714285714285715,
+          "priority_index": 0.029744048748432707
+        },
+        {
+          "antigen": "CD276",
+          "eta_sq": 0.07960258492187434,
+          "grand_mean": 7.09354347826087,
+          "expression_percentile": 0.21428571428571427,
+          "priority_index": 0.017057696768973073
+        },
+        {
+          "antigen": "ENPP1",
+          "eta_sq": 0.0297798035005802,
+          "grand_mean": 8.45138695652174,
+          "expression_percentile": 0.5,
+          "priority_index": 0.0148899017502901
+        },
+        {
+          "antigen": "STEAP1",
+          "eta_sq": 0.17247242331823823,
+          "grand_mean": 4.853017391304348,
+          "expression_percentile": 0.07142857142857142,
+          "priority_index": 0.012319458808445587
+        }
+      ],
+      "depletion_flags": {
+        "STEAP1": [
+          "HYPOX",
+          "IFN"
+        ],
+        "IL1RAP": [
+          "HYBRID"
+        ],
+        "CDH11": [
+          "IFN"
+        ],
+        "CD276": [
+          "HYPOX"
+        ],
+        "LOXHD1": [
+          "IFN"
+        ],
+        "TSPAN8": [
+          "HYPOX",
+          "IFN"
+        ]
+      }
+    },
+    "GSE63156": {
+      "label": "GSE63156",
+      "n": 39,
+      "module_coverage": {
+        "FUSION": {
+          "n_genes": 5,
+          "present": [
+            "NKX2-2",
+            "CAV1",
+            "STEAP1",
+            "FLI1"
+          ],
+          "missing": [
+            "CD99"
+          ]
+        },
+        "TGFB": {
+          "n_genes": 5,
+          "present": [
+            "TGFB2",
+            "TGFBR2",
+            "SMAD7",
+            "SERPINE1"
+          ],
+          "missing": [
+            "CCN2"
+          ]
+        },
+        "IFN": {
+          "n_genes": 5,
+          "present": [
+            "STAT1",
+            "IRF1",
+            "ISG15",
+            "IFIT1",
+            "CXCL10"
+          ],
+          "missing": []
+        },
+        "HYPOX": {
+          "n_genes": 4,
+          "present": [
+            "VEGFA",
+            "SLC2A1",
+            "BNIP3",
+            "CA9"
+          ],
+          "missing": []
+        },
+        "PROLIF": {
+          "n_genes": 7,
+          "present": [],
+          "missing": [
+            "_",
+            "_",
+            "G",
+            "2",
+            "M",
+            "_",
+            "_"
+          ]
+        }
+      },
+      "state_counts": {
+        "HYBRID": 8,
+        "TGFB": 6,
+        "FUSION": 11,
+        "IFN": 6,
+        "HYPOX": 8
+      },
+      "state_assignment": {
+        "dominant_counts": {
+          "HYPOX": 11,
+          "FUSION": 11,
+          "IFN": 9,
+          "TGFB": 8
+        },
+        "state_counts": {
+          "FUSION": 11,
+          "HYBRID": 8,
+          "HYPOX": 8,
+          "TGFB": 6,
+          "IFN": 6
+        }
+      },
+      "antigen_by_state": {
+        "STEAP1": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 6.878287179487179,
+          "grand_sd": 1.5540091301219248,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 6.963975,
+              "sd": 1.9017580195703132,
+              "log2_diff_vs_grand": 0.08568782051282042,
+              "cohen_d_vs_rest": 0.06759389102445879
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 5.910983333333333,
+              "sd": 0.7251804697223077,
+              "log2_diff_vs_grand": -0.9673038461538459,
+              "cohen_d_vs_rest": -0.7431752701520932
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 7.3169,
+              "sd": 1.2591080938505639,
+              "log2_diff_vs_grand": 0.43861282051282124,
+              "cohen_d_vs_rest": 0.38905174266895004
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 6.980966666666667,
+              "sd": 1.6268279536160752,
+              "log2_diff_vs_grand": 0.10267948717948805,
+              "cohen_d_vs_rest": 0.0760889840099694
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 6.837975,
+              "sd": 2.0453774494489485,
+              "log2_diff_vs_grand": -0.04031217948717902,
+              "cohen_d_vs_rest": -0.03179010023260748
+            }
+          },
+          "eta_sq": 0.08351046421981782,
+          "anova_F": 0.7745194223785494,
+          "anova_p": 0.5494462806529015,
+          "kruskal_H": 4.952476689976706,
+          "kruskal_p": 0.2922085348435062,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        },
+        "CD99": {
+          "measurable": false,
+          "reason": "absent from platform"
+        },
+        "IL1RAP": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 9.441617948717948,
+          "grand_sd": 1.3564330865898961,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 9.476675,
+              "sd": 0.5449753880419087,
+              "log2_diff_vs_grand": 0.0350570512820525,
+              "cohen_d_vs_rest": 0.03167276041447401
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 9.111283333333333,
+              "sd": 0.6872096140674012,
+              "log2_diff_vs_grand": -0.33033461538461495,
+              "cohen_d_vs_rest": -0.2818572435505768
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 9.161881818181818,
+              "sd": 1.3703654044218878,
+              "log2_diff_vs_grand": -0.2797361305361292,
+              "cohen_d_vs_rest": -0.28215266689241103
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 10.351350000000002,
+              "sd": 1.5896160690556702,
+              "log2_diff_vs_grand": 0.9097320512820541,
+              "cohen_d_vs_rest": 0.8056787021452135
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 9.356650000000002,
+              "sd": 2.0477887718916996,
+              "log2_diff_vs_grand": -0.08496794871794577,
+              "cohen_d_vs_rest": -0.07679770243608322
+            }
+          },
+          "eta_sq": 0.09126368006245343,
+          "anova_F": 0.8536483724829744,
+          "anova_p": 0.5014604286743815,
+          "kruskal_H": 4.071707459207488,
+          "kruskal_p": 0.3963882772936037,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        },
+        "ENPP1": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 10.16706153846154,
+          "grand_sd": 1.5191041767445579,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 10.861175,
+              "sd": 0.6416132340770855,
+              "log2_diff_vs_grand": 0.6941134615384588,
+              "cohen_d_vs_rest": 0.5756266411835574
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 10.1471,
+              "sd": 0.9905802683276103,
+              "log2_diff_vs_grand": -0.019961538461540584,
+              "cohen_d_vs_rest": -0.015126292528960222
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 10.282418181818182,
+              "sd": 2.119958981121183,
+              "log2_diff_vs_grand": 0.11535664335664109,
+              "cohen_d_vs_rest": 0.10313894152744764
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 10.091933333333332,
+              "sd": 1.6561044395407756,
+              "log2_diff_vs_grand": -0.07512820512820895,
+              "cohen_d_vs_rest": -0.056941810051817685
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 9.38565,
+              "sd": 1.4458817418546275,
+              "log2_diff_vs_grand": -0.7814115384615405,
+              "cohen_d_vs_rest": -0.6530128569945205
+            }
+          },
+          "eta_sq": 0.09913191263392016,
+          "anova_F": 0.9353436637454233,
+          "anova_p": 0.4552227509811655,
+          "kruskal_H": 6.119289044289047,
+          "kruskal_p": 0.19041505136048972,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        },
+        "CDH11": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 11.049330769230771,
+          "grand_sd": 0.5710787507569118,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 10.8393625,
+              "sd": 0.503338945549759,
+              "log2_diff_vs_grand": -0.20996826923077094,
+              "cohen_d_vs_rest": -0.4586059605918382
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 11.099733333333333,
+              "sd": 0.6774839560215924,
+              "log2_diff_vs_grand": 0.05040256410256205,
+              "cohen_d_vs_rest": 0.10166784445019536
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 11.274727272727274,
+              "sd": 0.5796019031903004,
+              "log2_diff_vs_grand": 0.2253965034965031,
+              "cohen_d_vs_rest": 0.5526361592192064
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 10.81565,
+              "sd": 0.6192208224858071,
+              "log2_diff_vs_grand": -0.2336807692307712,
+              "cohen_d_vs_rest": -0.47836520763082413
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 11.086837500000001,
+              "sd": 0.5488309730365857,
+              "log2_diff_vs_grand": 0.0375067307692305,
+              "cohen_d_vs_rest": 0.08052422145794474
+            }
+          },
+          "eta_sq": 0.09950931389621819,
+          "anova_F": 0.939298075116762,
+          "anova_p": 0.45307151732915496,
+          "kruskal_H": 5.275553613053603,
+          "kruskal_p": 0.2601741462496156,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        },
+        "CD276": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 8.449771794871793,
+          "grand_sd": 0.29973180828330254,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 8.506762499999999,
+              "sd": 0.36075844287714576,
+              "log2_diff_vs_grand": 0.05699070512820548,
+              "cohen_d_vs_rest": 0.23408743930273038
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 8.4968,
+              "sd": 0.24829086974756046,
+              "log2_diff_vs_grand": 0.047028205128206935,
+              "cohen_d_vs_rest": 0.1810168173546404
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 8.3303,
+              "sd": 0.2722267363798053,
+              "log2_diff_vs_grand": -0.11947179487179405,
+              "cohen_d_vs_rest": -0.5584736956576156
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 8.475216666666666,
+              "sd": 0.3153419820871727,
+              "log2_diff_vs_grand": 0.02544487179487298,
+              "cohen_d_vs_rest": 0.09778480508504139
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 8.5027,
+              "sd": 0.3430168925452921,
+              "log2_diff_vs_grand": 0.052928205128207395,
+              "cohen_d_vs_rest": 0.2172602470234362
+            }
+          },
+          "eta_sq": 0.06352031546228866,
+          "anova_F": 0.5765450018234873,
+          "anova_p": 0.6815585562693671,
+          "kruskal_H": 2.5437645687645727,
+          "kruskal_p": 0.6368165876683196,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        },
+        "LOXHD1": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 10.414346153846152,
+          "grand_sd": 1.7641009770863465,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 10.120524999999999,
+              "sd": 1.8504708163445478,
+              "log2_diff_vs_grand": -0.29382115384615304,
+              "cohen_d_vs_rest": -0.20482889496232412
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 11.228633333333335,
+              "sd": 1.0066708810066307,
+              "log2_diff_vs_grand": 0.8142871794871827,
+              "cohen_d_vs_rest": 0.5419418192837434
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 10.333827272727271,
+              "sd": 2.0152647092086484,
+              "log2_diff_vs_grand": -0.08051888111888061,
+              "cohen_d_vs_rest": -0.061947989821655045
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 10.417066666666665,
+              "sd": 1.8158507313836858,
+              "log2_diff_vs_grand": 0.002720512820513221,
+              "cohen_d_vs_rest": 0.0017751974113779621
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 10.206125,
+              "sd": 2.07525163827013,
+              "log2_diff_vs_grand": -0.2082211538461518,
+              "cohen_d_vs_rest": -0.14489553040836953
+            }
+          },
+          "eta_sq": 0.041915102777595026,
+          "anova_F": 0.37186513913584124,
+          "anova_p": 0.8270140215695039,
+          "kruskal_H": 2.0729895104895206,
+          "kruskal_p": 0.7223361385890117,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        },
+        "TSPAN8": {
+          "measurable": true,
+          "n": 39,
+          "grand_mean": 10.458166666666665,
+          "grand_sd": 2.2205484235198703,
+          "per_state": {
+            "HYBRID": {
+              "n": 8,
+              "mean": 11.0217375,
+              "sd": 1.5388004009965501,
+              "log2_diff_vs_grand": 0.5635708333333351,
+              "cohen_d_vs_rest": 0.31361705352531366
+            },
+            "TGFB": {
+              "n": 6,
+              "mean": 10.920366666666666,
+              "sd": 1.3541872007468785,
+              "log2_diff_vs_grand": 0.46220000000000105,
+              "cohen_d_vs_rest": 0.24055047706709348
+            },
+            "FUSION": {
+              "n": 11,
+              "mean": 10.490627272727272,
+              "sd": 2.5647044578628972,
+              "log2_diff_vs_grand": 0.03246060606060652,
+              "cohen_d_vs_rest": 0.019833060679470684
+            },
+            "IFN": {
+              "n": 6,
+              "mean": 10.9349,
+              "sd": 1.422282310935491,
+              "log2_diff_vs_grand": 0.47673333333333545,
+              "cohen_d_vs_rest": 0.2481772445256304
+            },
+            "HYPOX": {
+              "n": 8,
+              "mean": 9.1457625,
+              "sd": 3.2002108149028916,
+              "log2_diff_vs_grand": -1.3124041666666653,
+              "cohen_d_vs_rest": -0.759263981590515
+            }
+          },
+          "eta_sq": 0.09868378383205469,
+          "anova_F": 0.9306524697167615,
+          "anova_p": 0.4577852406393159,
+          "kruskal_H": 1.5365384615384698,
+          "kruskal_p": 0.820150024869665,
+          "states_scored": [
+            "HYBRID",
+            "TGFB",
+            "FUSION",
+            "IFN",
+            "HYPOX"
+          ]
+        }
+      },
+      "ranking": [
+        {
+          "antigen": "CDH11",
+          "eta_sq": 0.09950931389621819,
+          "grand_mean": 11.049330769230771,
+          "expression_percentile": 0.9285714285714286,
+          "priority_index": 0.09240150576077404
+        },
+        {
+          "antigen": "TSPAN8",
+          "eta_sq": 0.09868378383205469,
+          "grand_mean": 10.458166666666665,
+          "expression_percentile": 0.7857142857142857,
+          "priority_index": 0.07753725872518583
+        },
+        {
+          "antigen": "ENPP1",
+          "eta_sq": 0.09913191263392016,
+          "grand_mean": 10.16706153846154,
+          "expression_percentile": 0.5,
+          "priority_index": 0.04956595631696008
+        },
+        {
+          "antigen": "IL1RAP",
+          "eta_sq": 0.09126368006245343,
+          "grand_mean": 9.441617948717948,
+          "expression_percentile": 0.35714285714285715,
+          "priority_index": 0.03259417145087622
+        },
+        {
+          "antigen": "LOXHD1",
+          "eta_sq": 0.041915102777595026,
+          "grand_mean": 10.414346153846152,
+          "expression_percentile": 0.6428571428571429,
+          "priority_index": 0.02694542321416823
+        },
+        {
+          "antigen": "CD276",
+          "eta_sq": 0.06352031546228866,
+          "grand_mean": 8.449771794871793,
+          "expression_percentile": 0.21428571428571427,
+          "priority_index": 0.013611496170490426
+        },
+        {
+          "antigen": "STEAP1",
+          "eta_sq": 0.08351046421981782,
+          "grand_mean": 6.878287179487179,
+          "expression_percentile": 0.07142857142857142,
+          "priority_index": 0.005965033158558415
+        }
+      ],
+      "depletion_flags": {
+        "ENPP1": [
+          "HYPOX"
+        ],
+        "CDH11": [
+          "IFN",
+          "HYBRID"
+        ],
+        "TSPAN8": [
+          "HYPOX"
+        ]
+      }
+    }
+  },
+  "bulk_pooled": {
+    "label": "bulk_pooled_z",
+    "n": 129,
+    "state_counts": {
+      "IFN": 16,
+      "TGFB": 25,
+      "HYPOX": 26,
+      "HYBRID": 32,
+      "FUSION": 30
+    },
+    "state_assignment": {
+      "dominant_counts": {
+        "HYPOX": 36,
+        "FUSION": 33,
+        "IFN": 30,
+        "TGFB": 30
+      },
+      "state_counts": {
+        "HYBRID": 32,
+        "FUSION": 30,
+        "HYPOX": 26,
+        "TGFB": 25,
+        "IFN": 16
+      }
+    },
+    "antigen_by_state": {
+      "STEAP1": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -8.26212483441977e-17,
+        "grand_sd": 1.0,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": -0.3571527812550095,
+            "sd": 0.9538142512817013,
+            "log2_diff_vs_grand": -0.35715278125500943,
+            "cohen_d_vs_rest": -0.4082536965995531
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": -0.556409115030797,
+            "sd": 0.931443986117468,
+            "log2_diff_vs_grand": -0.5564091150307969,
+            "cohen_d_vs_rest": -0.7117883106316152
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": -0.10595280568386403,
+            "sd": 0.9048908986574588,
+            "log2_diff_vs_grand": -0.10595280568386395,
+            "cohen_d_vs_rest": -0.13185243854801465
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": 0.2632695483870399,
+            "sd": 1.0092854554172817,
+            "log2_diff_vs_grand": 0.26326954838704,
+            "cohen_d_vs_rest": 0.35143775994595583
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": 0.46516065917484184,
+            "sd": 0.9040262953904892,
+            "log2_diff_vs_grand": 0.4651606591748419,
+            "cohen_d_vs_rest": 0.622143616978111
+          }
+        },
+        "eta_sq": 0.14559506806493602,
+        "anova_F": 5.282562098267528,
+        "anova_p": 0.0005811907884186549,
+        "kruskal_H": 20.051406747396868,
+        "kruskal_p": 0.00048786386493190946,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "CD99": {
+        "measurable": true,
+        "n": 44,
+        "grand_mean": 6.964126245375982e-15,
+        "grand_sd": 0.9999999999999998,
+        "per_state": {
+          "IFN": {
+            "n": 3,
+            "mean": 0.4313704645647886,
+            "sd": 0.3835467684399766,
+            "log2_diff_vs_grand": 0.4313704645647817,
+            "cohen_d_vs_rest": 0.45540148782181084
+          },
+          "TGFB": {
+            "n": 10,
+            "mean": -0.10174116561144919,
+            "sd": 0.6870749233416368,
+            "log2_diff_vs_grand": -0.10174116561145616,
+            "cohen_d_vs_rest": -0.12883411728460994
+          },
+          "HYPOX": {
+            "n": 9,
+            "mean": -0.858895361046269,
+            "sd": 1.0723878544034062,
+            "log2_diff_vs_grand": -0.858895361046276,
+            "cohen_d_vs_rest": -1.1719223339888312
+          },
+          "HYBRID": {
+            "n": 13,
+            "mean": 0.26934523316658054,
+            "sd": 0.8254307032876438,
+            "log2_diff_vs_grand": 0.2693452331665736,
+            "cohen_d_vs_rest": 0.3793214508463877
+          },
+          "FUSION": {
+            "n": 9,
+            "mean": 0.43909672007458955,
+            "sd": 1.2299162897630154,
+            "log2_diff_vs_grand": 0.4390967200745826,
+            "cohen_d_vs_rest": 0.5532036595232734
+          }
+        },
+        "eta_sq": 0.22680517564418484,
+        "anova_F": 2.860017155925975,
+        "anova_p": 0.03596250613045069,
+        "kruskal_H": 9.06592592592591,
+        "kruskal_p": 0.059472604982840474,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "IL1RAP": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -5.508083222946513e-17,
+        "grand_sd": 1.0,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": 0.14514110854259263,
+            "sd": 1.1568724920568516,
+            "log2_diff_vs_grand": 0.14514110854259268,
+            "cohen_d_vs_rest": 0.1646483489331555
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": -0.2681292704829653,
+            "sd": 0.8479644022576627,
+            "log2_diff_vs_grand": -0.26812927048296525,
+            "cohen_d_vs_rest": -0.33288418083907406
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": -0.027107729013898817,
+            "sd": 1.1702666312727983,
+            "log2_diff_vs_grand": -0.02710772901389876,
+            "cohen_d_vs_rest": -0.033689371500613984
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": 0.054833661708876075,
+            "sd": 0.973637762275017,
+            "log2_diff_vs_grand": 0.05483366170887613,
+            "cohen_d_vs_rest": 0.0723915253028089
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": 0.11103659350233261,
+            "sd": 0.9362963749196935,
+            "log2_diff_vs_grand": 0.11103659350233266,
+            "cohen_d_vs_rest": 0.14382701044050195
+          }
+        },
+        "eta_sq": 0.020306840195730893,
+        "anova_F": 0.6425604177877761,
+        "anova_p": 0.6331484729787075,
+        "kruskal_H": 2.676521535709412,
+        "kruskal_p": 0.6133292489184404,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "ENPP1": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -8.262124834419769e-16,
+        "grand_sd": 1.0,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": 0.025022820423950043,
+            "sd": 1.1527040368409804,
+            "log2_diff_vs_grand": 0.02502282042395087,
+            "cohen_d_vs_rest": 0.02834482525229844
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": -0.0739251316446515,
+            "sd": 0.8499912023249081,
+            "log2_diff_vs_grand": -0.07392513164465067,
+            "cohen_d_vs_rest": -0.09104182047149054
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": -0.14720646011486108,
+            "sd": 1.1044091490256753,
+            "log2_diff_vs_grand": -0.14720646011486024,
+            "cohen_d_vs_rest": -0.18343298067126843
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": 0.03624446801723455,
+            "sd": 0.9160697690385987,
+            "log2_diff_vs_grand": 0.036244468017235375,
+            "cohen_d_vs_rest": 0.04783665867886908
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": 0.13717693835892883,
+            "sd": 1.0812692906635892,
+            "log2_diff_vs_grand": 0.13717693835892966,
+            "cohen_d_vs_rest": 0.17786250481543484
+          }
+        },
+        "eta_sq": 0.010206335043270487,
+        "anova_F": 0.3196589325061167,
+        "anova_p": 0.8643718194726837,
+        "kruskal_H": 2.250788083115367,
+        "kruskal_p": 0.6897425789054765,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "CDH11": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -1.043093260345496e-15,
+        "grand_sd": 1.0,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": -0.5319944621053379,
+            "sd": 1.2459778786605116,
+            "log2_diff_vs_grand": -0.5319944621053369,
+            "cohen_d_vs_rest": -0.6150442482929389
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": -0.09341322905442187,
+            "sd": 0.9644135204597274,
+            "log2_diff_vs_grand": -0.09341322905442083,
+            "cohen_d_vs_rest": -0.11508738663086662
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": 0.06227793091183907,
+            "sd": 1.008078751052406,
+            "log2_diff_vs_grand": 0.06227793091184011,
+            "cohen_d_vs_rest": 0.07742948456453252
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": 0.07097775035437298,
+            "sd": 0.8244667693985853,
+            "log2_diff_vs_grand": 0.07097775035437402,
+            "cohen_d_vs_rest": 0.09373642880287186
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": 0.23189093016660237,
+            "sd": 1.0220242001504147,
+            "log2_diff_vs_grand": 0.23189093016660342,
+            "cohen_d_vs_rest": 0.30228238336644825
+          }
+        },
+        "eta_sq": 0.05133097351421856,
+        "anova_F": 1.6773607385869733,
+        "anova_p": 0.15942292996402666,
+        "kruskal_H": 6.7890469015182475,
+        "kruskal_p": 0.1474650094573449,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "CD276": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -1.4734122621381923e-15,
+        "grand_sd": 1.0,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": -0.03775156638196067,
+            "sd": 0.899674627574663,
+            "log2_diff_vs_grand": -0.0377515663819592,
+            "cohen_d_vs_rest": -0.042765846413086256
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": 0.3823485395848071,
+            "sd": 0.8576983359647079,
+            "log2_diff_vs_grand": 0.3823485395848086,
+            "cohen_d_vs_rest": 0.47906130585398193
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": -0.1587291933579563,
+            "sd": 0.8333042478533711,
+            "log2_diff_vs_grand": -0.15872919335795482,
+            "cohen_d_vs_rest": -0.1978799279095059
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": 0.1396312984647732,
+            "sd": 1.2969537124681907,
+            "log2_diff_vs_grand": 0.13963129846477468,
+            "cohen_d_vs_rest": 0.184845530066374
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": -0.30986436503582915,
+            "sd": 0.8682444125605655,
+            "log2_diff_vs_grand": -0.30986436503582765,
+            "cohen_d_vs_rest": -0.40657900715093825
+          }
+        },
+        "eta_sq": 0.060752018904206895,
+        "anova_F": 2.005128170553221,
+        "anova_p": 0.09785606684474187,
+        "kruskal_H": 9.091956492821396,
+        "kruskal_p": 0.058841657053730394,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "LOXHD1": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -4.062211376923053e-16,
+        "grand_sd": 1.0,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": -0.4031912219796972,
+            "sd": 1.1746988710486357,
+            "log2_diff_vs_grand": -0.4031912219796968,
+            "cohen_d_vs_rest": -0.46204684946496377
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": 0.05596361486834269,
+            "sd": 0.9772407317222281,
+            "log2_diff_vs_grand": 0.0559636148683431,
+            "cohen_d_vs_rest": 0.06890213514286676
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": 0.00270389692134249,
+            "sd": 0.9859189325747142,
+            "log2_diff_vs_grand": 0.0027038969213428964,
+            "cohen_d_vs_rest": 0.0033600831361986134
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": -0.09119071897488001,
+            "sd": 1.0453514336730523,
+            "log2_diff_vs_grand": -0.09119071897487961,
+            "cohen_d_vs_rest": -0.12049586629707341
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": 0.2633256955735931,
+            "sd": 0.8745241964946122,
+            "log2_diff_vs_grand": 0.2633256955735935,
+            "cohen_d_vs_rest": 0.34408531029586725
+          }
+        },
+        "eta_sq": 0.0389598092690161,
+        "anova_F": 1.2567154828570284,
+        "anova_p": 0.2906909057214639,
+        "kruskal_H": 4.0305319251410765,
+        "kruskal_p": 0.40188957258641567,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      },
+      "TSPAN8": {
+        "measurable": true,
+        "n": 129,
+        "grand_mean": -2.2032332891786052e-16,
+        "grand_sd": 0.9999999999999999,
+        "per_state": {
+          "IFN": {
+            "n": 16,
+            "mean": -0.16182428826581252,
+            "sd": 1.0009558778315488,
+            "log2_diff_vs_grand": -0.1618242882658123,
+            "cohen_d_vs_rest": -0.18364057171514664
+          },
+          "TGFB": {
+            "n": 25,
+            "mean": 0.031333884109121836,
+            "sd": 0.8821860250028047,
+            "log2_diff_vs_grand": 0.03133388410912206,
+            "cohen_d_vs_rest": 0.03856815507361907
+          },
+          "HYPOX": {
+            "n": 26,
+            "mean": -0.36025649097996515,
+            "sd": 1.2911453525891854,
+            "log2_diff_vs_grand": -0.3602564909799649,
+            "cohen_d_vs_rest": -0.45520230218805946
+          },
+          "HYBRID": {
+            "n": 32,
+            "mean": 0.11861004795400976,
+            "sd": 0.8893322525368895,
+            "log2_diff_vs_grand": 0.11861004795400998,
+            "cohen_d_vs_rest": 0.15687603765966837
+          },
+          "FUSION": {
+            "n": 30,
+            "mean": 0.24589962468252366,
+            "sd": 0.890882052878131,
+            "log2_diff_vs_grand": 0.24589962468252388,
+            "cohen_d_vs_rest": 0.3208744428394069
+          }
+        },
+        "eta_sq": 0.04714827819466733,
+        "anova_F": 1.533918227345441,
+        "anova_p": 0.19643086635567805,
+        "kruskal_H": 3.4979314480987114,
+        "kruskal_p": 0.47819294205816976,
+        "states_scored": [
+          "IFN",
+          "TGFB",
+          "HYPOX",
+          "HYBRID",
+          "FUSION"
+        ]
+      }
+    },
+    "ranking": [
+      {
+        "antigen": "CD99",
+        "eta_sq": 0.22680517564418484,
+        "grand_mean": 11.160788636363637,
+        "expression_percentile": 0.9375,
+        "priority_index": 0.2126298521664233
+      },
+      {
+        "antigen": "TSPAN8",
+        "eta_sq": 0.04714827819466733,
+        "grand_mean": 9.368349612403101,
+        "expression_percentile": 0.8125,
+        "priority_index": 0.038307976033167206
+      },
+      {
+        "antigen": "CDH11",
+        "eta_sq": 0.05133097351421856,
+        "grand_mean": 9.364046511627906,
+        "expression_percentile": 0.6875,
+        "priority_index": 0.03529004429102526
+      },
+      {
+        "antigen": "STEAP1",
+        "eta_sq": 0.14559506806493602,
+        "grand_mean": 7.156483720930232,
+        "expression_percentile": 0.1875,
+        "priority_index": 0.027299075262175503
+      },
+      {
+        "antigen": "LOXHD1",
+        "eta_sq": 0.0389598092690161,
+        "grand_mean": 8.999599224806202,
+        "expression_percentile": 0.5625,
+        "priority_index": 0.021914892713821556
+      },
+      {
+        "antigen": "IL1RAP",
+        "eta_sq": 0.020306840195730893,
+        "grand_mean": 7.57005968992248,
+        "expression_percentile": 0.3125,
+        "priority_index": 0.006345887561165904
+      },
+      {
+        "antigen": "ENPP1",
+        "eta_sq": 0.010206335043270487,
+        "grand_mean": 8.182393023255814,
+        "expression_percentile": 0.4375,
+        "priority_index": 0.004465271581430838
+      },
+      {
+        "antigen": "CD276",
+        "eta_sq": 0.060752018904206895,
+        "grand_mean": 6.811870542635658,
+        "expression_percentile": 0.0625,
+        "priority_index": 0.003797001181512931
+      }
+    ],
+    "depletion_flags": {
+      "STEAP1": [
+        "IFN"
+      ],
+      "CD99": [
+        "HYPOX"
+      ],
+      "CDH11": [
+        "IFN"
+      ],
+      "LOXHD1": [
+        "IFN"
+      ],
+      "TSPAN8": [
+        "HYPOX"
+      ]
+    },
+    "expression_magnitude_log2": {
+      "STEAP1": 7.156483720930232,
+      "CD99": 11.160788636363637,
+      "IL1RAP": 7.57005968992248,
+      "ENPP1": 8.182393023255814,
+      "CDH11": 9.364046511627906,
+      "CD276": 6.811870542635658,
+      "LOXHD1": 8.999599224806202,
+      "TSPAN8": 9.368349612403101
+    },
+    "note": "each antigen z-scored within cohort before pooling; module scores z within cohort; expression dimension uses real n-weighted cross-cohort log2 mean"
+  },
+  "scrna_provenance": {
+    "n_cells_total": 6228,
+    "n_malignant": 5253,
+    "n_genes": 22639,
+    "n_patients": 7,
+    "patients": [
+      "001_Primary",
+      "005_Primary",
+      "010_Primary",
+      "038_Primary",
+      "051_Primary",
+      "061_Primary",
+      "066_Primary"
+    ],
+    "antigens_present": [
+      "STEAP1",
+      "CD99",
+      "IL1RAP",
+      "ENPP1",
+      "CDH11",
+      "CD276",
+      "LOXHD1",
+      "TSPAN8"
+    ],
+    "antigens_missing": []
+  },
+  "scrna": {
+    "label": "scRNA_malignant",
+    "n": 5253,
+    "module_coverage": {
+      "FUSION": {
+        "n_genes": 5,
+        "present": [
+          "NKX2-2",
+          "CD99",
+          "CAV1",
+          "STEAP1",
+          "FLI1"
+        ],
+        "missing": []
+      },
+      "TGFB": {
+        "n_genes": 5,
+        "present": [
+          "TGFB2",
+          "TGFBR2",
+          "SMAD7",
+          "SERPINE1",
+          "CCN2"
+        ],
+        "missing": []
+      },
+      "IFN": {
+        "n_genes": 5,
+        "present": [
+          "STAT1",
+          "IRF1",
+          "ISG15",
+          "IFIT1",
+          "CXCL10"
+        ],
+        "missing": []
+      },
+      "HYPOX": {
+        "n_genes": 4,
+        "present": [
+          "VEGFA",
+          "SLC2A1",
+          "BNIP3",
+          "CA9"
+        ],
+        "missing": []
+      },
+      "PROLIF": {
+        "n_genes": 7,
+        "present": [],
+        "missing": [
+          "_",
+          "_",
+          "G",
+          "2",
+          "M",
+          "_",
+          "_"
+        ]
+      }
+    },
+    "state_counts": {
+      "FUSION": 1737,
+      "HYPOX": 1099,
+      "HYBRID": 375,
+      "TGFB": 989,
+      "IFN": 1053
+    },
+    "state_assignment": {
+      "dominant_counts": {
+        "FUSION": 1810,
+        "HYPOX": 1193,
+        "IFN": 1157,
+        "TGFB": 1093
+      },
+      "state_counts": {
+        "FUSION": 1737,
+        "HYPOX": 1099,
+        "IFN": 1053,
+        "TGFB": 989,
+        "HYBRID": 375
+      }
+    },
+    "antigen_by_state": {
+      "STEAP1": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 3.8747382448124883,
+        "grand_sd": 5.251627212678151,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 6.370178468624064,
+            "sd": 6.321775659668102,
+            "log2_diff_vs_grand": 2.495440223811576,
+            "cohen_d_vs_rest": 0.753029294036691
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 2.083712465878071,
+            "sd": 3.444366384893928,
+            "log2_diff_vs_grand": -1.7910257789344173,
+            "cohen_d_vs_rest": -0.4379787614875199
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 4.128,
+            "sd": 5.9232741343439645,
+            "log2_diff_vs_grand": 0.2532617551875118,
+            "cohen_d_vs_rest": 0.051927505794750056
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 1.9787664307381194,
+            "sd": 3.0862359473832437,
+            "log2_diff_vs_grand": -1.8959718140743689,
+            "cohen_d_vs_rest": -0.4515557651650994
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 3.3181386514719846,
+            "sd": 4.540734889659595,
+            "log2_diff_vs_grand": -0.5565995933405037,
+            "cohen_d_vs_rest": -0.13272013834547744
+          }
+        },
+        "eta_sq": 0.12595270163518005,
+        "anova_F": 189.06293155359919,
+        "anova_p": 1.2827800984829278e-151,
+        "kruskal_H": 682.2923877345148,
+        "kruskal_p": 2.3784947343770073e-146,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "CD99": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 9.201218351418238,
+        "grand_sd": 7.495240093747906,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 12.518134715025907,
+            "sd": 8.252205359350997,
+            "log2_diff_vs_grand": 3.3169163636076693,
+            "cohen_d_vs_rest": 0.6955377698777049
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 7.6105550500454955,
+            "sd": 6.171893926996925,
+            "log2_diff_vs_grand": -1.590663301372742,
+            "cohen_d_vs_rest": -0.26993171418830886
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 8.248,
+            "sd": 7.237368860393284,
+            "log2_diff_vs_grand": -0.9532183514182382,
+            "cohen_d_vs_rest": -0.13701241564799835
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 5.451971688574318,
+            "sd": 5.320969959597456,
+            "log2_diff_vs_grand": -3.7492466628439196,
+            "cohen_d_vs_rest": -0.6348173397680406
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 9.250712250712251,
+            "sd": 6.987346790923386,
+            "log2_diff_vs_grand": 0.04949389929401349,
+            "cohen_d_vs_rest": 0.008257411244038308
+          }
+        },
+        "eta_sq": 0.12245281706760844,
+        "anova_F": 183.07630531711226,
+        "anova_p": 4.466961488784164e-147,
+        "kruskal_H": 642.068744109458,
+        "kruskal_p": 1.2146354259447528e-137,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "IL1RAP": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 2.9396535313154386,
+        "grand_sd": 5.0504379706043645,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 4.4519286125503745,
+            "sd": 6.016693177879707,
+            "log2_diff_vs_grand": 1.512275081234936,
+            "cohen_d_vs_rest": 0.45752587786348553
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 2.48589626933576,
+            "sd": 4.581435910495813,
+            "log2_diff_vs_grand": -0.4537572619796788,
+            "cohen_d_vs_rest": -0.11371480223648434
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 1.4186666666666667,
+            "sd": 3.3889050387778394,
+            "log2_diff_vs_grand": -1.5209868646487719,
+            "cohen_d_vs_rest": -0.32538585976902035
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 0.9979777553083923,
+            "sd": 2.768020813907533,
+            "log2_diff_vs_grand": -1.9416757760070462,
+            "cohen_d_vs_rest": -0.4818703099965033
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 3.2839506172839505,
+            "sd": 5.095298918591761,
+            "log2_diff_vs_grand": 0.34429708596851194,
+            "cohen_d_vs_rest": 0.08529682871864379
+          }
+        },
+        "eta_sq": 0.0665712401618842,
+        "anova_F": 93.57057640643049,
+        "anova_p": 5.4668868714127996e-77,
+        "kruskal_H": 451.83423983689465,
+        "kruskal_p": 1.7430454628507005e-96,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "ENPP1": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 2.6845612031220254,
+        "grand_sd": 3.844797858377271,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 3.651698330454807,
+            "sd": 4.308273407324683,
+            "log2_diff_vs_grand": 0.9671371273327818,
+            "cohen_d_vs_rest": 0.3817566640273766
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 2.223839854413103,
+            "sd": 3.4457723887427907,
+            "log2_diff_vs_grand": -0.46072134870892256,
+            "cohen_d_vs_rest": -0.1517922295116771
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 2.6106666666666665,
+            "sd": 3.719135851175766,
+            "log2_diff_vs_grand": -0.07389453645535893,
+            "cohen_d_vs_rest": -0.020693211542809117
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 1.3892821031344793,
+            "sd": 2.736972527019062,
+            "log2_diff_vs_grand": -1.295279099987546,
+            "cohen_d_vs_rest": -0.42052345191287704
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 2.8129154795821463,
+            "sd": 3.9341229678442273,
+            "log2_diff_vs_grand": 0.12835427646012088,
+            "cohen_d_vs_rest": 0.04175158178057719
+          }
+        },
+        "eta_sq": 0.045545027498930954,
+        "anova_F": 62.60649040573833,
+        "anova_p": 9.105650806980067e-52,
+        "kruskal_H": 444.85878124920197,
+        "kruskal_p": 5.614141308489806e-95,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "CDH11": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 2.705120883304778,
+        "grand_sd": 3.611281481727802,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 3.862406447898676,
+            "sd": 4.14957351238714,
+            "log2_diff_vs_grand": 1.1572855645938978,
+            "cohen_d_vs_rest": 0.4913164993835671
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 2.2329390354868064,
+            "sd": 3.1749772465824653,
+            "log2_diff_vs_grand": -0.4721818478179718,
+            "cohen_d_vs_rest": -0.16568780702881533
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 2.3973333333333335,
+            "sd": 3.5471602460350864,
+            "log2_diff_vs_grand": -0.30778754997144464,
+            "cohen_d_vs_rest": -0.09178969287868217
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 1.308392315470172,
+            "sd": 2.318500742308839,
+            "log2_diff_vs_grand": -1.3967285678346062,
+            "cohen_d_vs_rest": -0.48487093809038134
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 2.7103513770180436,
+            "sd": 3.5143185075109966,
+            "log2_diff_vs_grand": 0.005230493713265449,
+            "cohen_d_vs_rest": 0.001811160245307326
+          }
+        },
+        "eta_sq": 0.06621813088088944,
+        "anova_F": 93.03906039392699,
+        "anova_p": 1.4671013181103235e-76,
+        "kruskal_H": 473.4088394890203,
+        "kruskal_p": 3.772366848999196e-101,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "CD276": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 0.18427565200837617,
+        "grand_sd": 0.45082177832813525,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 0.22452504317789293,
+            "sd": 0.5025483636541045,
+            "log2_diff_vs_grand": 0.04024939116951676,
+            "cohen_d_vs_rest": 0.13362479542487257
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 0.18016378525932666,
+            "sd": 0.4397461290694443,
+            "log2_diff_vs_grand": -0.004111866749049509,
+            "cohen_d_vs_rest": -0.011531801045988058
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 0.13866666666666666,
+            "sd": 0.3827473627237871,
+            "log2_diff_vs_grand": -0.04560898534170951,
+            "cohen_d_vs_rest": -0.10896809573233138
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 0.12942366026289182,
+            "sd": 0.37835379021919235,
+            "log2_diff_vs_grand": -0.05485199174548436,
+            "cohen_d_vs_rest": -0.15012116120244562
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 0.1899335232668566,
+            "sd": 0.4510373503315815,
+            "log2_diff_vs_grand": 0.00565787125848044,
+            "cohen_d_vs_rest": 0.015693946491231694
+          }
+        },
+        "eta_sq": 0.006202541878596607,
+        "anova_F": 8.188524611545779,
+        "anova_p": 1.403043641879125e-06,
+        "kruskal_H": 30.604591614577696,
+        "kruskal_p": 3.685921991779023e-06,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "LOXHD1": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 3.885208452312964,
+        "grand_sd": 5.919084131629581,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 5.677029360967185,
+            "sd": 6.712402264883422,
+            "log2_diff_vs_grand": 1.7918209086542212,
+            "cohen_d_vs_rest": 0.4627816548472275
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 3.421292083712466,
+            "sd": 5.7324962666709425,
+            "log2_diff_vs_grand": -0.4639163686004979,
+            "cohen_d_vs_rest": -0.0991737170928807
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 2.008,
+            "sd": 4.346913589434542,
+            "log2_diff_vs_grand": -1.877208452312964,
+            "cohen_d_vs_rest": -0.34278867214550884
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 1.4448938321536906,
+            "sd": 3.4400956102327873,
+            "log2_diff_vs_grand": -2.440314620159273,
+            "cohen_d_vs_rest": -0.5181231267508304
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 4.3741690408357075,
+            "sd": 5.986881841202773,
+            "log2_diff_vs_grand": 0.4889605885227435,
+            "cohen_d_vs_rest": 0.10338715652932685
+          }
+        },
+        "eta_sq": 0.07213701855077038,
+        "anova_F": 102.0018798365968,
+        "anova_p": 9.057910854164152e-84,
+        "kruskal_H": 480.0314109743599,
+        "kruskal_p": 1.3949186491852143e-102,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      },
+      "TSPAN8": {
+        "measurable": true,
+        "n": 5253,
+        "grand_mean": 7.901199314677327,
+        "grand_sd": 13.957004239498863,
+        "per_state": {
+          "FUSION": {
+            "n": 1737,
+            "mean": 5.918825561312608,
+            "sd": 10.176709267888372,
+            "log2_diff_vs_grand": -1.982373753364719,
+            "cohen_d_vs_rest": -0.21322798417279995
+          },
+          "HYPOX": {
+            "n": 1099,
+            "mean": 7.206551410373066,
+            "sd": 14.722821981351835,
+            "log2_diff_vs_grand": -0.6946479043042606,
+            "cohen_d_vs_rest": -0.06294671808684563
+          },
+          "HYBRID": {
+            "n": 375,
+            "mean": 5.221333333333333,
+            "sd": 5.96034788251243,
+            "log2_diff_vs_grand": -2.679865981343994,
+            "cohen_d_vs_rest": -0.2070237124962208
+          },
+          "TGFB": {
+            "n": 989,
+            "mean": 12.84732052578362,
+            "sd": 18.801809537973202,
+            "log2_diff_vs_grand": 4.946121211106292,
+            "cohen_d_vs_rest": 0.44299545745275526
+          },
+          "IFN": {
+            "n": 1053,
+            "mean": 8.205128205128204,
+            "sd": 14.081028830169242,
+            "log2_diff_vs_grand": 0.30392889045087745,
+            "cohen_d_vs_rest": 0.02723209234451104
+          }
+        },
+        "eta_sq": 0.033560705622221146,
+        "anova_F": 45.56069484395601,
+        "anova_p": 1.116337621061793e-37,
+        "kruskal_H": 104.42097623166703,
+        "kruskal_p": 1.125305280166612e-21,
+        "states_scored": [
+          "FUSION",
+          "HYPOX",
+          "HYBRID",
+          "TGFB",
+          "IFN"
+        ]
+      }
+    },
+    "ranking": [
+      {
+        "antigen": "CD99",
+        "eta_sq": 0.12245281706760844,
+        "grand_mean": 9.201218351418238,
+        "expression_percentile": 0.9375,
+        "priority_index": 0.11479951600088291
+      },
+      {
+        "antigen": "STEAP1",
+        "eta_sq": 0.12595270163518005,
+        "grand_mean": 3.8747382448124883,
+        "expression_percentile": 0.5625,
+        "priority_index": 0.07084839466978878
+      },
+      {
+        "antigen": "LOXHD1",
+        "eta_sq": 0.07213701855077038,
+        "grand_mean": 3.885208452312964,
+        "expression_percentile": 0.6875,
+        "priority_index": 0.04959420025365464
+      },
+      {
+        "antigen": "IL1RAP",
+        "eta_sq": 0.0665712401618842,
+        "grand_mean": 2.9396535313154386,
+        "expression_percentile": 0.4375,
+        "priority_index": 0.02912491757082434
+      },
+      {
+        "antigen": "TSPAN8",
+        "eta_sq": 0.033560705622221146,
+        "grand_mean": 7.901199314677327,
+        "expression_percentile": 0.8125,
+        "priority_index": 0.02726807331805468
+      },
+      {
+        "antigen": "CDH11",
+        "eta_sq": 0.06621813088088944,
+        "grand_mean": 2.705120883304778,
+        "expression_percentile": 0.3125,
+        "priority_index": 0.020693165900277952
+      },
+      {
+        "antigen": "ENPP1",
+        "eta_sq": 0.045545027498930954,
+        "grand_mean": 2.6845612031220254,
+        "expression_percentile": 0.1875,
+        "priority_index": 0.008539692656049553
+      },
+      {
+        "antigen": "CD276",
+        "eta_sq": 0.006202541878596607,
+        "grand_mean": 0.18427565200837617,
+        "expression_percentile": 0.0625,
+        "priority_index": 0.0003876588674122879
+      }
+    ],
+    "depletion_flags": {
+      "STEAP1": [
+        "HYPOX"
+      ],
+      "IL1RAP": [
+        "HYBRID"
+      ],
+      "LOXHD1": [
+        "HYBRID"
+      ]
+    }
+  },
+  "cell_line_provenance": {
+    "files": [
+      {
+        "file": "GSM9751723_EW4_L1_filtered_feature_bc_matrix.h5",
+        "n_cells": 13793
+      },
+      {
+        "file": "GSM9751725_EW4_L2_filtered_feature_bc_matrix.h5",
+        "n_cells": 11283
+      },
+      {
+        "file": "GSM9751727_EW4_L3_filtered_feature_bc_matrix.h5",
+        "n_cells": 14192
+      },
+      {
+        "file": "GSM9751729_EW4_L4_filtered_feature_bc_matrix.h5",
+        "n_cells": 14014
+      }
+    ],
+    "n_cells_total": 53282
+  },
+  "cell_line": {
+    "label": "cell_line_EW4",
+    "n": 53282,
+    "module_coverage": {
+      "FUSION": {
+        "n_genes": 5,
+        "present": [
+          "NKX2-2",
+          "CD99",
+          "CAV1",
+          "STEAP1",
+          "FLI1"
+        ],
+        "missing": []
+      },
+      "TGFB": {
+        "n_genes": 5,
+        "present": [
+          "TGFB2",
+          "TGFBR2",
+          "SMAD7",
+          "SERPINE1",
+          "CCN2"
+        ],
+        "missing": []
+      },
+      "IFN": {
+        "n_genes": 5,
+        "present": [
+          "STAT1",
+          "IRF1",
+          "ISG15",
+          "IFIT1",
+          "CXCL10"
+        ],
+        "missing": []
+      },
+      "HYPOX": {
+        "n_genes": 4,
+        "present": [
+          "VEGFA",
+          "SLC2A1",
+          "BNIP3",
+          "CA9"
+        ],
+        "missing": []
+      },
+      "PROLIF": {
+        "n_genes": 7,
+        "present": [],
+        "missing": [
+          "_",
+          "_",
+          "G",
+          "2",
+          "M",
+          "_",
+          "_"
+        ]
+      }
+    },
+    "state_counts": {
+      "FUSION": 15924,
+      "IFN": 9210,
+      "HYPOX": 7301,
+      "HYBRID": 6182,
+      "TGFB": 14665
+    },
+    "state_assignment": {
+      "dominant_counts": {
+        "TGFB": 17058,
+        "FUSION": 16840,
+        "IFN": 10551,
+        "HYPOX": 8833
+      },
+      "state_counts": {
+        "FUSION": 15924,
+        "TGFB": 14665,
+        "IFN": 9210,
+        "HYPOX": 7301,
+        "HYBRID": 6182
+      }
+    },
+    "antigen_by_state": {
+      "STEAP1": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 0.27489204269421047,
+        "grand_sd": 0.531126321428826,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 0.6147923583760662,
+            "sd": 0.6730069483647805,
+            "log2_diff_vs_grand": 0.3399003156818557,
+            "cohen_d_vs_rest": 1.004622840241679
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.09680463592805318,
+            "sd": 0.31092866748385445,
+            "log2_diff_vs_grand": -0.1780874067661573,
+            "cohen_d_vs_rest": -0.41021134149782124
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 0.1663338392175994,
+            "sd": 0.40412211047162977,
+            "log2_diff_vs_grand": -0.10855820347661108,
+            "cohen_d_vs_rest": -0.23763149077158657
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 0.302564690899992,
+            "sd": 0.5708286104382192,
+            "log2_diff_vs_grand": 0.027672648205781525,
+            "cohen_d_vs_rest": 0.0589497191707255
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 0.060035139985245775,
+            "sd": 0.23680693809134615,
+            "log2_diff_vs_grand": -0.21485690270896468,
+            "cohen_d_vs_rest": -0.5763383019493276
+          }
+        },
+        "eta_sq": 0.1929128219242105,
+        "anova_F": 3183.6140793860513,
+        "anova_p": 0.0,
+        "kruskal_H": 10747.526081642369,
+        "kruskal_p": 0.0,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "CD99": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 1.285152462208987,
+        "grand_sd": 0.8651292894406551,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 1.743224567099562,
+            "sd": 0.7806648768411312,
+            "log2_diff_vs_grand": 0.45807210489057515,
+            "cohen_d_vs_rest": 0.80478028184171
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.9102663756112371,
+            "sd": 0.8445437938413228,
+            "log2_diff_vs_grand": -0.3748860865977498,
+            "cohen_d_vs_rest": -0.5344665744241853
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 1.1548597924239445,
+            "sd": 0.8321271144336916,
+            "log2_diff_vs_grand": -0.1302926697850424,
+            "cohen_d_vs_rest": -0.1748301730086288
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 1.4211527638263441,
+            "sd": 0.7462883493918966,
+            "log2_diff_vs_grand": 0.1360003016173572,
+            "cohen_d_vs_rest": 0.17812127582608592
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 1.0307285670020219,
+            "sd": 0.7957653455586073,
+            "log2_diff_vs_grand": -0.25442389520696507,
+            "cohen_d_vs_rest": -0.4125935865573964
+          }
+        },
+        "eta_sq": 0.14602421821159617,
+        "anova_F": 2277.5037769123924,
+        "anova_p": 0.0,
+        "kruskal_H": 8019.793700667126,
+        "kruskal_p": 0.0,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "IL1RAP": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 0.549116205599437,
+        "grand_sd": 0.744239908534285,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 0.8307698945911591,
+            "sd": 0.8143039156584735,
+            "log2_diff_vs_grand": 0.28165368899172216,
+            "cohen_d_vs_rest": 0.5570184890697213
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.45750391454639416,
+            "sd": 0.7113660311872256,
+            "log2_diff_vs_grand": -0.0916122910530428,
+            "cohen_d_vs_rest": -0.14905243779636412
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 0.5696238895886092,
+            "sd": 0.7566502893795265,
+            "log2_diff_vs_grand": 0.020507683989172243,
+            "cohen_d_vs_rest": 0.031931829260095995
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 0.43840186935537073,
+            "sd": 0.68612565038997,
+            "log2_diff_vs_grand": -0.11071433624406624,
+            "cohen_d_vs_rest": -0.16852875600128098
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 0.3372788570109756,
+            "sd": 0.5913147126123387,
+            "log2_diff_vs_grand": -0.21183734858846137,
+            "cohen_d_vs_rest": -0.39890481383583465
+          }
+        },
+        "eta_sq": 0.07039280939357064,
+        "anova_F": 1008.5759189359171,
+        "anova_p": 0.0,
+        "kruskal_H": 3738.187576339192,
+        "kruskal_p": 0.0,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "ENPP1": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 0.3491325516517717,
+        "grand_sd": 0.632271372255313,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 0.45847068680102776,
+            "sd": 0.7035809661872305,
+            "log2_diff_vs_grand": 0.10933813514925605,
+            "cohen_d_vs_rest": 0.24822335540759655
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.2821199199836785,
+            "sd": 0.5954668991978948,
+            "log2_diff_vs_grand": -0.06701263166809318,
+            "cohen_d_vs_rest": -0.1282841829509402
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 0.36162201863247306,
+            "sd": 0.6498093804427632,
+            "log2_diff_vs_grand": 0.012489466980701358,
+            "cohen_d_vs_rest": 0.022890105525708755
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 0.4041653503276855,
+            "sd": 0.6933909234354219,
+            "log2_diff_vs_grand": 0.05503279867591382,
+            "cohen_d_vs_rest": 0.09851119132600036
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 0.24307646666750893,
+            "sd": 0.5010901255140835,
+            "log2_diff_vs_grand": -0.10605608498426278,
+            "cohen_d_vs_rest": -0.23267974220304455
+          }
+        },
+        "eta_sq": 0.019555511982439447,
+        "anova_F": 265.65986769813065,
+        "anova_p": 1.735581141636755e-226,
+        "kruskal_H": 1023.7518967165063,
+        "kruskal_p": 2.541631252535607e-220,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "CDH11": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 1.473932110087019,
+        "grand_sd": 1.0071988575939352,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 1.5815845089648994,
+            "sd": 0.985973268656316,
+            "log2_diff_vs_grand": 0.10765239887788036,
+            "cohen_d_vs_rest": 0.15281191597911825
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 1.2579447670331658,
+            "sd": 1.090266712920862,
+            "log2_diff_vs_grand": -0.21598734305385325,
+            "cohen_d_vs_rest": -0.26050709761382246
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 1.4405672656760633,
+            "sd": 1.042209366337295,
+            "log2_diff_vs_grand": -0.033364844410955774,
+            "cohen_d_vs_rest": -0.038388900522554247
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 1.5325029008765116,
+            "sd": 0.8708053652021099,
+            "log2_diff_vs_grand": 0.058570790789492566,
+            "cohen_d_vs_rest": 0.06579815654108229
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 1.4846036907333449,
+            "sd": 0.9897306539133098,
+            "log2_diff_vs_grand": 0.010671580646325785,
+            "cohen_d_vs_rest": 0.014618964745322857
+          }
+        },
+        "eta_sq": 0.011936684830231987,
+        "anova_F": 160.90840230997776,
+        "anova_p": 3.7843274342254126e-137,
+        "kruskal_H": 566.0873042951354,
+        "kruskal_p": 3.3813398484246505e-121,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "CD276": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 0.14730538746706567,
+        "grand_sd": 0.3638082354277878,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 0.10128414802791108,
+            "sd": 0.30589798521711625,
+            "log2_diff_vs_grand": -0.04602123943915459,
+            "cohen_d_vs_rest": -0.18103424833319595
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.12132895143536954,
+            "sd": 0.34891071515693445,
+            "log2_diff_vs_grand": -0.025976436031696137,
+            "cohen_d_vs_rest": -0.08636705652055339
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 0.13590017449783642,
+            "sd": 0.36257369918141313,
+            "log2_diff_vs_grand": -0.01140521296922925,
+            "cohen_d_vs_rest": -0.03632944113846928
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 0.2114203227665581,
+            "sd": 0.39977514716551016,
+            "log2_diff_vs_grand": 0.06411493529949241,
+            "cohen_d_vs_rest": 0.19976764055015755
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 0.1922420477158144,
+            "sd": 0.4043654414107405,
+            "log2_diff_vs_grand": 0.04493666024874873,
+            "cohen_d_vs_rest": 0.17091644755626698
+          }
+        },
+        "eta_sq": 0.013600872008614753,
+        "anova_F": 183.6512313931447,
+        "anova_p": 1.3570024081000748e-156,
+        "kruskal_H": 960.1640001277804,
+        "kruskal_p": 1.5319889013805732e-206,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "LOXHD1": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 0.49550865449258324,
+        "grand_sd": 0.9570922494694986,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 0.8870329930415207,
+            "sd": 1.110398444036097,
+            "log2_diff_vs_grand": 0.3915243385489375,
+            "cohen_d_vs_rest": 0.60542903769104
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.4181016301660378,
+            "sd": 0.8764100232284585,
+            "log2_diff_vs_grand": -0.07740702432654545,
+            "cohen_d_vs_rest": -0.09784377761105902
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 0.6082380750274232,
+            "sd": 1.0447647739769903,
+            "log2_diff_vs_grand": 0.11272942053483997,
+            "cohen_d_vs_rest": 0.13663321430622496
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 0.4789621072476749,
+            "sd": 1.084416347735192,
+            "log2_diff_vs_grand": -0.01654654724490834,
+            "cohen_d_vs_rest": -0.01955751009976177
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 0.06983789982073597,
+            "sd": 0.33204665320074084,
+            "log2_diff_vs_grand": -0.4256707546718473,
+            "cohen_d_vs_rest": -0.6380734395126113
+          }
+        },
+        "eta_sq": 0.10752206869812647,
+        "anova_F": 1604.6484325035037,
+        "anova_p": 0.0,
+        "kruskal_H": 7289.757723557376,
+        "kruskal_p": 0.0,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      },
+      "TSPAN8": {
+        "measurable": true,
+        "n": 53282,
+        "grand_mean": 0.07409828444865178,
+        "grand_sd": 0.32446136356092053,
+        "per_state": {
+          "FUSION": {
+            "n": 15924,
+            "mean": 0.12123099943174775,
+            "sd": 0.40534250155050217,
+            "log2_diff_vs_grand": 0.04713271498309597,
+            "cohen_d_vs_rest": 0.2081182822167384
+          },
+          "IFN": {
+            "n": 9210,
+            "mean": 0.05691219217544867,
+            "sd": 0.29424795304393075,
+            "log2_diff_vs_grand": -0.017186092273203113,
+            "cohen_d_vs_rest": -0.0640547160529104
+          },
+          "HYPOX": {
+            "n": 7301,
+            "mean": 0.07825659777308658,
+            "sd": 0.3316439505263842,
+            "log2_diff_vs_grand": 0.004158313324434795,
+            "cohen_d_vs_rest": 0.014850936436096676
+          },
+          "HYBRID": {
+            "n": 6182,
+            "mean": 0.10133792583474502,
+            "sd": 0.3926892351164457,
+            "log2_diff_vs_grand": 0.027239641386093236,
+            "cohen_d_vs_rest": 0.09501470644848525
+          },
+          "TGFB": {
+            "n": 14665,
+            "mean": 0.020159467388635013,
+            "sd": 0.15542230532229656,
+            "log2_diff_vs_grand": -0.05393881706001677,
+            "cohen_d_vs_rest": -0.23058086086988344
+          }
+        },
+        "eta_sq": 0.015238145738302617,
+        "anova_F": 206.10127387301392,
+        "anova_p": 9.186405779083042e-176,
+        "kruskal_H": 935.6463264306834,
+        "kruskal_p": 3.1476814150300476e-201,
+        "states_scored": [
+          "FUSION",
+          "IFN",
+          "HYPOX",
+          "HYBRID",
+          "TGFB"
+        ]
+      }
+    },
+    "ranking": [
+      {
+        "antigen": "CD99",
+        "eta_sq": 0.14602421821159617,
+        "grand_mean": 1.285152462208987,
+        "expression_percentile": 0.8125,
+        "priority_index": 0.11864467729692188
+      },
+      {
+        "antigen": "LOXHD1",
+        "eta_sq": 0.10752206869812647,
+        "grand_mean": 0.49550865449258324,
+        "expression_percentile": 0.5625,
+        "priority_index": 0.06048116364269614
+      },
+      {
+        "antigen": "STEAP1",
+        "eta_sq": 0.1929128219242105,
+        "grand_mean": 0.27489204269421047,
+        "expression_percentile": 0.3125,
+        "priority_index": 0.06028525685131578
+      },
+      {
+        "antigen": "IL1RAP",
+        "eta_sq": 0.07039280939357064,
+        "grand_mean": 0.549116205599437,
+        "expression_percentile": 0.6875,
+        "priority_index": 0.04839505645807981
+      },
+      {
+        "antigen": "CDH11",
+        "eta_sq": 0.011936684830231987,
+        "grand_mean": 1.473932110087019,
+        "expression_percentile": 0.9375,
+        "priority_index": 0.011190642028342487
+      },
+      {
+        "antigen": "ENPP1",
+        "eta_sq": 0.019555511982439447,
+        "grand_mean": 0.3491325516517717,
+        "expression_percentile": 0.4375,
+        "priority_index": 0.008555536492317259
+      },
+      {
+        "antigen": "CD276",
+        "eta_sq": 0.013600872008614753,
+        "grand_mean": 0.14730538746706567,
+        "expression_percentile": 0.1875,
+        "priority_index": 0.002550163501615266
+      },
+      {
+        "antigen": "TSPAN8",
+        "eta_sq": 0.015238145738302617,
+        "grand_mean": 0.07409828444865178,
+        "expression_percentile": 0.0625,
+        "priority_index": 0.0009523841086439135
+      }
+    ],
+    "depletion_flags": {
+      "STEAP1": [
+        "IFN"
+      ],
+      "CD99": [
+        "IFN"
+      ]
+    }
+  },
+  "gate": {
+    "verdict": "result",
+    "eta_bar": 0.05,
+    "kruskal_alpha": 0.05,
+    "n_antigens_state_varying": 5,
+    "varying_hits": [
+      {
+        "dataset": "scRNA",
+        "antigen": "STEAP1",
+        "eta_sq": 0.12595270163518005,
+        "kruskal_p": 2.3784947343770073e-146
+      },
+      {
+        "dataset": "scRNA",
+        "antigen": "CD99",
+        "eta_sq": 0.12245281706760844,
+        "kruskal_p": 1.2146354259447528e-137
+      },
+      {
+        "dataset": "scRNA",
+        "antigen": "IL1RAP",
+        "eta_sq": 0.0665712401618842,
+        "kruskal_p": 1.7430454628507005e-96
+      },
+      {
+        "dataset": "scRNA",
+        "antigen": "CDH11",
+        "eta_sq": 0.06621813088088944,
+        "kruskal_p": 3.772366848999196e-101
+      },
+      {
+        "dataset": "scRNA",
+        "antigen": "LOXHD1",
+        "eta_sq": 0.07213701855077038,
+        "kruskal_p": 1.3949186491852143e-102
+      },
+      {
+        "dataset": "bulk_pooled",
+        "antigen": "STEAP1",
+        "eta_sq": 0.14559506806493602,
+        "kruskal_p": 0.00048786386493190946
+      }
+    ],
+    "rule": "result if >=1 antigen has eta^2 >= 0.05 and Kruskal p < 0.05 in scRNA or pooled bulk; else null (no state variation)."
+  }
+}

@@ -1,0 +1,208 @@
+ES-004 corrected run 2026-12-08T11:25:58 seed 20261201
+git commit: 1008cba487568dde223afa094f82b59f0fa7e7b8
+python 3.13.2 numpy 2.5.5 pandas 3.1.1
+cells: 5253 patients: 7 G2M genes: 200
+Genes missing from matrix: ['H2AX', 'H2AZ1', 'H2AZ2', 'H2BC12', 'PTTG3P']
+
+[legacy raw/4-module] state sizes: {'FUSION': np.int64(1581), 'HYPOX': np.int64(971), 'HYBRID': np.int64(963), 'IFN': np.int64(891), 'TGFB': np.int64(847)}
+
+### LEGACY CHECK (should be ~0 if state assignment matches run 1)
+        eta2_now  eta2_published  abs_diff
+CD276      0.007           0.006     0.001
+CD99       0.114           0.122     0.008
+CDH11      0.057           0.066     0.009
+ENPP1      0.045           0.046     0.001
+IL1RAP     0.056           0.067     0.011
+LOXHD1     0.057           0.072     0.015
+STEAP1     0.129           0.126     0.003
+TSPAN8     0.031           0.034     0.003
+published state n: {'FUSION': 1737, 'HYPOX': 1099, 'HYBRID': 375, 'TGFB': 989, 'IFN': 1053}
+
+[CORRECTED norm/5-module] state sizes: {'HYBRID': np.int64(1341), 'FUSION': np.int64(1102), 'HYPOX': np.int64(773), 'IFN': np.int64(687), 'TGFB': np.int64(685), 'PROLIF': np.int64(665)}
+
+[raw counts, corrected states (sensitivity)] state sizes: {'HYBRID': np.int64(1341), 'FUSION': np.int64(1102), 'HYPOX': np.int64(773), 'IFN': np.int64(687), 'TGFB': np.int64(685), 'PROLIF': np.int64(665)}
+
+### TABLE antigen_by_state (log1p CP10k)
+          eta2   ANOVA_p      KW_p  mean_all  FUSION  HYPOX  HYBRID  TGFB   IFN  PROLIF
+Antigen                                                                                
+STEAP1   0.120  1.5e-142  7.4e-131      0.83    1.17   0.47    1.04  0.63  0.68    0.64
+CD99     0.127  3.9e-152  1.5e-153      1.65    1.90   1.35    1.83  1.34  1.54    1.63
+IL1RAP   0.079   7.7e-91   1.7e-90      0.52    0.73   0.33    0.52  0.23  0.47    0.76
+ENPP1    0.077   2.9e-88  5.5e-104      0.71    0.91   0.44    0.89  0.38  0.64    0.79
+CDH11    0.079   3.0e-91   6.2e-96      0.68    0.83   0.45    0.84  0.38  0.59    0.79
+CD276    0.002   7.8e-02   1.2e-07      0.07    0.08   0.06    0.07  0.07  0.07    0.09
+LOXHD1   0.090  8.0e-105  2.1e-103      0.64    0.85   0.41    0.66  0.28  0.61    0.94
+TSPAN8   0.053   2.9e-59   1.4e-34      1.38    1.31   1.38    1.27  1.97  1.49    0.96
+
+### eta2 raw vs normalised (same states)
+          eta2  eta2_norm
+Antigen                  
+STEAP1   0.119      0.120
+CD99     0.132      0.127
+IL1RAP   0.070      0.079
+ENPP1    0.057      0.077
+CDH11    0.067      0.079
+CD276    0.011      0.002
+LOXHD1   0.076      0.090
+TSPAN8   0.050      0.053
+
+### TABLE highest/lowest state
+        highest  highest_mean  lowest  lowest_mean
+Antigen                                           
+STEAP1   FUSION          1.17   HYPOX         0.47
+CD99     FUSION          1.90    TGFB         1.34
+IL1RAP   PROLIF          0.76    TGFB         0.23
+ENPP1    FUSION          0.91    TGFB         0.38
+CDH11    HYBRID          0.84    TGFB         0.38
+CD276    PROLIF          0.09   HYPOX         0.06
+LOXHD1   PROLIF          0.94    TGFB         0.28
+TSPAN8     TGFB          1.97  PROLIF         0.96
+
+### TABLE detection fraction (UMI>0)
+        FUSION  HYPOX  HYBRID  TGFB   IFN  PROLIF  overall
+STEAP1    0.82   0.50    0.76  0.55  0.63    0.66     0.68
+CD99      0.97   0.90    0.97  0.85  0.94    0.97     0.94
+IL1RAP    0.60   0.36    0.49  0.24  0.45    0.66     0.48
+ENPP1     0.76   0.48    0.73  0.34  0.59    0.78     0.64
+CDH11     0.76   0.51    0.75  0.38  0.60    0.81     0.66
+CD276     0.19   0.13    0.15  0.11  0.16    0.23     0.16
+LOXHD1    0.66   0.39    0.56  0.28  0.52    0.72     0.53
+TSPAN8    0.88   0.80    0.86  0.82  0.84    0.86     0.85
+
+### TABLE ranked list (both percentile definitions)
+         eta2  mean_log  pct_among8  pct_genome  priority_8  priority_genome
+CD99    0.127     1.646       0.938       0.985       0.119            0.125
+STEAP1  0.120     0.833       0.688       0.953       0.082            0.114
+LOXHD1  0.090     0.641       0.312       0.929       0.028            0.084
+CDH11   0.079     0.683       0.438       0.936       0.035            0.074
+ENPP1   0.077     0.715       0.562       0.940       0.043            0.072
+IL1RAP  0.079     0.522       0.188       0.901       0.015            0.071
+TSPAN8  0.053     1.377       0.812       0.980       0.043            0.052
+CD276   0.002     0.072       0.062       0.309       0.000            0.001
+
+### TABLE state-vs-rest Cohen's d (patient-bootstrap 95% CI)
+state                 FUSION                HYPOX               HYBRID                 TGFB                  IFN               PROLIF
+Antigen                                                                                                                              
+CD276    +0.06 [-0.03,+0.20]  -0.05 [-0.11,+0.01]  -0.03 [-0.07,+0.02]  -0.03 [-0.10,+0.09]  -0.02 [-0.14,+0.07]  +0.09 [+0.05,+0.11]
+CD99     +0.53 [+0.28,+0.74]  -0.58 [-0.80,-0.37]  +0.40 [+0.24,+0.65]  -0.58 [-0.91,-0.25]  -0.21 [-0.51,-0.00]  -0.02 [-0.38,+0.20]
+CDH11    +0.29 [-0.02,+0.47]  -0.42 [-0.76,+0.01]  +0.33 [+0.03,+0.86]  -0.55 [-0.83,-0.15]  -0.16 [-0.45,+0.01]  +0.19 [-0.12,+0.46]
+ENPP1    +0.33 [+0.02,+0.62]  -0.44 [-0.65,-0.13]  +0.31 [+0.03,+0.67]  -0.53 [-0.76,-0.16]  -0.11 [-0.29,+0.04]  +0.12 [-0.15,+0.43]
+IL1RAP   +0.41 [-0.00,+0.63]  -0.35 [-0.48,+0.16]  -0.00 [-0.28,+0.28]  -0.53 [-0.85,-0.06]  -0.09 [-0.23,+0.02]  +0.43 [-0.10,+0.68]
+LOXHD1   +0.38 [-0.03,+0.62]  -0.39 [-0.56,+0.26]  +0.03 [-0.25,+0.55]  -0.59 [-1.02,-0.02]  -0.05 [-0.27,+0.11]  +0.48 [-0.11,+0.74]
+STEAP1   +0.59 [+0.14,+0.84]  -0.57 [-0.77,-0.27]  +0.37 [+0.20,+0.61]  -0.31 [-0.53,-0.04]  -0.23 [-0.49,-0.00]  -0.30 [-0.58,-0.21]
+TSPAN8   -0.08 [-0.45,+0.47]  +0.01 [-0.64,+0.74]  -0.12 [-0.71,+0.35]  +0.59 [-0.47,+1.04]  +0.11 [-0.23,+0.29]  -0.41 [-0.74,-0.05]
+
+### TABLE patient-level (bootstrap eta2, mixed-model LRT, ICC)
+          eta2   eta2_boot_CI mixed_LRT_p   ICC
+Antigen                                        
+STEAP1   0.120  [0.055,0.193]    7.8e-122  0.31
+CD99     0.127  [0.082,0.185]     1.7e-84  0.22
+IL1RAP   0.079  [0.008,0.170]     3.5e-05  0.44
+ENPP1    0.077  [0.015,0.179]     3.2e-09  0.41
+CDH11    0.079  [0.007,0.224]     2.0e-01  0.41
+CD276    0.002  [0.001,0.006]     1.0e+00  0.00
+LOXHD1   0.090  [0.005,0.219]     2.9e-02  0.59
+TSPAN8   0.053  [0.011,0.240]     1.9e-09  0.70
+
+### State composition by patient
+col_0        FUSION  HYBRID  HYPOX   IFN  PROLIF  TGFB
+row_0                                                 
+001_Primary    0.06    0.43   0.06  0.28    0.04  0.13
+005_Primary    0.14    0.25   0.26  0.11    0.11  0.13
+010_Primary    0.08    0.08   0.23  0.19    0.02  0.40
+038_Primary    0.32    0.38   0.03  0.10    0.10  0.07
+051_Primary    0.18    0.55   0.09  0.02    0.14  0.02
+061_Primary    0.31    0.22   0.09  0.13    0.21  0.04
+066_Primary    0.25    0.60   0.00  0.03    0.08  0.04
+
+### TABLE Spearman vs continuous module scores (own gene removed from own module)
+        FUSION  TGFB   IFN  HYPOX  PROLIF
+STEAP1    0.11 -0.00  0.14  -0.05    0.24
+CD99      0.27 -0.04  0.11  -0.12    0.33
+IL1RAP    0.29 -0.14  0.15   0.15    0.41
+ENPP1     0.36 -0.12  0.11  -0.07    0.36
+CDH11     0.40 -0.08  0.13  -0.04    0.44
+CD276     0.08 -0.00  0.03   0.05    0.15
+LOXHD1    0.32 -0.12  0.19   0.15    0.47
+TSPAN8   -0.06  0.05 -0.08  -0.25   -0.20
+
+[LOO STEAP1] state sizes: {'HYBRID': np.int64(1326), 'FUSION': np.int64(1050), 'HYPOX': np.int64(773), 'PROLIF': np.int64(707), 'IFN': np.int64(704), 'TGFB': np.int64(693)}
+
+[LOO CD99] state sizes: {'HYBRID': np.int64(1312), 'FUSION': np.int64(1030), 'HYPOX': np.int64(786), 'PROLIF': np.int64(724), 'IFN': np.int64(702), 'TGFB': np.int64(699)}
+
+### TABLE leave-one-out (states re-assigned without the antigen)
+         eta2_full  eta2_LOO_states  d_FUSION_full  d_FUSION_LOO  n_cells_changing_state
+Antigen                                                                                 
+STEAP1       0.120            0.021           0.59          0.07                     647
+CD99         0.127            0.051           0.53          0.18                     453
+
+### TABLE rank stability: P(top 3), patient bootstrap
+scheme   eta2_only  priority  rank_product
+Antigen                                   
+CD276         0.00      0.00          0.00
+CD99          0.86      0.88          1.00
+CDH11         0.24      0.24          0.07
+ENPP1         0.24      0.24          0.16
+IL1RAP        0.19      0.14          0.01
+LOXHD1        0.38      0.39          0.12
+STEAP1        0.70      0.70          0.70
+TSPAN8        0.39      0.41          0.89
+
+### TABLE rank stability: P(rank 1)
+scheme   eta2_only  priority  rank_product
+Antigen                                   
+CD276         0.00      0.00          0.00
+CD99          0.32      0.38          0.84
+CDH11         0.05      0.05          0.00
+ENPP1         0.08      0.07          0.00
+IL1RAP        0.00      0.00          0.00
+LOXHD1        0.06      0.04          0.00
+STEAP1        0.38      0.33          0.00
+TSPAN8        0.10      0.12          0.11
+
+Bulk state counts per cohort:
+
+### TABLE bulk state counts
+        GSE17618  GSE63155  GSE63156
+FUSION         3         7         7
+HYBRID        20        22        19
+HYPOX          5         4         3
+IFN            2         3         0
+PROLIF         5         3         7
+TGFB           9         7         3
+
+### TABLE bulk: eta2 vs null expectation (k-1)/(n-1), omega2, F and permutation p, cohort-adjusted partial eta2
+                    n   eta2  null_eta2  omega2      F_p   perm_p  partial_eta2_cohort_adj cohort_adj_p
+Antigen cohort                                                                                         
+CD276   GSE17618   44  0.124      0.116   0.009  3.9e-01  3.8e-01                      NaN          NaN
+        GSE63155   46  0.090      0.111  -0.023  5.6e-01  5.6e-01                      NaN          NaN
+        GSE63156   39  0.069      0.105  -0.040  6.5e-01  6.4e-01                      NaN          NaN
+        POOLED    129  0.047      0.039   0.008  3.0e-01  3.0e-01                    0.048      3.0e-01
+CD99    GSE17618   44  0.138      0.116   0.024  3.2e-01  3.2e-01                      NaN          NaN
+        GSE63155    0    NaN        NaN     NaN      NaN      NaN                      NaN          NaN
+        GSE63156    0    NaN        NaN     NaN      NaN      NaN                      NaN          NaN
+        POOLED     44  0.138      0.116   0.024  3.2e-01  3.1e-01                      NaN          NaN
+CDH11   GSE17618   44  0.247      0.116   0.145  4.8e-02  4.6e-02                      NaN          NaN
+        GSE63155   46  0.112      0.111   0.000  4.3e-01  4.2e-01                      NaN          NaN
+        GSE63156   39  0.111      0.105   0.006  3.9e-01  3.9e-01                      NaN          NaN
+        POOLED    129  0.112      0.039   0.076  1.1e-02  1.2e-02                    0.116      1.0e-02
+ENPP1   GSE17618   44  0.234      0.116   0.131  6.2e-02  5.5e-02                      NaN          NaN
+        GSE63155   46  0.142      0.111   0.034  2.7e-01  2.7e-01                      NaN          NaN
+        GSE63156   39  0.213      0.105   0.117  7.9e-02  8.5e-02                      NaN          NaN
+        POOLED    129  0.140      0.039   0.104  2.1e-03  2.0e-03                    0.142      2.2e-03
+IL1RAP  GSE17618   44  0.057      0.116  -0.065  8.0e-01  8.0e-01                      NaN          NaN
+        GSE63155   46  0.084      0.111  -0.029  6.0e-01  6.1e-01                      NaN          NaN
+        GSE63156   39  0.206      0.105   0.110  8.9e-02  9.2e-02                      NaN          NaN
+        POOLED    129  0.077      0.039   0.039  7.6e-02  7.5e-02                    0.077      7.9e-02
+LOXHD1  GSE17618   44  0.239      0.116   0.136  5.6e-02  5.2e-02                      NaN          NaN
+        GSE63155   46  0.170      0.111   0.065  1.7e-01  1.6e-01                      NaN          NaN
+        GSE63156   39  0.037      0.105  -0.075  8.6e-01  8.7e-01                      NaN          NaN
+        POOLED    129  0.102      0.039   0.065  2.0e-02  1.7e-02                    0.104      1.9e-02
+STEAP1  GSE17618   44  0.347      0.116   0.257  4.9e-03  1.2e-02                      NaN          NaN
+        GSE63155   46  0.121      0.111   0.011  3.8e-01  3.7e-01                      NaN          NaN
+        GSE63156   39  0.080      0.105  -0.027  5.7e-01  5.7e-01                      NaN          NaN
+        POOLED    129  0.146      0.039   0.111  1.4e-03  2.1e-03                    0.153      1.1e-03
+TSPAN8  GSE17618   44  0.291      0.116   0.195  1.8e-02  1.9e-02                      NaN          NaN
+        GSE63155   46  0.107      0.111  -0.005  4.6e-01  4.6e-01                      NaN          NaN
+        GSE63156   39  0.127      0.105   0.024  3.1e-01  2.8e-01                      NaN          NaN
+        POOLED    129  0.125      0.039   0.089  5.3e-03  6.1e-03                    0.126      5.7e-03

@@ -7,6 +7,7 @@ Cleaned, de-identified data and machine-readable results that accompany Bio Lab 
 | Path | Description |
 |---|---|
 | `ewing-es002/` | Machine-readable results for the Ewing ES-002 preprint (continuous transcriptional states). |
+| `ewing-es004/` | Machine-readable results and the final-run bundle for the Ewing ES-004 preprint (state-resolved surface antigens). |
 
 ## Provenance
 

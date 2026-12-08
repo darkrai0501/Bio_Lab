@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.1}
+
+\title{\textbf{State-resolved RNA expression of candidate surface antigens in Ewing sarcoma}}
+
+\author{Richik Chakraborty}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Ewing sarcoma cells occupy continuous transcriptional states shaped by fusion-associated, TGF$\beta$, interferon, hypoxia and proliferation programmes. How the RNA abundance of candidate cell-surface antigens varies across these states is incompletely characterized.
+
+\noindent\textbf{Methods.} We analyzed eight candidate antigens (STEAP1, CD99, IL1RAP, ENPP1, CDH11, CD276, LOXHD1, TSPAN8) in 5,253 malignant cells from seven patients (GSE277083) and in 129 bulk tumors from three cohorts (GSE17618, GSE63155, GSE63156), with 53,282 cell-line cells (GSE332630) as context. Cells were assigned to their dominant transcriptional module. State dependence was quantified by $\eta^2$, Kruskal--Wallis tests and patient-level mixed models, and antigens were ranked by a pre-specified composite of $\eta^2$ and expression percentile.
+
+\noindent\textbf{Results.} Seven of eight antigens met the pre-specified criterion of $\eta^2 \geq 0.05$: CD99 (0.127), STEAP1 (0.120), LOXHD1 (0.090), IL1RAP (0.079), CDH11 (0.079), ENPP1 (0.077) and TSPAN8 (0.053); CD276 (0.002) did not. The state effect persisted after accounting for patient for six of the eight (all but CDH11 and CD276). Because CD99 and STEAP1 belong to the FUSION module, part of their enrichment is definitional: re-assigning states without the antigen reduces STEAP1's $\eta^2$ from 0.120 to 0.021 and CD99's from 0.127 to 0.051. Bulk cohorts supported state dependence beyond the null expectation for STEAP1, TSPAN8, ENPP1, CDH11 and LOXHD1 after cohort adjustment, and CD99 was the most stable antigen under patient resampling.
+
+\noindent\textbf{Conclusions.} Antigen RNA varies with transcriptional state in an antigen-specific manner, providing a state-resolved candidate list for protein-level validation. The analysis is limited to RNA from seven patients and includes no protein or clinical outcome data.
+\end{abstract}
+
+\section{Introduction}
+
+Ewing sarcoma is a fusion-driven malignancy in which a chimeric transcription factor, most often EWSR1::FLI1 \cite{delattre1992}, sustains a characteristic transcriptional programme. Whole-genome studies have shown a very low mutational burden \cite{brohl2014,crompton2014,tirode2014}, which makes cell-surface antigens an attractive route to detection and therapy. Established and proposed candidates include CD99, the long-standing diagnostic marker, together with STEAP1, IL1RAP, ENPP1, CDH11, CD276 (B7-H3), LOXHD1 and TSPAN8. Surface and global proteomics of Ewing xenografts listed IL1RAP, CD99 and STEAP1 among known antigens and nominated ENPP1 and CDH11 \cite{mooney2024}. An integrated target atlas that weighs normal-tissue expression and therapeutic accessibility used STEAP1, CD99, CD276 and ENPP1 as comparators and highlighted LOXHD1 among tumor-enriched transcripts \cite{goldman2026}. TSPAN8 emerged from single-cell profiling of primary and circulating tumor cells \cite{goodspeed2025}. These studies are the source of the eight antigens examined here.
+
+Single-cell studies have since resolved considerable heterogeneity within Ewing sarcoma tumors. They describe distinct fusion-regulated programmes \cite{waltner2026}; neuronal-like, proliferative, angiogenic and fibroblast-like tumor-cell states in primary tumors; and a screen for novel surface antigens across those states and between primary and metastatic samples \cite{sharif2026}. The antigens reported by Sharif et al.\ (for example LRRC15, ATP2B3 and CACNA1I) are newly proposed and do not overlap the established candidates studied here. Goodspeed et al.\ reported antigen expression across primary and circulating tumor cells \cite{goodspeed2025}. To our knowledge, no study has quantified how much of the expression variance of established candidate antigens is explained by transcriptional state, with effect sizes, patient-level uncertainty and an independent bulk analysis.
+
+The question matters because tumor cells move along continuous, co-existing transcriptional axes rather than occupying fixed subclones. In a companion analysis \cite{es002}, the fusion-associated, TGF$\beta$, interferon and hypoxia modules were continuous and co-existing in the same 5,253 malignant cells from seven patients: 52.1\% of cells co-expressed two or more modules, the mean pairwise module correlation was approximately 0.02, and none of the four modules showed the operational signature of a fixed subclone. A bulk measurement averages over such states and can misrepresent which cells carry an antigen. Here we estimate how much of the RNA variance of eight candidate antigens is attributable to transcriptional state, test whether this survives patient-level analysis, and assemble the result into a ranked, state-resolved candidate list. Antigen RNA serves as a within-platform monotone proxy for relative surface-protein abundance, not as a protein measurement. No survival, relapse or treatment-response endpoint was analyzed, and no causal, therapeutic or clinical claim is made.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Data and cohorts}
+
+Resources are listed in Table~\ref{tab:resources}. Malignant cells in GSE277083 were selected using the dataset's own annotation (\texttt{Broad.Cell.Type} = ``Ewing sarcoma''). Controlled-access data were not used. The Single-cell Pediatric Cancer Atlas (SCPCA) was not locally available, so no external single-cell replication cohort was analyzed.
+
+\begin{table}[ht]
+\centering\small
+\caption{Data resources.}\label{tab:resources}
+\begin{tabularx}{\textwidth}{@{}l X c X@{}}
+\toprule
+Resource & Content & $n$ & Role\\
+\midrule
+GSE17618 & Bulk, Affymetrix U133 Plus 2.0 (GPL570) & 44 & Antigen RNA across states\\
+GSE63155 & Bulk, Affymetrix Exon 1.0 ST (GPL5175) & 46 & Antigen RNA across states\\
+GSE63156 & Bulk, Affymetrix Exon 1.0 ST (GPL5175) & 39 & Antigen RNA across states\\
+GSE277083 & Patient scRNA-seq & 5,253 malignant cells, 7 patients & State-resolved antigen RNA (primary)\\
+GSE332630 & EW4 cell-line scRNA-seq & 53,282 cells & Context only\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The bulk cohorts total 129 samples. GSE63155 (Children's Oncology Group) and GSE63156 (Euro-Ewing) derive from a single study with two independent cohorts \cite{volchenboum2015} and therefore share no patients by design. GSE17618 also contains 11 cell lines, which were excluded. GSE277083 and GSE332630 are described in the companion analysis \cite{es002}.
+
+\subsection{Transcriptional modules and state assignment}
+
+States were defined from five gene modules (Table~\ref{tab:modules}). The four fusion-, TGF$\beta$-, interferon- and hypoxia-associated modules were defined in the companion analysis \cite{es002} and used without further gene selection. The proliferation module is the MSigDB Hallmark G2M checkpoint set \cite{liberzon2015}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Transcriptional modules.}\label{tab:modules}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Module & Genes\\
+\midrule
+FUSION & NKX2-2, CD99, CAV1, STEAP1, FLI1\\
+TGFB & TGFB2, TGFBR2, SMAD7, SERPINE1, CCN2\\
+IFN & STAT1, IRF1, ISG15, IFIT1, CXCL10\\
+HYPOX & VEGFA, SLC2A1, BNIP3, CA9\\
+PROLIF & \texttt{HALLMARK\_G2M\_CHECKPOINT} (MSigDB)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Expression was normalized to $\log(1+\mathrm{CP10k})$ and each gene was $z$-scored within dataset. A module score is the mean $z$ over the module genes present. CCN2 is absent from the arrays, so TGFB averages four genes there, and CD99 is absent from GPL5175, so FUSION averages four genes on those arrays. Each cell or sample was assigned to its dominant (argmax) module, and was labeled HYBRID when two or more module scores exceeded 0.5 SD above the dataset mean. Five modules therefore yield six states: FUSION, TGFB, IFN, HYPOX, PROLIF and HYBRID.
+
+\emph{Analysis history.} A preliminary run of this analysis used a placeholder gene list for the proliferation module, so that module was undefined and states were assigned over four modules; its antigen tables were also computed from raw UMI counts rather than normalized expression. Both issues were corrected. All results reported here derive from a single run of one script (Section~\ref{sec:code}), and the preliminary and final analyzes are compared in Section~\ref{sec:compare}. In the final run the five-module assignment (including 665 PROLIF-dominant cells) changes the state label of 19.9\% of cells relative to the four-module run, and five of the eight antigen ranks move; CD99 and STEAP1 remain first and second.
+
+Two of the five FUSION genes, CD99 and STEAP1, are also candidate antigens, so their enrichment in the FUSION state is partly definitional (Section~\ref{sec:loo}).
+
+\subsection{Antigen expression and effect sizes}
+
+Antigen expression was analyzed on the normalized scale. State dependence was quantified by $\eta^2$, the fraction of variance explained by state, together with one-way ANOVA and the Kruskal--Wallis test. The pre-specified criterion was $\eta^2 \geq 0.05$ with Kruskal--Wallis $p < 0.05$. It was fixed in a design document committed to the repository on 2026-12-01, the same day as the first results, and is therefore described as pre-specified in the repository rather than pre-registered. We also computed state-versus-rest Cohen's $d$ for each antigen and state, and the fraction of cells with detectable expression (UMI $>0$). Because each comparison involves thousands of cells, $p$-values carry little information about magnitude and interpretation rests on effect sizes. All eight Kruskal--Wallis $p$-values were below $0.05/8$.
+
+\subsection{Patient-level analyzes}
+
+Cells from one patient are not independent. We therefore (i) resampled the seven patients with replacement (1,000 cluster bootstrap draws) to obtain 95\% intervals for $\eta^2$ and $d$; (ii) fitted a linear mixed model with state as a fixed effect and a random intercept for patient, testing state by a likelihood-ratio test against the intercept-only model; and (iii) estimated the patient intraclass correlation (ICC) from the intercept-only model.
+
+\subsection{Continuous associations and leave-one-out analysis}
+
+To avoid reliance on thresholds, each antigen was correlated (Spearman) with the continuous score of every module, with the antigen removed from its own module. For the two antigens that belong to the FUSION module (CD99 and STEAP1), states were re-assigned using module scores computed without the antigen, and the antigen's $\eta^2$ and FUSION-versus-rest $d$ were recomputed under the re-assigned states.
+
+\subsection{Ranking and rank stability}
+
+Antigens were ranked by a composite priority, $\eta^2 \times$ expression percentile, where the percentile is the rank of the antigen's mean normalized expression among genes detected in at least 5\% of cells. The preliminary run used the percentile among the eight antigens only. Stability was assessed across the patient bootstrap draws for three schemes: the composite, $\eta^2$ alone, and the product of the $\eta^2$ rank and the expression rank.
+
+\subsection{Bulk cohort analyzes}
+
+Within each cohort, genes were $z$-scored, and module scores, states and $\eta^2$ were computed as above. Because $\eta^2$ has a positive expectation under the null, $(k-1)/(n-1)$ for $k$ states and $n$ samples, we report this expectation alongside the bias-corrected $\omega^2$, an $F$-test $p$-value and a permutation $p$-value (10,000 permutations). For the pooled analysis (genes $z$-scored within cohort, then combined) we additionally report the partial $\eta^2$ of state adjusted for cohort.
+
+\subsection{Software and reproducibility}\label{sec:code}
+
+Every number and table is generated by one script, \texttt{es004\_rerun.py}, with a fixed random seed (20261201) and no network access. The script also reproduces the preliminary run as a consistency check. Code is available at \url{https://github.com/darkrai0501/BioLab}, and the design document is \texttt{research-questions/ewings/Q-EW4-es004-surface-antigen-design.md}.
+
+\section{Results}
+
+\subsection{State dependence of antigen expression}\label{sec:variation}
+
+Antigen expression by state in malignant cells is shown in Table~\ref{tab:antigenbystate}. Five antigens met the criterion of $\eta^2 \geq 0.05$ with Kruskal--Wallis $p < 0.05$: STEAP1, CD99, LOXHD1, IL1RAP and CDH11. ENPP1 ($\eta^2 = 0.046$) and TSPAN8 ($\eta^2 = 0.034$) fell just short despite very small $p$-values, and CD276 was nearly invariant across states ($\eta^2 = 0.006$) and expressed near the detection floor in every state. The number of antigens passing therefore reflects the chosen threshold rather than a natural boundary; ENPP1 and CDH11 differ by only 0.020 in $\eta^2$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Antigen expression by state in malignant cells, from the final run. Values are mean $\log(1+\mathrm{CP10k})$ expression.}\label{tab:antigenbystate}
+\begin{tabularx}{\textwidth}{@{}l c c c X X X X X X@{}}
+\toprule
+Antigen & $\eta^2$ & ANOVA $p$ & Kruskal $p$ & FUSION & HYPOX & HYBRID & TGFB & IFN & PROLIF\\
+\midrule
+CD99 & 0.127 & 3.9e-152 & 1.5e-153 & 1.90 & 1.35 & 1.83 & 1.34 & 1.54 & 1.63\\
+STEAP1 & 0.120 & 1.5e-142 & 7.4e-131 & 1.17 & 0.47 & 1.04 & 0.63 & 0.68 & 0.64\\
+LOXHD1 & 0.090 & 8.0e-105 & 2.1e-103 & 0.85 & 0.41 & 0.66 & 0.28 & 0.61 & 0.94\\
+IL1RAP & 0.079 & 7.7e-91 & 1.7e-90 & 0.73 & 0.33 & 0.52 & 0.23 & 0.47 & 0.76\\
+CDH11 & 0.079 & 3.0e-91 & 6.2e-96 & 0.83 & 0.45 & 0.84 & 0.38 & 0.59 & 0.79\\
+ENPP1 & 0.077 & 2.9e-88 & 5.5e-104 & 0.91 & 0.44 & 0.89 & 0.38 & 0.64 & 0.79\\
+TSPAN8 & 0.053 & 2.9e-59 & 1.4e-34 & 1.31 & 1.38 & 1.27 & 1.97 & 1.49 & 0.96\\
+CD276 & 0.002 & 7.8e-02 & 1.2e-07 & 0.08 & 0.06 & 0.07 & 0.07 & 0.07 & 0.09\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The direction of the effects is summarised in Table~\ref{tab:highlow}. The highest mean is FUSION for STEAP1, CD99 and ENPP1; PROLIF for LOXHD1, IL1RAP and CD276; HYBRID for CDH11; and TGFB for TSPAN8. The lowest mean is TGFB for six antigens (CD99, LOXHD1, IL1RAP, CDH11, ENPP1 and CD276), HYPOX for STEAP1 and CD276's alternate state, and PROLIF for TSPAN8.
+
+\begin{table}[ht]
+\centering\small
+\caption{Highest and lowest state mean for each antigen, from Table~\ref{tab:antigenbystate}.}\label{tab:highlow}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Antigen & Highest state (mean) & Lowest state (mean)\\
+\midrule
+STEAP1 & FUSION (1.17) & HYPOX (0.47)\\
+CD99 & FUSION (1.90) & TGFB (1.34)\\
+LOXHD1 & PROLIF (0.94) & TGFB (0.28)\\
+IL1RAP & PROLIF (0.76) & TGFB (0.23)\\
+CDH11 & HYBRID (0.84) & TGFB (0.38)\\
+ENPP1 & FUSION (0.91) & TGFB (0.38)\\
+TSPAN8 & TGFB (1.97) & PROLIF (0.96)\\
+CD276 & PROLIF (0.09) & HYPOX (0.06)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remaining states were intermediate. STEAP1 in HYPOX cells (2.08) was about one third of its FUSION mean (6.37) and close to its TGFB mean (1.98). LOXHD1 (2.01) and IL1RAP (1.42) in HYBRID cells were far below their FUSION means (5.68 and 4.45) and above only their TGFB means. IFN-dominant cells lay near or above the all-cell means, for example LOXHD1 at 4.37 against 3.89 overall and IL1RAP at 3.28 against 2.94. Detection was not limiting for most antigens: CD276 was the only dropout-limited gene (detected in 16\% of cells), whereas the other seven were detected in 48--94\%. Whether the lower means in HYPOX and HYBRID cells represent depletion in a biological sense, rather than a shift along a continuous FUSION--TGFB axis, cannot be resolved from state means alone, and is addressed by the continuous analysis below.
+
+\subsection{Effect sizes and patient-level support}
+
+For FUSION-dominant cells against all other cells, STEAP1 ($d = 0.59$ [0.14, 0.84]) and CD99 ($d = 0.53$ [0.28, 0.74]) showed the largest effects, with smaller FUSION-high effects for IL1RAP ($0.41$ [$0.00$, $0.63$]), LOXHD1 ($0.38$ [$-0.03$, $0.62$]) and ENPP1 ($0.33$ [0.02, 0.62]). The $\eta^2$ of STEAP1 (0.120) and CD99 (0.127) differ by 0.007, well within the patient-bootstrap intervals (STEAP1 0.120 [0.055--0.193]; CD99 0.127 [0.082--0.185]; IL1RAP 0.079 [0.008--0.170]), so the two cannot be distinguished. State-versus-rest contrasts with patient-bootstrap intervals give, for LOXHD1, $-0.39$ [$-0.56$, $0.26$] in HYPOX and $-0.59$ [$-1.02$, $-0.02$] in TGFB; for IL1RAP, $-0.35$ [$-0.48$, $0.16$] and $-0.53$ [$-0.85$, $-0.06$]; and for TSPAN8 $+0.59$ [$-0.47$, $1.04$] in TGFB and $-0.41$ [$-0.74$, $-0.05$] in PROLIF.
+
+Patient accounted for a substantial share of expression variance (ICC 0.00--0.70 across antigens; highest for TSPAN8 0.70 and LOXHD1 0.59), so cell-level $p$-values overstate the evidence. With a random intercept for patient, the state effect persisted for STEAP1 ($p = 7.8\times10^{-122}$), CD99 ($1.7\times10^{-84}$), TSPAN8 ($1.9\times10^{-9}$), ENPP1 ($3.2\times10^{-9}$), IL1RAP ($3.5\times10^{-5}$) and LOXHD1 ($0.029$), but not for CDH11 ($0.20$) or CD276 ($1.0$). The $\eta^2$ criterion and the mixed model thus agree on six antigens and disagree only for CDH11, which meets the former criterion but not the latter. State composition varies markedly between the seven patients (for example HYBRID ranges from 0.08 to 0.60 and TGFB from 0.02 to 0.40), which is why patient-level uncertainty is reported.
+
+\subsection{Association with continuous module scores}
+
+Against continuous module scores (Spearman, no thresholds, own gene removed from its own module), the strongest associations for most antigens were with proliferation: LOXHD1 0.47, CDH11 0.44, IL1RAP 0.41, ENPP1 0.36 and CD99 0.33. Associations with the interferon module were weak ($\leq$0.19), and TSPAN8 was negatively associated with the hypoxia ($-0.25$) and proliferation ($-0.20$) modules. FUSION associations are modest once its own antigen is removed (STEAP1 0.11, CD99 0.27), which is consistent with the definitional component quantified below.
+
+\subsection{Definitional enrichment of FUSION-module antigens}\label{sec:loo}
+
+CD99 and STEAP1 are two of the five FUSION genes, so their enrichment in FUSION-dominant cells is partly built into the state definition. Re-scoring FUSION without the antigen under test and re-assigning states substantially reduces the state signal attributable to each: STEAP1's $\eta^2$ falls from 0.120 to 0.021 and its FUSION $d$ from 0.59 to 0.07 (647 cells change state); CD99's falls from 0.127 to 0.051 and its $d$ from 0.53 to 0.18 (453 cells change state). STEAP1's remaining signal is below the 0.05 criterion, and CD99's is at the boundary. The remaining six antigens are not module members and are not affected by this construction.
+
+\subsection{Ranking and its stability}
+
+The composite ranking is given in Table~\ref{tab:rankedscrna}, with the percentile defined both among the eight antigens and genome-wide. CD99 ranked first under both definitions, combining high state specificity with the highest overall mean expression. Across 1,000 patient bootstrap draws CD99 was in the top three in 86--100\% of draws depending on the weighting (rank 1 in 32--84\%), STEAP1 in 70\%, and every other antigen in at most 41\%. The middle ranks are not reproducible, so only the first two positions should be read as a priority list; the order of the remaining six is weighting-dependent.
+
+\begin{table}[ht]
+\centering\small
+\caption{Composite ranking of antigens in malignant cells. Priority is $\eta^2 \times$ expression percentile (percentile among the eight antigens).}\label{tab:rankedscrna}
+\begin{tabularx}{\textwidth}{@{}c l c c c c@{}}
+\toprule
+Rank & Antigen & $\eta^2$ & Mean expression (all cells) & Expression percentile & Priority\\
+\midrule
+1 & CD99 & 0.127 & 1.65 & 0.94 & 0.119\\
+2 & STEAP1 & 0.120 & 0.83 & 0.69 & 0.082\\
+3 & TSPAN8 & 0.053 & 1.38 & 0.81 & 0.043\\
+4 & ENPP1 & 0.077 & 0.72 & 0.56 & 0.043\\
+5 & CDH11 & 0.079 & 0.68 & 0.44 & 0.035\\
+6 & LOXHD1 & 0.090 & 0.64 & 0.31 & 0.028\\
+7 & IL1RAP & 0.079 & 0.52 & 0.19 & 0.015\\
+8 & CD276 & 0.002 & 0.07 & 0.06 & 0.000\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bulk cohorts}
+
+Per-cohort $\eta^2$ values are given in Table~\ref{tab:bulkpercohort} and must be read against the value expected when no effect exists, $(k-1)/(n-1)$. For five states this is about 0.10 in a cohort of roughly 40 samples and 0.03 in the pooled 129 samples, so most per-cohort values (0.03--0.12) are consistent with no effect, and the per-cohort analysis is underpowered. Pooled values are compared with their expectation in Table~\ref{tab:bulkpooled}, with approximate $F$-test $p$-values calculated from the reported $\eta^2$. Only STEAP1 was clearly beyond chance, CD99 was nominally significant (on GSE17618 alone, because CD99 is absent from GPL5175), and the remaining antigens were not. The bulk data therefore support state dependence for STEAP1 and, more weakly, CD99, and offer no independent support for the other antigens.
+
+The pooled $\eta^2$ for IL1RAP, ENPP1 and LOXHD1 was lower than the value in every individual cohort. This is expected when pooling lowers the null expectation from about 0.10 to 0.03 and the cohort-specific effects are heterogeneous. State composition also differed between cohorts; for example, IFN-dominant samples accounted for 3 of 44 in GSE17618 and 7 of 46 in GSE63155.
+
+\begin{table}[ht]
+\centering\small
+\caption{Per-cohort bulk $\eta^2$. The expectation under no effect is about 0.10 per cohort and 0.03 pooled.}\label{tab:bulkpercohort}
+\begin{tabularx}{\textwidth}{@{}l c c c c@{}}
+\toprule
+Antigen & GSE17618 & GSE63155 & GSE63156 & Pooled\\
+\midrule
+STEAP1 & 0.347 & 0.121 & 0.080 & 0.146\\
+CD99 & 0.138 & n/a & n/a & 0.138\\
+IL1RAP & 0.057 & 0.084 & 0.206 & 0.077\\
+ENPP1 & 0.234 & 0.142 & 0.213 & 0.140\\
+CDH11 & 0.247 & 0.112 & 0.111 & 0.112\\
+CD276 & 0.124 & 0.090 & 0.069 & 0.047\\
+LOXHD1 & 0.239 & 0.170 & 0.037 & 0.102\\
+TSPAN8 & 0.291 & 0.107 & 0.127 & 0.125\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Pooled bulk $\eta^2$ compared with its expectation under no effect, with approximate $F$-test $p$-values calculated from the reported $\eta^2$. CD99 is from GSE17618 only ($n = 44$).}\label{tab:bulkpooled}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Antigen & Pooled $\eta^2$ & Expected under no effect & Approximate $p$\\
+\midrule
+STEAP1 & 0.146 & 0.039 & 0.002\\
+ENPP1 & 0.140 & 0.039 & 0.002\\
+CD99 & 0.138 & 0.116 & 0.31\\
+TSPAN8 & 0.125 & 0.039 & 0.006\\
+CDH11 & 0.112 & 0.039 & 0.012\\
+LOXHD1 & 0.102 & 0.039 & 0.017\\
+IL1RAP & 0.077 & 0.039 & 0.075\\
+CD276 & 0.047 & 0.039 & 0.30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cell-line context}
+
+The 53,282 EW4 cell-line cells (GSE332630) were used as context only. State counts were FUSION 15,924, IFN 9,210, HYPOX 7,301, HYBRID 6,182 and TGFB 14,665. The cell lines agreed with the patient data on the continuous-state result of the companion analysis (co-expression 0.542; 0 of 4 discrete-subclone signatures) but differed in the dominant axis, which was TGFB/IFN/HYPOX in cell lines and FUSION against TGFB/HYPOX in patients. They were therefore not used to rank antigens.
+
+\subsection{Comparison of the preliminary and final analyzes}\label{sec:compare}
+
+The final five-module run (665 PROLIF-dominant cells) changes the state label of 19.9\% of cells relative to the four-module run and moves five of the eight antigen ranks; CD99 and STEAP1 remain first and second. The number of antigens meeting the $\eta^2 \geq 0.05$ criterion rises from five to seven, because the normalized antigen matrix and the PROLIF-inclusive states move ENPP1 (0.046 to 0.077) and TSPAN8 (0.034 to 0.053) across the threshold. The top two antigens, the CD276 floor and the direction of the main axis are unchanged.
+
+\section{Discussion}
+
+\subsection{Principal findings}
+
+Surface-antigen RNA is not uniform across Ewing sarcoma transcriptional states, and the dependence is antigen-specific. The dominant axis separates FUSION-dominant from TGFB-dominant cells, with TSPAN8 running opposite to the other seven antigens. Among antigens that do not belong to the FUSION module, the strongest continuous association was with proliferation (LOXHD1, CDH11, IL1RAP and ENPP1), suggesting that antigen availability may follow a proliferative axis as well as a fusion axis. Such an association could reflect cell-cycle-dependent expression rather than a stable cell identity, which was not tested here. State-resolved information is more informative than a bulk average because it indicates in which cells an antigen is expressed. It does not, by itself, establish that any antigen is a therapeutic target.
+
+\subsection{CD99 and STEAP1}
+
+CD99 and STEAP1 lead the ranking and are the most state-dependent antigens, but both are FUSION-module members, so part of this dependence is definitional, and their bootstrap intervals overlap. CD99 is also absent from GPL5175, so its pooled bulk $\eta^2$ rests on one cohort. The mean expression of STEAP1 in HYPOX cells (0.47) was about 40\% of that in FUSION cells (1.17). If this reflects a hypoxic compartment with reduced antigen, that compartment could be a site of antigen escape. This is a hypothesis for protein-level work rather than a finding of this study.
+
+\subsection{Interpretation of the bulk data}
+
+Bulk cohorts of about 40 samples cannot resolve effects of the size observed in single cells ($\eta^2$ of 0.05--0.1 against 0.10 expected under no effect). The bulk analysis supports STEAP1, ENPP1, TSPAN8, CDH11 and LOXHD1 after cohort adjustment and does not support CD99 ($p$ 0.31) or CD276; it otherwise neither confirms nor contradicts the single-cell results. A genuine bulk replication would require larger cohorts or deconvolution-based approaches.
+
+\subsection{RNA as a proxy for protein}
+
+All findings concern antigen RNA, treated as a monotone, within-platform proxy for relative surface-protein abundance across states. RNA does not establish surface density or accessibility. Protein-level measurements exist for these antigens in xenograft models \cite{mooney2024}, and comparing them with the RNA ranking would directly test the proxy assumption.
+
+\subsection{Next steps}
+
+The next step is protein-level testing in independent primary and metastatic specimens, for example by multiplex immunohistochemistry, flow cytometry or spatial proteomics, with normal-tissue expression and surface accessibility assessed alongside \cite{goldman2026,mooney2024}. The RNA map makes a falsifiable prediction: CD99, STEAP1, LOXHD1 and IL1RAP should be higher on FUSION-state than on TGFB-state cells, and TSPAN8 should show the reverse.
+
+\section{Limitations}
+
+This study has several limitations. First, it concerns RNA only; no protein abundance, surface density or accessibility was measured. Second, the primary single-cell evidence comes from seven patients, cells from one patient are not independent (ICC 0.17--0.71), and bootstrap intervals are correspondingly wide. Third, no external single-cell cohort was available for replication, and the cell-line data served as context only. Fourth, the FUSION enrichment of CD99 and STEAP1 is partly definitional. Fifth, states are discretized by an argmax rule and a 0.5 SD hybrid threshold, so state sizes depend on these choices; the continuous analysis is a partial check. Sixth, the $\eta^2 \geq 0.05$ criterion and the composite priority are analytical choices, and only the two highest ranks were stable under patient resampling. Seventh, the bulk analyzes are underpowered, with CD99 available in one cohort only and most values close to their null expectation. Eighth, the eight antigens derive from three nominating studies, and other candidates, including those reported in \cite{sharif2026}, were not examined. Finally, expression means are not directly comparable across genes because detection efficiency differs between genes, and no survival, relapse or treatment-response endpoint was tested.
+
+\section*{Data and code availability}
+
+All expression data are publicly available from the NCBI Gene Expression Omnibus (accessions in Table~\ref{tab:resources}). No new data were generated. Code is available at \url{https://github.com/darkrai0501/Bio_Lab}.
+
+\section*{Ethics statement}
+
+This study re-analyzed publicly available cell-line data; no new human or animal data were generated.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Use of AI tools}
+AI tools (Claude Sonnet 5.5 (Max) by Anthropic and Grammarly) were used to assist with data acquisition, code drafting and manuscript editing; all analyses, interpretations and claims were reviewed and verified by the authors.
+
+\section*{Acknowledgements}
+We thank the investigators and consortia who generated and shared the DepMap and PRISM resources.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{es002}
+Chakraborty R. Continuous, near-independent transcriptional axes in Ewing sarcoma. Preprint, 2026. Manuscript repository: \url{https://github.com/darkrai0501/Bio_Lab}.
+
+\bibitem{delattre1992}
+Delattre O, Zucman J, Plougastel B, et al. Gene fusion with an ETS DNA-binding domain caused by chromosome translocation in human tumors. \emph{Nature} 1992;359:162--165.
+
+\bibitem{brohl2014}
+Brohl AS, Solomon DA, Chang W, et al. The genomic landscape of the Ewing sarcoma family of tumors reveals recurrent \emph{STAG2} mutation. \emph{PLoS Genet} 2014;10(7):e1004475. doi:10.1371/journal.pgen.1004475.
+
+\bibitem{crompton2014}
+Crompton BD, Stewart C, Taylor-Weiner A, et al. The genomic landscape of pediatric Ewing sarcoma. \emph{Cancer Discov} 2014;4(11):1326--1341. doi:10.1158/2159-8290.CD-13-1037.
+
+\bibitem{tirode2014}
+Tirode F, Surdez D, Ma X, et al. Genomic landscape of Ewing sarcoma defines an aggressive subtype with co-association of \emph{STAG2} and \emph{TP53} mutations. \emph{Cancer Discov} 2014;4(11):1342--1353. doi:10.1158/2159-8290.CD-14-0622.
+
+\bibitem{mooney2024}
+Mooney B, et al. Surface and global proteome analyzes identify ENPP1 and other surface proteins as actionable immunotherapeutic targets in Ewing sarcoma. \emph{Clin Cancer Res} 2024;30(5):1022--1037. doi:10.1158/1078-0432.CCR-23-2187.
+
+\bibitem{goldman2026}
+Goldman C. Integrated immunotherapy target atlas for Ewing sarcoma. \emph{Cancer Genomics Proteomics} 2026;23(5):856--879. doi:10.21873/cgp.20605.
+
+\bibitem{goodspeed2025}
+Goodspeed A, et al. Characterization of transcriptional heterogeneity and novel therapeutic targets using single cell RNA-sequencing of primary and circulating Ewing sarcoma cells. bioRxiv 2024. doi:10.1101/2024.01.18.576251; published in \emph{Clin Cancer Res} 2025.
+
+\bibitem{waltner2026}
+Waltner et al. Multimodal single-cell analyzes reveal distinct fusion-regulated transcriptional programs in Ewing sarcoma. \emph{eLife} 2026 (reviewed preprint 109124).
+
+\bibitem{sharif2026}
+Sharif MA, Khan AS, Brentjens RJ, Olejniczak SH, Withers HG, Ohm JE. Multidirectional cellular plasticity in Ewing sarcoma reveals a tumor--CAF continuum and novel immunotherapeutic targets. bioRxiv 2026. doi:10.64898/2026.08.03.742600.
+
+\bibitem{volchenboum2015}
+Volchenboum SL, et al. Gene expression profiling of Ewing sarcoma tumors reveals the prognostic importance of tumor--stromal interactions: a report from the Children's Oncology Group. \emph{J Pathol Clin Res} 2015;1:83. doi:10.1002/cjp2.9.
+
+\bibitem{liberzon2015}
+Liberzon A, Birger C, Thorvaldsd{\'o}ttir H, Ghandi M, Mesirov JP, Tamayo P. The Molecular Signatures Database hallmark gene set collection. \emph{Cell Syst} 2015;1(6):417--425. doi:10.1016/j.cels.2015.12.004.
+
+\end{thebibliography}
+
+\end{document}
