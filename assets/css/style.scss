@@ -13,7 +13,8 @@
   --bl-ink: #1b1a17;
   --bl-muted: #76726a;
   --bl-line: #e2dccb;
-  --bl-accent: #c93b1d;
+  --bl-accent: #9c4a2f;
+  --bl-dotted: #b9b2a2;
   --bl-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --bl-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --bl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -54,11 +55,14 @@ header, section, footer {
 }
 
 .site-title {
-  font-family: var(--bl-serif);
-  font-size: 1.7rem;
-  font-weight: 600;
+  font-family: var(--bl-sans);
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
   color: var(--bl-ink);
   text-decoration: none;
+  margin: 0;
 }
 
 .site-title:hover {
@@ -68,13 +72,11 @@ header, section, footer {
 
 .site-nav a {
   font-family: var(--bl-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--bl-muted);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--bl-ink);
   text-decoration: none;
-  margin-left: 26px;
+  margin-left: 30px;
 }
 
 .site-nav a:hover {
@@ -82,25 +84,92 @@ header, section, footer {
   text-decoration: none;
 }
 
+.hero-motif {
+  text-align: center;
+  margin: 44px 0 10px;
+}
+
 .site-footer {
-  border-top: 1px solid var(--bl-line);
-  padding-top: 22px;
-  margin-top: 56px;
-  color: var(--bl-muted);
-  font-size: 0.9rem;
+  border-top: 1px dotted var(--bl-dotted);
+  margin-top: 84px;
+  padding-top: 38px;
 }
 
-.site-footer p {
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.footer-about {
+  max-width: 560px;
+}
+
+.footer-about p {
   font-family: var(--bl-serif);
-  font-size: 1.05rem;
-  margin: 0 0 4px;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--bl-ink);
+  text-indent: 2em;
+  margin: 0;
 }
 
-.site-footer-small {
-  font-family: var(--bl-sans) !important;
-  font-size: 0.78rem !important;
-  letter-spacing: 0.08em;
+.footer-elsewhere {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.footer-label {
+  display: block;
+  font-family: var(--bl-sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--bl-ink);
+  margin-bottom: 10px;
+}
+
+.footer-elsewhere a {
+  display: block;
+  font-size: 0.98rem;
+  margin: 0 0 7px;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 72px 0 0;
+}
+
+.footer-nav a {
+  font-family: var(--bl-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--bl-ink);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--bl-accent);
+}
+
+.footer-bottom {
+  border-top: 1px dotted var(--bl-dotted);
+  margin-top: 28px;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--bl-ink);
 }
 
 header {
@@ -224,12 +293,18 @@ section blockquote {
   max-width: 640px;
 }
 
+section blockquote {
+  text-align: center;
+  margin: 28px auto 18px;
+  max-width: 760px;
+}
+
 section blockquote p {
   font-family: var(--bl-serif);
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
-  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
-  line-height: 1.18;
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  line-height: 1.28;
   color: var(--bl-ink);
 }
 
@@ -238,20 +313,7 @@ section blockquote p {
   margin-right: 9px;
 }
 
-.sticker {
-  display: inline-block;
-  transform: rotate(-2.5deg);
-  background: var(--bl-accent);
-  color: #faf8f4;
-  font-family: var(--bl-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin: 6px 0 18px;
-}
+/* (sticker removed in v5 — Sydopia restraint over Alma playfulness) */
 
 blockquote {
   border-left: 3px solid var(--bl-accent);
@@ -380,6 +442,7 @@ section ul li a[href*=".zip"]:hover {
 @media (max-width: 720px) {
   section h1 { font-size: 2.1rem; }
   h2 { font-size: 1.55rem; margin-top: 44px; }
-  header h1 { font-size: 1.9rem; }
-  section blockquote p { font-size: 1.25rem; }
+  section blockquote p { font-size: 1.45rem; }
+  .footer-elsewhere { text-align: left; }
+  .footer-nav { justify-content: flex-start; }
 }

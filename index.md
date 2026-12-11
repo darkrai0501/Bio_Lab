@@ -7,13 +7,7 @@ author: Bio Lab
 canonical: https://bio-lab-research.github.io/
 ---
 
-# Bio Lab
-
-**Independent computational biology research.** We use procured biological data, published research and reproducible computational methods to investigate unanswered questions in biology.
-
 > Bio Lab finds real biological relationships — and proves them — using autonomous, pre-registered computation on public data.
-
-<p class="sticker">Independent · Open preprints · Est. 2026</p>
 
 ## What we aim to do
 

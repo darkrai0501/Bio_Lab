@@ -10,7 +10,11 @@
 <body>
   <div class="wrapper">
     <header class="site-header">
-      <a class="site-title" href="{{ '/' | relative_url }}"><svg class="logo-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#c93b1d" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="#c93b1d"/></svg>Bio Lab</a>
+      {% if page.url == '/' %}
+      <h1 class="site-title"><a href="{{ '/' | relative_url }}">Bio Lab</a></h1>
+      {% else %}
+      <p class="site-title"><a href="{{ '/' | relative_url }}">Bio Lab</a></p>
+      {% endif %}
       <nav class="site-nav">
         <a href="{{ '/' | relative_url }}">Home</a>
         <a href="{{ '/roadmap/' | relative_url }}">Roadmap</a>
@@ -19,13 +23,41 @@
       </nav>
     </header>
 
+    {% if page.url == '/' %}
+    <div class="hero-motif" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="38" height="38"><ellipse cx="24" cy="24" rx="17" ry="12" fill="none" stroke="#1b1a17" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#1b1a17"/></svg>
+    </div>
+    {% endif %}
+
     <section>
       {{ content }}
     </section>
 
     <footer class="site-footer">
-      <p>Bio Lab — Independent computational biology research · <a href="{{ '/' | relative_url }}">bio-lab-research.github.io</a></p>
-      <p class="site-footer-small">Hosted on GitHub Pages</p>
+      <div class="footer-top">
+        <div class="footer-about">
+          <p>Bio Lab is an independent computational biology research organization focused on protein dysfunction, disease progression, and synthetic biological data — bringing pre-registered computation to questions in cancer and structural biochemistry. <a href="{{ '/roadmap/' | relative_url }}">Learn more</a></p>
+        </div>
+        <div class="footer-elsewhere">
+          <span class="footer-label">Elsewhere</span>
+          <a href="https://github.com/bio-lab-research">GitHub</a>
+          <a href="{{ '/' | relative_url }}#preprints">Preprints</a>
+          <a href="mailto:rc1586@georgetown.edu">Email</a>
+        </div>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/roadmap/' | relative_url }}">Roadmap</a>
+        <a href="https://github.com/bio-lab-research">GitHub</a>
+        <a href="mailto:rc1586@georgetown.edu">Contact</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <span>© 2026 Bio Lab</span>
+        <svg viewBox="0 0 48 48" width="30" height="22" aria-hidden="true"><ellipse cx="24" cy="24" rx="17" ry="12" fill="none" stroke="#1b1a17" stroke-width="2.4"/><circle cx="24" cy="24" r="5" fill="#1b1a17"/></svg>
+        <span>Independent · Open preprints</span>
+      </div>
     </footer>
   </div>
 </body>
