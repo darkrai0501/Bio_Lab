@@ -38,6 +38,69 @@ body {
 header, section, footer {
   float: none;
   width: auto;
+  position: static;
+}
+
+/* Custom editorial shell (_layouts/default.html) */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 28px 0 18px;
+  border-bottom: 1px solid var(--bl-line);
+  margin-bottom: 12px;
+}
+
+.site-title {
+  font-family: var(--bl-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--bl-ink);
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--bl-accent);
+  text-decoration: none;
+}
+
+.site-nav a {
+  font-family: var(--bl-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bl-muted);
+  text-decoration: none;
+  margin-left: 26px;
+}
+
+.site-nav a:hover {
+  color: var(--bl-accent);
+  text-decoration: none;
+}
+
+.site-footer {
+  border-top: 1px solid var(--bl-line);
+  padding-top: 22px;
+  margin-top: 56px;
+  color: var(--bl-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  font-family: var(--bl-serif);
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+}
+
+.site-footer-small {
+  font-family: var(--bl-sans) !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 header {
