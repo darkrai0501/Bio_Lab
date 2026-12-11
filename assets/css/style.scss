@@ -13,7 +13,7 @@
   --bl-ink: #1b1a17;
   --bl-muted: #76726a;
   --bl-line: #e2dccb;
-  --bl-accent: #9c4a2f;
+  --bl-accent: #c93b1d;
   --bl-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --bl-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --bl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -227,9 +227,30 @@ section blockquote {
 section blockquote p {
   font-family: var(--bl-serif);
   font-style: italic;
-  font-size: 1.45rem;
-  line-height: 1.4;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.18;
   color: var(--bl-ink);
+}
+
+.logo-mark {
+  vertical-align: -3px;
+  margin-right: 9px;
+}
+
+.sticker {
+  display: inline-block;
+  transform: rotate(-2.5deg);
+  background: var(--bl-accent);
+  color: #faf8f4;
+  font-family: var(--bl-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin: 6px 0 18px;
 }
 
 blockquote {
@@ -280,6 +301,25 @@ section ul li {
 section ul li:first-child {
   border-top: 2px solid var(--bl-ink);
   padding-top: 20px;
+}
+
+/* Preprint index rows (Alma-style text index): code label above, title large */
+section ul li:has(> a[href*=".pdf"]) strong {
+  display: block;
+  font-family: var(--bl-sans);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  color: var(--bl-accent);
+  margin-bottom: 6px;
+}
+
+section ul li:has(> a[href*=".pdf"]) em {
+  font-family: var(--bl-serif);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.38rem;
+  line-height: 1.3;
 }
 
 section ol {

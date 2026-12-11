@@ -13,6 +13,8 @@ canonical: https://bio-lab-research.github.io/
 
 > Bio Lab finds real biological relationships — and proves them — using autonomous, pre-registered computation on public data.
 
+<p class="sticker">Independent · Open preprints · Est. 2026</p>
+
 ## What we aim to do
 
 - Investigate how protein architecture and molecular behavior contribute to disease, with an initial focus on Ewing sarcoma and the EWS::FLI1 fusion oncoprotein.
