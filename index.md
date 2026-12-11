@@ -4,7 +4,7 @@ title: "Bio Lab — Independent Computational Biology Research"
 description: "Bio Lab is an independent computational biology research organization investigating protein dysfunction, disease progression, synthetic biological data and general biological discovery with reproducible computational methods."
 keywords: "computational biology, bioinformatics, protein dysfunction, intrinsically disordered proteins, Ewing sarcoma, EWS::FLI1, fusion oncoprotein, disease progression, synthetic biological data, medulloblastoma, gastric cancer, DLBCL"
 author: Bio Lab
-canonical: https://darkrai0501.github.io/Bio_Lab/
+canonical: https://bio-lab-research.github.io/
 ---
 
 # Bio Lab
