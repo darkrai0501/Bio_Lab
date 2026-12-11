@@ -31,9 +31,9 @@ body {
 
 .wrapper {
   width: auto;
-  max-width: 1020px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 28px 72px;
+  padding: 0 clamp(20px, 4vw, 64px) 72px;
 }
 
 header, section, footer {
@@ -85,8 +85,8 @@ header, section, footer {
 }
 
 .hero-motif {
-  text-align: center;
-  margin: 44px 0 10px;
+  text-align: left;
+  margin: 52px 0 18px;
 }
 
 .site-footer {
@@ -240,8 +240,8 @@ section h1 {
 h2 {
   font-size: 1.85rem;
   line-height: 1.25;
-  margin: 56px 0 18px;
-  padding-top: 30px;
+  margin: 76px 0 20px;
+  padding-top: 34px;
   border-top: 1px solid var(--bl-line);
 }
 
@@ -294,17 +294,18 @@ section blockquote {
 }
 
 section blockquote {
-  text-align: center;
-  margin: 28px auto 18px;
-  max-width: 760px;
+  text-align: left;
+  margin: 10px 0 8px;
+  max-width: 1250px;
 }
 
 section blockquote p {
   font-family: var(--bl-serif);
   font-style: normal;
   font-weight: 500;
-  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
-  line-height: 1.28;
+  font-size: clamp(2.3rem, 4.6vw, 4.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
   color: var(--bl-ink);
 }
 
@@ -439,10 +440,158 @@ section ul li a[href*=".zip"]:hover {
   background: #efe6d4;
 }
 
+/* Anthropic-editorial homepage structures (v6) */
+.front-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr 1.15fr;
+  gap: 56px;
+  margin: 58px 0 6px;
+}
+
+.front-grid h2 {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+  font-size: 1.55rem;
+}
+
+.front-links {
+  border-top: 1px solid var(--bl-line);
+}
+
+.front-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--bl-line);
+  text-decoration: none;
+  font-size: 0.98rem;
+  color: var(--bl-ink);
+}
+
+.front-links a:hover {
+  color: var(--bl-accent);
+}
+
+.front-links a span:last-child {
+  color: var(--bl-accent);
+}
+
+.front-grid ul li {
+  padding: 11px 0;
+  font-size: 0.98rem;
+}
+
+.front-grid ul li:first-child {
+  border-top: 1px solid var(--bl-line);
+  padding-top: 11px;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: stretch;
+  margin: 24px 0 36px;
+}
+
+.featured-meta {
+  font-family: var(--bl-sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bl-muted);
+}
+
+.featured h3 {
+  font-size: 2rem;
+  margin: 16px 0 12px;
+}
+
+.featured-cover {
+  background: #1b1a17;
+  color: #faf8f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px;
+  min-height: 260px;
+}
+
+.cover-code {
+  font-family: var(--bl-serif);
+  font-size: clamp(3.2rem, 7vw, 5.2rem);
+  line-height: 1;
+}
+
+.cover-sub {
+  font-family: var(--bl-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c9c2b2;
+}
+
+/* Preprint typographic cards */
+section ul:has(> li > a[href*=".pdf"]) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+section ul li:has(> a[href*=".pdf"]) {
+  border-top: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+section ul li:has(> a[href*=".pdf"]) strong {
+  display: block;
+  font-family: var(--bl-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--bl-ink);
+  background: #efe9db;
+  padding: 34px 22px;
+  margin-bottom: 18px;
+}
+
+section ul:has(> li > a[href*=".pdf"]) li:nth-child(2) strong {
+  background: #1b1a17;
+  color: #faf8f4;
+}
+
+section ul:has(> li > a[href*=".pdf"]) li:nth-child(3) strong {
+  background: #ddd2ba;
+}
+
+section ul li:has(> a[href*=".pdf"]) em {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .front-grid,
+  .featured,
+  section ul:has(> li > a[href*=".pdf"]) {
+    grid-template-columns: 1fr;
+  }
+
+  .front-grid { gap: 36px; }
+  .featured { gap: 28px; }
+}
+
 @media (max-width: 720px) {
   section h1 { font-size: 2.1rem; }
   h2 { font-size: 1.55rem; margin-top: 44px; }
-  section blockquote p { font-size: 1.45rem; }
+  section blockquote p { font-size: 1.7rem; }
   .footer-elsewhere { text-align: left; }
   .footer-nav { justify-content: flex-start; }
 }
