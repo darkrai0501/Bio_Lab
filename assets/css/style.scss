@@ -1,21 +1,21 @@
 ---
 ---
 
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap");
 @import "{{ site.theme }}";
 
-/* Bio Lab UI — Anthropic-Science-inspired restyle of jekyll-theme-minimal.
-   Content, PDFs and LaTeX links are unchanged; this file only changes presentation. */
+/* Bio Lab UI v2 — editorial restyle of jekyll-theme-minimal.
+   Bone white, EB Garamond display type, hairline rules. No cards, no pills.
+   Content, PDFs and LaTeX links are unchanged; presentation only. */
 
 :root {
-  --bl-bg: #f0ede6;
-  --bl-surface: #fbf8f1;
-  --bl-ink: #141413;
-  --bl-muted: #6e6a61;
-  --bl-line: #ddd5c4;
-  --bl-accent: #b4552d;
-  --bl-accent-soft: #f3e3d8;
-  --bl-serif: Charter, Georgia, "Times New Roman", Times, serif;
-  --bl-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bl-bg: #faf8f4;
+  --bl-ink: #1b1a17;
+  --bl-muted: #76726a;
+  --bl-line: #e2dccb;
+  --bl-accent: #9c4a2f;
+  --bl-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --bl-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --bl-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -23,16 +23,16 @@ body {
   background: var(--bl-bg);
   color: var(--bl-ink);
   font-family: var(--bl-sans);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.02rem;
+  line-height: 1.7;
   padding: 0;
 }
 
 .wrapper {
   width: auto;
-  max-width: 1080px;
+  max-width: 1020px;
   margin: 0 auto;
-  padding: 0 24px 64px;
+  padding: 0 28px 72px;
 }
 
 header, section, footer {
@@ -41,18 +41,18 @@ header, section, footer {
 }
 
 header {
-  padding: 40px 0 28px;
+  padding: 48px 0 30px;
   border-bottom: 1px solid var(--bl-line);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 header h1 {
   font-family: var(--bl-serif);
   font-weight: 500;
-  font-size: 2.1rem;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  margin: 0 0 10px;
+  font-size: 2.4rem;
+  letter-spacing: 0;
+  line-height: 1.1;
+  margin: 0 0 12px;
 }
 
 header h1 a {
@@ -65,14 +65,19 @@ header h1 a:hover {
 }
 
 header p {
+  font-family: var(--bl-serif);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.45;
   color: var(--bl-muted);
-  font-size: 0.98rem;
-  max-width: 640px;
-  margin: 0 0 8px;
+  max-width: 600px;
+  margin: 0 0 10px;
 }
 
 header p.view {
-  font-size: 0.9rem;
+  font-family: var(--bl-sans);
+  font-style: normal;
+  font-size: 0.88rem;
 }
 
 section {
@@ -82,8 +87,8 @@ section {
 
 footer {
   border-top: 1px solid var(--bl-line);
-  padding-top: 20px;
-  margin-top: 48px;
+  padding-top: 22px;
+  margin-top: 56px;
   color: var(--bl-muted);
   font-size: 0.85rem;
 }
@@ -92,24 +97,25 @@ h1, h2, h3, h4 {
   font-family: var(--bl-serif);
   color: var(--bl-ink);
   font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 section h1 {
-  font-size: 2.6rem;
+  font-size: 2.9rem;
   line-height: 1.12;
-  margin: 36px 0 18px;
+  margin: 40px 0 20px;
 }
 
 h2 {
-  font-size: 1.7rem;
+  font-size: 1.85rem;
   line-height: 1.25;
-  margin: 52px 0 16px;
+  margin: 56px 0 18px;
+  padding-top: 30px;
+  border-top: 1px solid var(--bl-line);
 }
 
 h3 {
-  font-size: 1.3rem;
-  margin: 36px 0 10px;
+  font-size: 1.35rem;
+  margin: 38px 0 10px;
 }
 
 p, li {
@@ -136,66 +142,83 @@ strong {
 hr {
   border: none;
   border-top: 1px solid var(--bl-line);
-  margin: 44px 0;
+  margin: 48px 0;
 }
 
 code {
   font-family: var(--bl-mono);
-  font-size: 0.92em;
-  background: var(--bl-accent-soft);
-  border-radius: 4px;
-  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+  background: #f1ece0;
+  border-radius: 3px;
+  padding: 0.08em 0.3em;
+}
+
+/* Thesis lede (blockquote directly under the intro) */
+section blockquote {
+  border: none;
+  margin: 30px 0 8px;
+  padding: 0;
+  max-width: 640px;
+}
+
+section blockquote p {
+  font-family: var(--bl-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.4;
+  color: var(--bl-ink);
 }
 
 blockquote {
   border-left: 3px solid var(--bl-accent);
-  background: var(--bl-surface);
   color: var(--bl-muted);
   margin: 24px 0;
-  padding: 14px 20px;
-  border-radius: 0 10px 10px 0;
+  padding: 10px 20px;
 }
 
 table {
   border-collapse: collapse;
   width: 100%;
-  margin: 24px 0;
+  margin: 26px 0;
   font-size: 0.95rem;
 }
 
 th, td {
-  border: 1px solid var(--bl-line);
-  padding: 9px 12px;
+  border-bottom: 1px solid var(--bl-line);
+  padding: 10px 12px 10px 0;
   text-align: left;
   vertical-align: top;
 }
 
 th {
-  background: var(--bl-surface);
-  font-weight: 650;
+  font-family: var(--bl-serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  border-bottom: 2px solid var(--bl-ink);
 }
 
-tr:nth-child(even) td {
-  background: rgba(251, 248, 241, 0.55);
-}
-
-/* Card lists (Selected work / Positive hints / Preprints on the home page) */
+/* Editorial lists: hairline rules, no boxes */
 section ul {
   list-style: none;
   padding-left: 0;
-  margin: 18px 0;
+  margin: 14px 0;
 }
 
 section ul li {
-  background: var(--bl-surface);
-  border: 1px solid var(--bl-line);
-  border-radius: 14px;
-  padding: 18px 22px;
-  margin: 0 0 14px;
-  line-height: 1.6;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--bl-line);
+  border-radius: 0;
+  padding: 16px 0;
+  margin: 0;
+  line-height: 1.65;
 }
 
-/* Numbered strata stay typographic, with coral markers */
+section ul li:first-child {
+  border-top: 2px solid var(--bl-ink);
+  padding-top: 20px;
+}
+
 section ol {
   padding-left: 1.4em;
   margin: 16px 0;
@@ -211,41 +234,49 @@ section ol li::marker {
   font-weight: 650;
 }
 
-/* Preprint file links as pills */
+/* Preprint file links: quiet small-caps text links, not buttons */
 section ul li a[href*=".pdf"],
 section ul li a[href*=".tex"],
 section ul li a[href*=".zip"] {
   display: inline-block;
   text-decoration: none;
-  border: 1px solid var(--bl-line);
-  border-radius: 999px;
-  padding: 2px 12px;
-  margin: 2px 2px 2px 0;
-  font-size: 0.85rem;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0 10px 0 0;
+  font-family: var(--bl-sans);
+  font-size: 0.78rem;
   font-weight: 600;
-  background: var(--bl-surface);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: none;
 }
 
 section ul li a[href*=".pdf"] {
-  border-color: var(--bl-accent);
   color: var(--bl-accent);
+}
+
+section ul li a[href*=".tex"],
+section ul li a[href*=".zip"] {
+  color: var(--bl-muted);
 }
 
 section ul li a[href*=".pdf"]:hover,
 section ul li a[href*=".tex"]:hover,
 section ul li a[href*=".zip"]:hover {
-  background: var(--bl-accent);
-  border-color: var(--bl-accent);
-  color: #ffffff;
+  background: none;
+  color: var(--bl-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 ::selection {
-  background: var(--bl-accent-soft);
+  background: #efe6d4;
 }
 
 @media (max-width: 720px) {
-  section h1 { font-size: 2rem; }
-  h2 { font-size: 1.45rem; margin-top: 40px; }
-  header h1 { font-size: 1.7rem; }
-  section ul li { padding: 14px 16px; }
+  section h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.55rem; margin-top: 44px; }
+  header h1 { font-size: 1.9rem; }
+  section blockquote p { font-size: 1.25rem; }
 }

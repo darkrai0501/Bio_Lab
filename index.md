@@ -11,6 +11,8 @@ canonical: https://bio-lab-research.github.io/
 
 **Independent computational biology research.** We use procured biological data, published research and reproducible computational methods to investigate unanswered questions in biology.
 
+> Bio Lab finds real biological relationships — and proves them — using autonomous, pre-registered computation on public data.
+
 ## What we aim to do
 
 - Investigate how protein architecture and molecular behavior contribute to disease, with an initial focus on Ewing sarcoma and the EWS::FLI1 fusion oncoprotein.
@@ -52,6 +54,8 @@ Reproducibility · Independent validation · Biological plausibility · Uncertai
 ## Contact
 
 `rc1586@georgetown.edu`
+
+[Open problems & roadmap](/roadmap/) — the exact questions we are tackling next, and what would unblock each one.
 
 ---
 
